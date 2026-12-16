@@ -1,22 +1,39 @@
 import { Icon } from "./icons.tsx";
 import { Container, iconButton, pillPrimary } from "./ui.tsx";
+import NavMenu from "../islands/NavMenu.tsx";
 import { links, localeHome, localeLabels, locales, t, type Locale } from "../lib/i18n.ts";
 
 export function Header({ locale }: { locale: Locale }) {
-  const m = t(locale).nav;
+  const { nav: m, menu, agents } = t(locale);
   return (
     <header class="sticky top-0 z-20 border-b bg-background/85 backdrop-blur-md">
-      <Container class="flex h-14 items-center gap-8">
+      <Container class="flex h-14 items-center gap-6">
         <a href={localeHome(locale)} class="flex items-center gap-2 text-sm font-semibold">
           <img src="/icon.png" alt="" width={20} height={20} class="rounded-[4px]" />
           Plyfold
         </a>
-        <nav aria-label={m.sections} class="hidden gap-6 text-sm text-muted-foreground md:flex">
-          <a href="#compare" class="transition-colors hover:text-foreground">{m.compare}</a>
-          <a href="#superweave" class="transition-colors hover:text-foreground">{m.superweave}</a>
-          <a href="#artifacts" class="transition-colors hover:text-foreground">{m.artifacts}</a>
-          <a href={links.changelog} class="transition-colors hover:text-foreground">{m.changelog}</a>
-        </nav>
+        <NavMenu
+          client:idle
+          label={m.sections}
+          features={{ label: menu.features, items: menu.featureItems }}
+          agents={{
+            label: menu.agents,
+            adapter: agents.adapter,
+            registry: agents.registry,
+            more: menu.agentsMore,
+            guide: menu.agentsGuide,
+            guideHref: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md",
+            registryHref: "https://agentclientprotocol.com/registry",
+          }}
+          resources={{
+            label: menu.resources,
+            items: menu.resourceItems,
+            latestLabel: menu.latestLabel,
+            latestTitle: menu.latestTitle,
+            latestDesc: menu.latestDesc,
+            releasesHref: links.releases,
+          }}
+        />
         <div class="ml-auto flex items-center gap-1">
           <LanguageMenu locale={locale} label={m.language} />
           <a href={links.repo} aria-label={m.github} class={iconButton}>

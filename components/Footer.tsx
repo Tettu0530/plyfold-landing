@@ -1,3 +1,4 @@
+import { UngrangeWordmark } from "./icons.tsx";
 import { Container } from "./ui.tsx";
 import { links, localeHome, localeLabels, locales, t, type Locale } from "../lib/i18n.ts";
 
@@ -15,6 +16,10 @@ export function Footer({ locale }: { locale: Locale }) {
         <a href={links.repo} class={link}>GitHub</a>
         <a href={links.releases} class={link}>{m.footer.releases}</a>
         <a href={links.changelog} class={link}>{m.footer.changelog}</a>
+        <a href={links.ungrange} class="flex items-center gap-2.5 text-muted-foreground transition-colors hover:text-foreground">
+          {m.supporter.label}
+          <UngrangeWordmark height={11} title="Ungrange" />
+        </a>
         <nav aria-label={m.nav.language} class="flex gap-4 sm:ml-auto">
           {locales.map((code) =>
             code === locale ? (

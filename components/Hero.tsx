@@ -5,7 +5,7 @@ import { Container, pillGhost, pillPrimary } from "./ui.tsx";
 import { links, t, type Locale } from "../lib/i18n.ts";
 
 export function Hero({ locale }: { locale: Locale }) {
-  const m = t(locale).hero;
+  const { hero: m, supporter } = t(locale);
   return (
     <Container class="pt-20 pb-20 sm:pt-28 sm:pb-24">
       <a
@@ -30,7 +30,16 @@ export function Hero({ locale }: { locale: Locale }) {
           {m.source}
         </a>
       </div>
-      <p class="mt-4 text-[13px] text-muted-foreground">{m.note}</p>
+      <p class="mt-4 text-[13px] text-muted-foreground">
+        {m.note}
+        {locale === "en" ? " " : ""}
+        {supporter.heroBefore}
+        {supporter.heroBefore ? " " : ""}
+        <a href={links.ungrange} class="text-foreground underline-offset-3 hover:underline">
+          Ungrange
+        </a>
+        {supporter.heroAfter}
+      </p>
       <figure class="mt-16 sm:mt-18">
         <Image
           src={parallel}

@@ -153,6 +153,11 @@ const en = {
     next: "Next: plugins for slash commands and API providers.",
     roadmap: "Roadmap",
   },
+  supporter: {
+    label: "Supported by",
+    heroBefore: "Supported by",
+    heroAfter: ".",
+  },
   footer: {
     license: "MIT License",
     releases: "Releases",
@@ -291,6 +296,11 @@ const ja: Messages = {
     next: "次の予定: スラッシュコマンドと API プロバイダーのプラグイン。",
     roadmap: "ロードマップ",
   },
+  supporter: {
+    label: "後援",
+    heroBefore: "",
+    heroAfter: " が後援しています。",
+  },
   footer: {
     license: "MIT ライセンス",
     releases: "リリース",
@@ -427,6 +437,11 @@ const zhCN: Messages = {
     next: "下一步：用于斜杠命令和 API 提供商的插件。",
     roadmap: "路线图",
   },
+  supporter: {
+    label: "支持方",
+    heroBefore: "由",
+    heroAfter: " 支持。",
+  },
   footer: {
     license: "MIT 许可",
     releases: "Releases",
@@ -446,6 +461,7 @@ export const links = {
   changelog: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md",
   roadmap: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md",
   openArtifact: "https://openartifact.net/",
+  ungrange: "https://ungrange.com",
 };
 
 export const installCommands: Record<OS, { prompt: string; command: string }> = {

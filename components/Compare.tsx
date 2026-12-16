@@ -1,6 +1,6 @@
 import { Icon } from "./icons.tsx";
-import { Band, CheckList, Lead, SectionTitle } from "./ui.tsx";
-import { t, type Locale, type Messages } from "../lib/i18n.ts";
+import { Band, CheckList, Lead, MoreLink, SectionTitle } from "./ui.tsx";
+import { pathFor, t, type Locale, type Messages } from "../lib/i18n.ts";
 import claudeLogo from "../assets/agents/claude.svg";
 import codexLogo from "../assets/agents/codex.svg";
 
@@ -22,6 +22,7 @@ export function Compare({ locale }: { locale: Locale }) {
         <SectionTitle>{m.title}</SectionTitle>
         <Lead>{m.body}</Lead>
         <CheckList items={m.points} />
+        <MoreLink href={pathFor("/features/compare", locale)} label={t(locale).nav.more} />
       </div>
       <figure role="img" aria-label={m.mockLabel} class="m-0 flex min-w-0 flex-col gap-3 text-[13px]">
         {candidates.map((c) => (

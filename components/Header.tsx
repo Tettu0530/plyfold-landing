@@ -1,28 +1,36 @@
 import { Icon } from "./icons.tsx";
 import { Container, iconButton, pillPrimary } from "./ui.tsx";
 import NavMenu from "../islands/NavMenu.tsx";
-import { links, localeHome, localeLabels, locales, t, type Locale } from "../lib/i18n.ts";
+import { links, localeLabels, locales, pathFor, t, type Locale } from "../lib/i18n.ts";
+import { featurePages, featureSlugs } from "../lib/pages.ts";
 
-export function Header({ locale }: { locale: Locale }) {
+/** `path` is the current page's route path ("/", "/agents"), for the language links. */
+export function Header({ locale, path = "/" }: { locale: Locale; path?: string }) {
   const { nav: m, menu, agents } = t(locale);
+  const home = pathFor("/", locale);
+  const features = featureSlugs.map((slug) => {
+    const page = featurePages[locale][slug];
+    return { icon: page.icon, title: page.name, desc: page.short, href: pathFor(`/features/${slug}`, locale) };
+  });
   return (
     <header class="sticky top-0 z-20 border-b bg-background/85 backdrop-blur-md">
       <Container class="flex h-14 items-center gap-6">
-        <a href={localeHome(locale)} class="flex items-center gap-2 text-sm font-semibold">
+        <a href={home} class="flex items-center gap-2 text-sm font-semibold">
           <img src="/icon.png" alt="" width={20} height={20} class="rounded-[4px]" />
           Plyfold
         </a>
         <NavMenu
           client:idle
           label={m.sections}
-          features={{ label: menu.features, items: menu.featureItems }}
+          features={{ label: menu.features, items: features }}
           agents={{
             label: menu.agents,
             adapter: agents.adapter,
             registry: agents.registry,
             more: menu.agentsMore,
             guide: menu.agentsGuide,
-            guideHref: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md",
+            guideHref: pathFor("/agents", locale),
+            agentHref: pathFor("/agents", locale),
             registryHref: "https://agentclientprotocol.com/registry",
           }}
           resources={{
@@ -35,11 +43,11 @@ export function Header({ locale }: { locale: Locale }) {
           }}
         />
         <div class="ml-auto flex items-center gap-1">
-          <LanguageMenu locale={locale} label={m.language} />
+          <LanguageMenu locale={locale} label={m.language} path={path} />
           <a href={links.repo} aria-label={m.github} class={iconButton}>
             <Icon name="github" />
           </a>
-          <a href="#install" class={`${pillPrimary} ml-2.5 h-8 px-3.5 text-[13px]`}>
+          <a href={`${home}#install`} class={`${pillPrimary} ml-2.5 h-8 px-3.5 text-[13px]`}>
             <Icon name="download" size={14} />
             {m.install}
           </a>
@@ -50,7 +58,7 @@ export function Header({ locale }: { locale: Locale }) {
 }
 
 /** A disclosure menu of plain links: no client JS. */
-function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
+function LanguageMenu({ locale, label, path }: { locale: Locale; label: string; path: string }) {
   return (
     <details class="group relative">
       <summary
@@ -64,7 +72,7 @@ function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
         {locales.map((code) => (
           <li>
             <a
-              href={localeHome(code)}
+              href={pathFor(path, code)}
               hreflang={code}
               lang={code}
               aria-current={code === locale ? "page" : undefined}

@@ -12,6 +12,18 @@ export const iconButton =
   "flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2";
 export const textLink = "text-foreground underline underline-offset-3 hover:text-muted-foreground";
 
+/** A quiet link from a home section to its own page. */
+export function MoreLink({ href, label, class: className = "mt-8" }: { href: string; label: string; class?: string }) {
+  return (
+    <a href={href} class={`group inline-flex items-center gap-1.5 text-sm font-medium ${className}`}>
+      {label}
+      <span class="transition-transform group-hover:translate-x-0.5">
+        <Icon name="arrowRight" size={14} />
+      </span>
+    </a>
+  );
+}
+
 export function Container({ class: className = "", children }: { class?: string; children: ComponentChildren }) {
   return <div class={`mx-auto max-w-[1200px] px-6 sm:px-8 ${className}`}>{children}</div>;
 }

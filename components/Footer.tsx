@@ -1,8 +1,8 @@
 import { UngrangeWordmark } from "./icons.tsx";
 import { Container } from "./ui.tsx";
-import { links, localeHome, localeLabels, locales, t, type Locale } from "../lib/i18n.ts";
+import { links, localeLabels, locales, pathFor, t, type Locale } from "../lib/i18n.ts";
 
-export function Footer({ locale }: { locale: Locale }) {
+export function Footer({ locale, path = "/" }: { locale: Locale; path?: string }) {
   const m = t(locale);
   const link = "text-muted-foreground transition-colors hover:text-foreground";
   return (
@@ -25,7 +25,7 @@ export function Footer({ locale }: { locale: Locale }) {
             code === locale ? (
               <span aria-current="page" lang={code} class="text-foreground">{localeLabels[code]}</span>
             ) : (
-              <a href={localeHome(code)} hreflang={code} lang={code} class={link}>{localeLabels[code]}</a>
+              <a href={pathFor(path, code)} hreflang={code} lang={code} class={link}>{localeLabels[code]}</a>
             ),
           )}
         </nav>

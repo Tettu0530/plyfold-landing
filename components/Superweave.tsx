@@ -1,6 +1,6 @@
 import { Icon } from "./icons.tsx";
-import { Band, CheckList, Lead, SectionTitle } from "./ui.tsx";
-import { t, type Locale } from "../lib/i18n.ts";
+import { Band, CheckList, Lead, MoreLink, SectionTitle } from "./ui.tsx";
+import { pathFor, t, type Locale } from "../lib/i18n.ts";
 
 // Illustrative rows: what a Superweave card shows while its sessions run (docs/workflows.md).
 const rows = [
@@ -60,6 +60,7 @@ export function Superweave({ locale }: { locale: Locale }) {
         <SectionTitle>{m.title}</SectionTitle>
         <Lead>{m.body}</Lead>
         <CheckList items={m.points} />
+        <MoreLink href={pathFor("/features/superweave", locale)} label={t(locale).nav.more} />
       </div>
     </Band>
   );

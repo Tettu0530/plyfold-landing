@@ -16,6 +16,8 @@ export interface NavMenuProps {
     more: string;
     guide: string;
     guideHref: string;
+    /** The agents page; each agent links to its section. */
+    agentHref: string;
     registryHref: string;
   };
   resources: { label: string; items: Link[]; latestLabel: string; latestTitle: string; latestDesc: string; releasesHref: string };
@@ -200,8 +202,11 @@ function ItemLink({ item, onClick }: { item: Link; onClick?: () => void }) {
 function FeaturesPanel({ items, onPick }: { items: Link[]; onPick: () => void }) {
   return (
     <div class="grid grid-cols-2 gap-1 p-2">
-      {items.map((item) => (
-        <ItemLink item={item} onClick={onPick} />
+      {items.map((item, i) => (
+        // An odd last item spans both columns.
+        <div class={items.length % 2 === 1 && i === items.length - 1 ? "col-span-2" : ""}>
+          <ItemLink item={item} onClick={onPick} />
+        </div>
       ))}
     </div>
   );
@@ -209,16 +214,16 @@ function FeaturesPanel({ items, onPick }: { items: Link[]; onPick: () => void })
 
 function AgentsPanel(p: NavMenuProps["agents"]) {
   const agents = [
-    { name: "Claude Code", how: p.adapter, logo: claudeLogo },
-    { name: "Codex", how: p.adapter, logo: codexLogo },
-    { name: "OpenCode", how: "opencode acp", logo: opencodeLogo },
-    { name: "Antigravity", how: p.registry, logo: null },
+    { id: "claude-code", name: "Claude Code", how: p.adapter, logo: claudeLogo },
+    { id: "codex", name: "Codex", how: p.adapter, logo: codexLogo },
+    { id: "opencode", name: "OpenCode", how: "opencode acp", logo: opencodeLogo },
+    { id: "antigravity", name: "Antigravity", how: p.registry, logo: null },
   ];
   return (
     <div class="p-2">
       <div class="grid grid-cols-2 gap-1">
         {agents.map((a) => (
-          <a href="#agents" class="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-secondary focus-visible:bg-secondary">
+          <a href={`${p.agentHref}#${a.id}`} class="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-secondary focus-visible:bg-secondary">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-md border bg-background">
               {a.logo ? <img src={a.logo} alt="" width={20} height={20} class="size-5" /> : <AntigravityMark size={20} />}
             </span>
@@ -234,7 +239,7 @@ function AgentsPanel(p: NavMenuProps["agents"]) {
           <Icon name="plus" size={14} />
           {p.more}
         </a>
-        <a href={p.guideHref} rel="noopener" class="ml-auto flex items-center gap-2 rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
+        <a href={p.guideHref} class="ml-auto flex items-center gap-2 rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
           {p.guide}
           <Icon name="arrowRight" size={14} />
         </a>

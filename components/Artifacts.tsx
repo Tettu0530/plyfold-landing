@@ -1,7 +1,7 @@
 import { Image } from "@nowaki-dev/runtime/image";
 import shot from "../assets/open-artifact.png?image";
-import { Band, Lead, SectionTitle, textLink } from "./ui.tsx";
-import { links, t, type Locale } from "../lib/i18n.ts";
+import { Band, Lead, MoreLink, SectionTitle, textLink } from "./ui.tsx";
+import { links, pathFor, t, type Locale } from "../lib/i18n.ts";
 
 export function Artifacts({ locale }: { locale: Locale }) {
   const m = t(locale).artifacts;
@@ -17,6 +17,7 @@ export function Artifacts({ locale }: { locale: Locale }) {
           {locale === "en" ? "" : " "}
           {m.after}
         </Lead>
+        <MoreLink href={pathFor("/features/open-artifact", locale)} label={t(locale).nav.more} />
       </div>
       <figure class="m-0 min-w-0">
         <Image src={shot} alt={m.alt} sizes="(min-width: 1200px) 672px, calc(100vw - 48px)" class="block h-auto w-full rounded-xl border" />

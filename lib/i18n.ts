@@ -17,9 +17,14 @@ export function toLocale(value: string | undefined | null): Locale {
   return (locales as readonly string[]).includes(value ?? "") ? (value as Locale) : defaultLocale;
 }
 
-/** The page's path for a locale (the default locale has no prefix). */
+/** A route path ("/", "/agents") in a locale: the default locale has no prefix. */
+export function pathFor(path: string, locale: Locale): string {
+  return locale === defaultLocale ? path : `/${locale}${path}`;
+}
+
+/** The home page's path for a locale. */
 export function localeHome(locale: Locale): string {
-  return locale === defaultLocale ? "/" : `/${locale}/`;
+  return pathFor("/", locale);
 }
 
 export type OS = "macos" | "linux" | "windows";
@@ -37,6 +42,7 @@ const en = {
     changelog: "Changelog",
     install: "Install",
     sections: "Sections",
+    more: "Learn more",
     language: "Language",
     github: "Plyfold on GitHub",
   },
@@ -44,16 +50,8 @@ const en = {
     features: "Features",
     agents: "Agents",
     resources: "Resources",
-    featureItems: [
-      { icon: "scale", title: "Compare candidates", desc: "One prompt, 2 to 4 agents, tests in every worktree", href: "#compare" },
-      { icon: "workflow", title: "Superweave and delegation", desc: "Many sessions in parallel, on any profile", href: "#superweave" },
-      { icon: "presentation", title: "Open Artifact", desc: "Decks, whiteboards and designs in a pane", href: "#artifacts" },
-      { icon: "key", title: "Profiles and keys", desc: "Several keys per CLI, kept in the OS store", href: "#agents" },
-      { icon: "panels", title: "Sessions and side chat", desc: "Split panes, status at a glance, read-only forks", href: "#features" },
-      { icon: "gitBranch", title: "Git and diffs", desc: "Line comments, commit, merge, pull requests", href: "#features" },
-    ],
     agentsMore: "Add more agents from the ACP Registry",
-    agentsGuide: "Agents and profiles guide",
+    agentsGuide: "All supported agents",
     resourceItems: [
       { icon: "book", title: "README", desc: "Overview, install and where data lives", href: "https://github.com/Tettu0530/plyfold#readme" },
       { icon: "fileText", title: "Agents and profiles", desc: "Built-in agents, keys and logins", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
@@ -180,6 +178,7 @@ const ja: Messages = {
     changelog: "変更履歴",
     install: "インストール",
     sections: "セクション",
+    more: "詳しく見る",
     language: "言語",
     github: "GitHub の Plyfold",
   },
@@ -187,16 +186,8 @@ const ja: Messages = {
     features: "機能",
     agents: "エージェント",
     resources: "リソース",
-    featureItems: [
-      { icon: "scale", title: "候補を比べる", desc: "1 つの指示を 2〜4 個のエージェントに。各 worktree でテスト", href: "#compare" },
-      { icon: "workflow", title: "Superweave と委任", desc: "どのプロファイルでも、多数のセッションを並列に", href: "#superweave" },
-      { icon: "presentation", title: "Open Artifact", desc: "スライド、ホワイトボード、デザインをペインで", href: "#artifacts" },
-      { icon: "key", title: "プロファイルとキー", desc: "1 つの CLI に複数のキー。OS のストアに保存", href: "#agents" },
-      { icon: "panels", title: "セッションとサイドチャット", desc: "ペイン分割、状態の一覧、読み取り専用のフォーク", href: "#features" },
-      { icon: "gitBranch", title: "Git と差分", desc: "行コメント、コミット、マージ、プルリクエスト", href: "#features" },
-    ],
     agentsMore: "ACP Registry からエージェントを追加",
-    agentsGuide: "エージェントとプロファイルのガイド",
+    agentsGuide: "対応エージェントの一覧",
     resourceItems: [
       { icon: "book", title: "README", desc: "概要、インストール、データの保存場所", href: "https://github.com/Tettu0530/plyfold/blob/main/README.ja.md" },
       { icon: "fileText", title: "エージェントとプロファイル", desc: "組み込みのエージェント、キーとログイン", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
@@ -321,6 +312,7 @@ const zhCN: Messages = {
     changelog: "更新日志",
     install: "安装",
     sections: "章节",
+    more: "了解更多",
     language: "语言",
     github: "GitHub 上的 Plyfold",
   },
@@ -328,16 +320,8 @@ const zhCN: Messages = {
     features: "功能",
     agents: "智能体",
     resources: "资源",
-    featureItems: [
-      { icon: "scale", title: "比较候选", desc: "一条指令交给 2 到 4 个智能体，在每个 worktree 中测试", href: "#compare" },
-      { icon: "workflow", title: "Superweave 和委派", desc: "使用任意配置文件，并行运行多个会话", href: "#superweave" },
-      { icon: "presentation", title: "Open Artifact", desc: "在窗格中查看幻灯片、白板和设计", href: "#artifacts" },
-      { icon: "key", title: "配置文件和密钥", desc: "一个 CLI 多个密钥，保存在系统存储中", href: "#agents" },
-      { icon: "panels", title: "会话和侧边对话", desc: "拆分窗格、一览状态、只读分支", href: "#features" },
-      { icon: "gitBranch", title: "Git 和差异", desc: "行评论、提交、合并、拉取请求", href: "#features" },
-    ],
     agentsMore: "从 ACP Registry 添加更多智能体",
-    agentsGuide: "智能体和配置文件指南",
+    agentsGuide: "全部支持的智能体",
     resourceItems: [
       { icon: "book", title: "README", desc: "概览、安装和数据存放位置", href: "https://github.com/Tettu0530/plyfold/blob/main/README.zh-CN.md" },
       { icon: "fileText", title: "智能体和配置文件", desc: "内置智能体、密钥和登录", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },

@@ -23,11 +23,14 @@ pnpm typecheck   # route types + tsc
 ## Layout
 
 ```
-routes/index.tsx     the page: header, hero, then one section component per band
+routes/index.tsx     the home page: header, hero, then one section component per band
+routes/features/     one page per feature (/features/<slug>), from lib/pages.ts
+routes/agents.tsx    the supported agents, one section each (/agents#<agent>)
 routes/_layout.tsx   global CSS, favicon, Open Graph defaults
 components/          server components (zero client JS): sections, icons, ui recipes
 islands/             InstallCommand (OS tabs + copy), the only code that ships JS
 lib/i18n.ts          locales, copy for en / ja / zh-CN, links, install commands
+lib/pages.ts         copy for the feature pages and the agents page
 assets/              screenshots (from Plyfold's docs/assets) and agent logos
 styles/input.css     Tailwind entry and design tokens
 public/              files served as is (icon.png)
@@ -36,7 +39,7 @@ nowaki.config.mjs    site URL, i18n, fonts (Geist, Geist Mono)
 
 ## Locales
 
-`en` is served at `/`, `ja` at `/ja`, and `zh-CN` at `/zh-CN`. Strings live in `lib/i18n.ts`.
+`en` is served at `/`, `ja` at `/ja`, and `zh-CN` at `/zh-CN`. Strings live in `lib/i18n.ts` and `lib/pages.ts`.
 
 ## Content and design
 

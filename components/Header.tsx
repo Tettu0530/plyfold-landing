@@ -3,6 +3,7 @@ import { Container, iconButton, pillPrimary } from "./ui.tsx";
 import NavMenu from "../islands/NavMenu.tsx";
 import { links, localeLabels, locales, pathFor, t, type Locale } from "../lib/i18n.ts";
 import { featurePages, featureSlugs } from "../lib/pages.ts";
+import { faqs } from "../lib/sections.ts";
 
 /** `path` is the current page's route path ("/", "/agents"), for the language links. */
 export function Header({ locale, path = "/" }: { locale: Locale; path?: string }) {
@@ -35,7 +36,7 @@ export function Header({ locale, path = "/" }: { locale: Locale; path?: string }
           }}
           resources={{
             label: menu.resources,
-            items: menu.resourceItems,
+            items: [{ icon: "info", title: faqs[locale].name, desc: faqs[locale].lead, href: pathFor("/faq", locale) }, ...menu.resourceItems],
             latestLabel: menu.latestLabel,
             latestTitle: menu.latestTitle,
             latestDesc: menu.latestDesc,

@@ -1,5 +1,6 @@
 import { UngrangeWordmark } from "./icons.tsx";
 import { Container } from "./ui.tsx";
+import { faqs } from "../lib/sections.ts";
 import { links, localeLabels, locales, pathFor, t, type Locale } from "../lib/i18n.ts";
 
 export function Footer({ locale, path = "/" }: { locale: Locale; path?: string }) {
@@ -16,6 +17,7 @@ export function Footer({ locale, path = "/" }: { locale: Locale; path?: string }
         <a href={links.repo} class={link}>GitHub</a>
         <a href={links.releases} class={link}>{m.footer.releases}</a>
         <a href={links.changelog} class={link}>{m.footer.changelog}</a>
+        <a href={pathFor("/faq", locale)} class={link}>{faqs[locale].name}</a>
         <a href={links.ungrange} class="flex items-center gap-2.5 text-muted-foreground transition-colors hover:text-foreground">
           {m.supporter.label}
           <UngrangeWordmark height={11} title="Ungrange" />

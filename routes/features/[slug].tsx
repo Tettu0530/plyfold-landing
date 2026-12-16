@@ -1,15 +1,13 @@
 import { getLocale } from "@nowaki-dev/runtime/navigation";
-import { Image } from "@nowaki-dev/runtime/image";
-import compareShot from "../../assets/compare-candidates.png?image";
-import sideChatShot from "../../assets/side-chat.png?image";
-import artifactShot from "../../assets/open-artifact.png?image";
 import { Header } from "../../components/Header.tsx";
 import { Footer } from "../../components/Footer.tsx";
 import { Icon } from "../../components/icons.tsx";
 import { PageCta, PageIntro, PointGrid, Sources } from "../../components/Page.tsx";
+import { Sections, ShotFigure } from "../../components/Sections.tsx";
 import { Container } from "../../components/ui.tsx";
 import { pathFor, toLocale, type Locale } from "../../lib/i18n.ts";
 import { agentsPages, featurePages, featureSlugs, pageChrome, type FeatureSlug } from "../../lib/pages.ts";
+import { featureExtras, type ScreenFile, type Shot } from "../../lib/sections.ts";
 
 export const staticPaths = featureSlugs.map((slug) => ({ slug }));
 
@@ -24,7 +22,8 @@ export const meta = ({ params }: Props) => {
   return { title: `${page.name}: Plyfold`, description: page.lead.replaceAll("`", "") };
 };
 
-const shots = { compare: compareShot, sessions: sideChatShot, "open-artifact": artifactShot } as const;
+// The screenshot a page opens with when lib/sections.ts names none.
+const defaultHero: Partial<Record<FeatureSlug, ScreenFile>> = { compare: "compare-candidates", "open-artifact": "open-artifact" };
 
 export default function FeatureRoute({ params }: Props) {
   const locale = toLocale(getLocale());
@@ -34,7 +33,9 @@ export default function FeatureRoute({ params }: Props) {
   const i = featureSlugs.indexOf(slug);
   const prev = i > 0 ? featureSlugs[i - 1] : null;
   const next = i < featureSlugs.length - 1 ? featureSlugs[i + 1] : null;
-  const shot = slug in shots ? shots[slug as keyof typeof shots] : null;
+  const extra = featureExtras[locale][slug];
+  const fallback = defaultHero[slug];
+  const hero: Shot | undefined = extra?.hero ?? (fallback && page.shotAlt ? { file: fallback, alt: page.shotAlt } : undefined);
 
   return (
     <>
@@ -48,20 +49,19 @@ export default function FeatureRoute({ params }: Props) {
           title={page.title}
           lead={page.lead}
         />
-        {shot && page.shotAlt && (
+        {hero && (
           <Container class="pb-16">
-            <Image
-              src={shot}
-              alt={page.shotAlt}
-              loading="eager"
-              sizes="(min-width: 1200px) 1136px, calc(100vw - 48px)"
-              class="block h-auto w-full rounded-xl border"
-            />
+            <ShotFigure shot={hero} eager />
           </Container>
         )}
         {slug === "superweave" && <ScriptCard />}
         <Container class="pb-20">
           <PointGrid points={page.points} />
+          {extra && extra.sections.length > 0 && (
+            <div class="mt-20">
+              <Sections sections={extra.sections} />
+            </div>
+          )}
           <Sources locale={locale} sources={page.sources} />
         </Container>
         <PrevNext locale={locale} prev={prev} next={next} />

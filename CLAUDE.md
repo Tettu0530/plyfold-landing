@@ -19,7 +19,8 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
   classes as shadcn does. Static parts go in `components/` (zero JS); only what needs state goes in
   `islands/`, hydrated with `client:visible` or `client:idle` where possible.
 - **i18n.** Every user-facing string goes in `lib/i18n.ts` for all three locales (en, ja, zh-CN);
-  the copy of the feature pages and the agents page is in `lib/pages.ts`.
+  the copy of the feature pages and the agents page is in `lib/pages.ts`, and their flows,
+  tables, screenshots and the FAQ in `lib/sections.ts`.
   Read the locale with `getLocale()`; link with `<Link>` from `@nowaki-dev/runtime/navigation`.
 - **CSS.** Edit `styles/input.css`, never `styles/tailwind.css` (generated). Tailwind scans
   `routes/`, `components/`, `islands/` and `lib/` only (`@source` in input.css).

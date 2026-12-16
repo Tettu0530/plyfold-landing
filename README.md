@@ -15,6 +15,7 @@ Built with [Nowaki](https://github.com/Tettu0530/nowaki) (Preact islands, Rust t
 pnpm install
 pnpm dev         # Tailwind in watch mode + nowaki dev → http://localhost:3000
 pnpm build       # static export → dist/static
+pnpm deploy:cf   # build, then upload dist/static to the plyfold-landing Worker (Ungrange account)
 pnpm typecheck   # route types + tsc
 ```
 

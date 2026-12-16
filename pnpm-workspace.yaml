@@ -1,3 +1,5 @@
 allowBuilds:
   # prebuilt binaries ship as optional deps; the install script is only a fallback build
   "@parcel/watcher": false
+  # cf only uploads the built site here; the workerd runtime is not run locally
+  workerd: false

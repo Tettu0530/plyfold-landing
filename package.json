@@ -10,7 +10,8 @@
     "css:watch": "tailwindcss -i styles/input.css -o styles/tailwind.css --watch",
     "dev": "pnpm css:build && concurrently -k -n css,nowaki -c gray,cyan \"pnpm css:watch\" \"nowaki dev\"",
     "build": "pnpm css:build && nowaki build --adapter static",
-    "typecheck": "nowaki typegen && tsc --noEmit"
+    "typecheck": "nowaki typegen && tsc --noEmit",
+    "deploy:cf": "pnpm build && cf deploy dist/static"
   },
   "dependencies": {
     "@nowaki-dev/runtime": "1.0.0-rc.3",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "cf": "1.1.0",
     "concurrently": "^10.1.0",
     "nowaki": "1.0.0-rc.3",
     "tailwindcss": "^4.3.5",

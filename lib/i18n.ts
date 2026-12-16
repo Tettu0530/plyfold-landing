@@ -109,7 +109,7 @@ const en = {
   },
   artifacts: {
     title: "Decks and boards, beside the code.",
-    before: "Ask an agent for a slide deck, a whiteboard or a design with",
+    before: "Ask an agent for a slide deck or a whiteboard with",
     after: ", then browse and edit it in the Artifacts pane. Artifacts are kept per session, apart from the worktree.",
     alt: "A slide deck artifact open in the Artifacts pane next to the session that made it",
   },
@@ -201,8 +201,8 @@ const ja: Messages = {
   },
   hero: {
     badge: "Superweave と委任に対応しました",
-    title: "エージェントを並べて動かし、通った結果をマージする。",
-    lead: "Claude Code、Codex、OpenCode、Antigravity のためのデスクトップアプリです。エージェントはそれぞれ専用の git worktree で作業します。それぞれでテストを走らせ、選んだ結果を残せます。",
+    title: "エージェントを並べて動かし、テストに通った結果をマージする。",
+    lead: "Claude Code、Codex、OpenCode、Antigravity のためのデスクトップアプリです。エージェントはそれぞれ専用の git worktree で作業します。各 worktree でテストを走らせて、選んだ結果を残せます。",
     download: "macOS 版をダウンロード",
     source: "GitHub でソースを見る",
     note: "MIT ライセンス。Windows と Linux はプレビュー版です。",
@@ -234,9 +234,9 @@ const ja: Messages = {
     title: "1 つの会話に収まらない作業を。",
     body: "Superweave では、エージェントが短いプログラムを書き、多数のセッションを並列に起動して、その結果をまとめます。委任を使えば、1 つの作業を別のプロファイルに任せられます。",
     points: [
-      "依頼したエージェントの複製ではなく、どのプロファイルやエージェントでも動かせます",
-      "起動されるのは普通のセッションで、開く、止める、マージするができます",
-      "許可するまで動かず、ファイルやネットワークから隔離されて動きます",
+      "依頼したエージェントの複製に限らず、どのプロファイルやエージェントでもセッションを動かせます",
+      "起動されるのは普通のセッションで、開いたり、止めたり、マージしたりできます",
+      "許可するまで始まらず、ファイルやネットワークから隔離された環境で動きます",
     ],
     mockLabel: "例: Superweave が 4 つのプロファイルでテスト作成のセッションを動かしている",
     task: "各モジュールにテストを追加",
@@ -246,7 +246,7 @@ const ja: Messages = {
   artifacts: {
     title: "スライドもボードも、コードの隣で。",
     before: "エージェントに",
-    after: "でスライドやホワイトボード、デザインを作らせ、Artifacts ペインで閲覧、編集できます。Artifact はセッションごとに worktree とは別に保存されます。",
+    after: "でスライドやホワイトボードを作らせ、Artifacts ペインで見たり編集したりできます。Artifact はセッションごとに worktree とは別に保存されます。",
     alt: "スライドの Artifact を、それを作ったセッションの隣の Artifacts ペインで開いている",
   },
   agents: {
@@ -263,7 +263,7 @@ const ja: Messages = {
   features: [
     { title: "セッションとペイン", body: "ペインを自由に分割し、各セッションの状態を確認し、文脈ごと再開できます。" },
     { title: "サイドチャット", body: "セッションの作業を止めずに、読み取り専用のフォークで質問できます。" },
-    { title: "Git と差分", body: "差分の行にコメントし、コミット、プッシュ、マージ、プルリクエストまで行えます。" },
+    { title: "Git と差分", body: "差分の行にコメントし、コミット、プッシュ、マージ、プルリクエストの作成までできます。" },
     { title: "内蔵ツール", body: "ブラウザペイン、セッションのフォルダで開くターミナル、ファイルビューアー。" },
   ],
   install: {
@@ -273,7 +273,7 @@ const ja: Messages = {
     copied: "コピーしました",
     notes: {
       macos: "アプリケーションフォルダに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
-      linux: "プレビュー版です。.deb を入れます。apt がない環境では AppImage を入れます。",
+      linux: "プレビュー版です。.deb を入れ、apt がない環境では AppImage を入れます。",
       windows: "プレビュー版です。PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
     },
     unsignedBefore: "ビルドにはまだ署名がありません。スクリプトで入れれば警告は出ません。",
@@ -380,7 +380,7 @@ const zhCN: Messages = {
   artifacts: {
     title: "幻灯片和白板，就在代码旁边。",
     before: "让智能体通过",
-    after: "制作幻灯片、白板或设计，然后在 Artifacts 窗格中浏览和编辑。Artifact 按会话保存，与 worktree 分开。",
+    after: "制作幻灯片或白板，然后在 Artifacts 窗格中浏览和编辑。Artifact 按会话保存，与 worktree 分开。",
     alt: "在 Artifacts 窗格中打开的幻灯片 Artifact，旁边是创建它的会话",
   },
   agents: {

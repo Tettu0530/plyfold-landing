@@ -45,6 +45,8 @@ const en = {
     more: "Learn more",
     language: "Language",
     github: "Plyfold on GitHub",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
   },
   menu: {
     features: "Features",
@@ -181,6 +183,8 @@ const ja: Messages = {
     more: "詳しく見る",
     language: "言語",
     github: "GitHub の Plyfold",
+    openMenu: "メニューを開く",
+    closeMenu: "メニューを閉じる",
   },
   menu: {
     features: "機能",
@@ -315,6 +319,8 @@ const zhCN: Messages = {
     more: "了解更多",
     language: "语言",
     github: "GitHub 上的 Plyfold",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
   },
   menu: {
     features: "功能",

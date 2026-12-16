@@ -1,0 +1,3 @@
+allowBuilds:
+  # prebuilt binaries ship as optional deps; the install script is only a fallback build
+  "@parcel/watcher": false

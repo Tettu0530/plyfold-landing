@@ -1,0 +1,30 @@
+{
+  "name": "plyfold-landing",
+  "private": true,
+  "description": "Landing page for Plyfold, built with Nowaki",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "css:build": "tailwindcss -i styles/input.css -o styles/tailwind.css --minify",
+    "css:watch": "tailwindcss -i styles/input.css -o styles/tailwind.css --watch",
+    "dev": "pnpm css:build && concurrently -k -n css,nowaki -c gray,cyan \"pnpm css:watch\" \"nowaki dev\"",
+    "build": "pnpm css:build && nowaki build --adapter static",
+    "typecheck": "nowaki typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@nowaki-dev/runtime": "1.0.0-rc.3",
+    "preact": "^11.1.1",
+    "preact-render-to-string": "^6.8.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "nowaki": "1.0.0-rc.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

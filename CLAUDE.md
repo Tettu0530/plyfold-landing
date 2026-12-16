@@ -22,6 +22,9 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
   the copy of the feature pages and the agents page is in `lib/pages.ts`, and their flows,
   tables, screenshots and the FAQ in `lib/sections.ts`.
   Read the locale with `getLocale()`; link with `<Link>` from `@nowaki-dev/runtime/navigation`.
+- **Japanese copy.** Run new or changed Japanese strings through yomiyasu (github.com/Nanaism/yomiyasu)
+  as doc type `promo`: keep catchphrase headings, fix dropped subjects, awkward lists and
+  ambiguous references.
 - **CSS.** Edit `styles/input.css`, never `styles/tailwind.css` (generated). Tailwind scans
   `routes/`, `components/`, `islands/` and `lib/` only (`@source` in input.css).
 - Keep `nowaki` and `@nowaki-dev/runtime` pinned to the same version.

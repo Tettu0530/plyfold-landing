@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { AntigravityMark, Icon, type IconName } from "../components/icons.tsx";
-import claudeLogo from "../assets/agents/claude.svg";
-import codexLogo from "../assets/agents/codex.svg";
-import opencodeLogo from "../assets/agents/opencode.svg";
+import { agentLinks } from "../components/agentLinks.ts";
 
 type Link = { icon: string; title: string; desc: string; href: string };
 
@@ -213,12 +211,7 @@ function FeaturesPanel({ items, onPick }: { items: Link[]; onPick: () => void })
 }
 
 function AgentsPanel(p: NavMenuProps["agents"]) {
-  const agents = [
-    { id: "claude-code", name: "Claude Code", how: p.adapter, logo: claudeLogo },
-    { id: "codex", name: "Codex", how: p.adapter, logo: codexLogo },
-    { id: "opencode", name: "OpenCode", how: "opencode acp", logo: opencodeLogo },
-    { id: "antigravity", name: "Antigravity", how: p.registry, logo: null },
-  ];
+  const agents = agentLinks(p.adapter, p.registry);
   return (
     <div class="p-2">
       <div class="grid grid-cols-2 gap-1">

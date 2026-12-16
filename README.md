@@ -23,13 +23,15 @@ pnpm typecheck   # route types + tsc
 ## Layout
 
 ```
-routes/            pages (_layout.tsx wraps every page)
-components/        server components, no client JS
-islands/           interactive Preact components, the only code that ships JS
-lib/i18n.ts        locales and copy for en / ja / zh-CN
-styles/input.css   Tailwind entry and design tokens
-public/            files served as is (icon.png)
-nowaki.config.mjs  i18n, fonts (Geist, Geist Mono), site URL
+routes/index.tsx     the page: header, hero, then one section component per band
+routes/_layout.tsx   global CSS, favicon, Open Graph defaults
+components/          server components (zero client JS): sections, icons, ui recipes
+islands/             InstallCommand (OS tabs + copy), the only code that ships JS
+lib/i18n.ts          locales, copy for en / ja / zh-CN, links, install commands
+assets/              screenshots (from Plyfold's docs/assets) and agent logos
+styles/input.css     Tailwind entry and design tokens
+public/              files served as is (icon.png)
+nowaki.config.mjs    site URL, i18n, fonts (Geist, Geist Mono)
 ```
 
 ## Locales
@@ -38,6 +40,7 @@ nowaki.config.mjs  i18n, fonts (Geist, Geist Mono), site URL
 
 ## Content and design
 
+- Agent logos: `claude.svg` and `codex.svg` from LobeHub Icons, `opencode.svg` from opencode.ai/brand, `antigravity.svg` from the ACP Registry (the same files Plyfold's app uses). The marks are their owners' trademarks.
 - Copy, numbers and feature descriptions come from Plyfold's README (`README.md`, `README.ja.md`, `README.zh-CN.md`), `CHANGELOG.md` and `docs/`. Don't write claims that those files don't back.
 - The page shows released features only. Unreleased work goes under a roadmap note.
 - The visual design follows Plyfold's `DESIGN.md`: the shadcn/ui neutral dark theme, Geist and Geist Mono, and color only for state. No gradients, glows or emoji icons.

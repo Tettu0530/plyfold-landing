@@ -8,5 +8,5 @@ export const meta = {
 export const head = `<link rel="icon" type="image/png" href="/icon.png">`;
 
 export default function RootLayout({ children }: LayoutProps) {
-  return <div class="min-h-dvh">{children}</div>;
+  return <>{children}</>;
 }

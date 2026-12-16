@@ -1,0 +1,30 @@
+import { Container } from "./ui.tsx";
+import { links, localeHome, localeLabels, locales, t, type Locale } from "../lib/i18n.ts";
+
+export function Footer({ locale }: { locale: Locale }) {
+  const m = t(locale);
+  const link = "text-muted-foreground transition-colors hover:text-foreground";
+  return (
+    <footer class="border-t">
+      <Container class="flex flex-wrap items-center gap-x-7 gap-y-4 py-8 text-[13px] text-muted-foreground">
+        <span class="flex items-center gap-2 text-foreground">
+          <img src="/icon.png" alt="" width={16} height={16} class="rounded-[3px]" />
+          Plyfold
+        </span>
+        <span>{m.footer.license}</span>
+        <a href={links.repo} class={link}>GitHub</a>
+        <a href={links.releases} class={link}>{m.footer.releases}</a>
+        <a href={links.changelog} class={link}>{m.footer.changelog}</a>
+        <nav aria-label={m.nav.language} class="flex gap-4 sm:ml-auto">
+          {locales.map((code) =>
+            code === locale ? (
+              <span aria-current="page" lang={code} class="text-foreground">{localeLabels[code]}</span>
+            ) : (
+              <a href={localeHome(code)} hreflang={code} lang={code} class={link}>{localeLabels[code]}</a>
+            ),
+          )}
+        </nav>
+      </Container>
+    </footer>
+  );
+}

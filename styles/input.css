@@ -82,3 +82,30 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+}
+
+/* Break Japanese headings and leads at phrase boundaries, not inside words (Chromium; others ignore it) */
+@layer base {
+  :lang(ja) :is(h1, h2, h3, p) {
+    word-break: auto-phrase;
+  }
+}

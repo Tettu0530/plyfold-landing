@@ -12,7 +12,7 @@ export function Hero({ locale }: { locale: Locale }) {
         href={links.releases}
         class="inline-flex h-7 items-center gap-2 rounded-md border px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-secondary"
       >
-        <span class="font-mono text-foreground">0.20.1</span>
+        <span class="font-mono text-foreground">0.21.0</span>
         <span>{m.badge}</span>
         <Icon name="arrowRight" size={14} />
       </a>

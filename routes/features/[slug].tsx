@@ -8,6 +8,7 @@ import { Container } from "../../components/ui.tsx";
 import { pathFor, toLocale, type Locale } from "../../lib/i18n.ts";
 import { agentsPages, featurePages, featureSlugs, pageChrome, type FeatureSlug } from "../../lib/pages.ts";
 import { featureExtras, type ScreenFile, type Shot } from "../../lib/sections.ts";
+import { descriptions, shareMeta } from "../../lib/seo.ts";
 
 export const staticPaths = featureSlugs.map((slug) => ({ slug }));
 
@@ -18,8 +19,10 @@ function slugOf(params: { slug: string }): FeatureSlug {
 }
 
 export const meta = ({ params }: Props) => {
-  const page = featurePages[toLocale(getLocale())][slugOf(params)];
-  return { title: `${page.name}: Plyfold`, description: page.lead.replaceAll("`", "") };
+  const locale = toLocale(getLocale());
+  const slug = slugOf(params);
+  const page = featurePages[locale][slug];
+  return { title: `${page.name}: Plyfold`, description: descriptions[locale][slug], ...shareMeta(locale, slug, page.title) };
 };
 
 // The screenshot a page opens with when lib/sections.ts names none.

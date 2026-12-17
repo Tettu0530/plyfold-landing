@@ -10,10 +10,12 @@ import { Install } from "../components/Install.tsx";
 import { Closing } from "../components/Closing.tsx";
 import { Footer } from "../components/Footer.tsx";
 import { t, toLocale } from "../lib/i18n.ts";
+import { shareMeta } from "../lib/seo.ts";
 
 export const meta = () => {
-  const m = t(getLocale()).meta;
-  return { title: m.title, description: m.description };
+  const locale = toLocale(getLocale());
+  const m = t(locale).meta;
+  return { title: m.title, description: m.description, ...shareMeta(locale, "home", m.title) };
 };
 
 export default function Home() {

@@ -11,7 +11,8 @@
     "dev": "pnpm css:build && concurrently -k -n css,nowaki -c gray,cyan \"pnpm css:watch\" \"nowaki dev\"",
     "build": "pnpm css:build && nowaki build --adapter static",
     "typecheck": "nowaki typegen && tsc --noEmit",
-    "deploy:cf": "pnpm build && cf deploy dist/static"
+    "deploy:cf": "pnpm build && cf deploy dist/static",
+    "og": "node scripts/og.mts"
   },
   "dependencies": {
     "@nowaki-dev/runtime": "1.0.0-rc.3",
@@ -19,10 +20,14 @@
     "preact-render-to-string": "^6.8.2"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/cli": "^4.3.5",
+    "budoux": "^0.10.5",
     "cf": "1.1.0",
     "concurrently": "^10.1.0",
     "nowaki": "1.0.0-rc.3",
+    "satori": "^0.65.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0"
   },

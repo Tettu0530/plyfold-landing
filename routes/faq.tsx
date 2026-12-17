@@ -5,12 +5,15 @@ import { PageCta, PageIntro, Rich } from "../components/Page.tsx";
 import { Container } from "../components/ui.tsx";
 import { pathFor, toLocale } from "../lib/i18n.ts";
 import { faqs } from "../lib/sections.ts";
+import { descriptions, shareMeta } from "../lib/seo.ts";
 
 export const meta = () => {
-  const page = faqs[toLocale(getLocale())];
+  const locale = toLocale(getLocale());
+  const page = faqs[locale];
   return {
     title: `${page.name}: Plyfold`,
-    description: page.lead,
+    description: descriptions[locale].faq,
+    ...shareMeta(locale, "faq", page.title),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "FAQPage",

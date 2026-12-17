@@ -16,6 +16,7 @@ pnpm install
 pnpm dev         # Tailwind in watch mode + nowaki dev → http://localhost:3000
 pnpm build       # static export → dist/static
 pnpm deploy:cf   # build, then upload dist/static to the plyfold-landing Worker (Ungrange account)
+pnpm og          # remake the Open Graph images in public/og/ (commit them)
 pnpm typecheck   # route types + tsc
 ```
 
@@ -30,10 +31,13 @@ routes/agents.tsx    the supported agents, one section each (/agents#<agent>)
 routes/faq.tsx       short answers (/faq)
 routes/_layout.tsx   global CSS, favicon, Open Graph defaults
 components/          server components (zero client JS): sections, icons, ui recipes
-islands/             InstallCommand (OS tabs + copy), the only code that ships JS
+islands/             the code that ships JS: InstallCommand, NavMenu (mega menu), MobileMenu
 lib/i18n.ts          locales, copy for en / ja / zh-CN, links, install commands
 lib/pages.ts         copy for the feature pages and the agents page
 lib/sections.ts      flows, tables and screenshots on the feature pages, and the FAQ
+lib/seo.ts           meta descriptions and Open Graph settings per page
+scripts/og.mts       makes the Open Graph images (pnpm og)
+public/og/           the Open Graph images, one per page and locale
 assets/screens/      app screenshots made with mock data (see its README.md)
 assets/              screenshots (from Plyfold's docs/assets) and agent logos
 styles/input.css     Tailwind entry and design tokens

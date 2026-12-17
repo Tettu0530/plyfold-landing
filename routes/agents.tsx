@@ -9,10 +9,12 @@ import { agentsPages, type AgentId } from "../lib/pages.ts";
 import claudeLogo from "../assets/agents/claude.svg";
 import codexLogo from "../assets/agents/codex.svg";
 import opencodeLogo from "../assets/agents/opencode.svg";
+import { descriptions, shareMeta } from "../lib/seo.ts";
 
 export const meta = () => {
-  const page = agentsPages[toLocale(getLocale())];
-  return { title: `${page.name}: Plyfold`, description: page.lead };
+  const locale = toLocale(getLocale());
+  const page = agentsPages[locale];
+  return { title: `${page.name}: Plyfold`, description: descriptions[locale].agents, ...shareMeta(locale, "agents", page.title) };
 };
 
 const logos: Record<AgentId, string | null> = {

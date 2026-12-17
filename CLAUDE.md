@@ -25,6 +25,8 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
 - **Japanese copy.** Run new or changed Japanese strings through yomiyasu (github.com/Nanaism/yomiyasu)
   as doc type `promo`: keep catchphrase headings, fix dropped subjects, awkward lists and
   ambiguous references.
+- **Share images.** Meta descriptions and Open Graph settings are in `lib/seo.ts`. After changing a
+  page's title or screenshot, run `pnpm og` to remake `public/og/<locale>/*.png`, and commit them.
 - **CSS.** Edit `styles/input.css`, never `styles/tailwind.css` (generated). Tailwind scans
   `routes/`, `components/`, `islands/` and `lib/` only (`@source` in input.css).
 - Keep `nowaki` and `@nowaki-dev/runtime` pinned to the same version.

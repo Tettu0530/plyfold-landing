@@ -1,0 +1,78 @@
+diff --git a/src/components/CityCard.tsx b/src/components/CityCard.tsx
+index bf8075d..7003daf 100644
+--- a/src/components/CityCard.tsx
++++ b/src/components/CityCard.tsx
+@@ -1,10 +1,12 @@
+-import { describe, type Forecast } from "../lib/forecast";
++import { describe, upcoming, type Forecast } from "../lib/forecast";
++import { HourlyChart } from "./HourlyChart";
+ 
+-export function CityCard({ forecast }: { forecast: Forecast }) {
++export function CityCard({ forecast, hour }: { forecast: Forecast; hour: number }) {
+   return (
+     <div className="card">
+       <h2>{forecast.city}</h2>
+       <p>{describe(forecast)}</p>
++      <HourlyChart points={upcoming(forecast, hour)} />
+     </div>
+   );
+ }
+diff --git a/src/components/HourlyChart.tsx b/src/components/HourlyChart.tsx
+new file mode 100644
+index 0000000..1713b38
+--- /dev/null
++++ b/src/components/HourlyChart.tsx
+@@ -0,0 +1,20 @@
++import type { HourlyPoint } from "../lib/forecast";
++
++const WIDTH = 320;
++const HEIGHT = 96;
++
++export function HourlyChart({ points }: { points: HourlyPoint[] }) {
++  if (points.length < 2) return null;
++  const temps = points.map((p) => p.temp);
++  const min = Math.min(...temps);
++  const span = Math.max(...temps) - min || 1;
++  const step = WIDTH / (points.length - 1);
++  const path = points
++    .map((p, i) => `${i ? "L" : "M"}${i * step},${HEIGHT - ((p.temp - min) / span) * HEIGHT}`)
++    .join(" ");
++  return (
++    <svg className="hourly" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Temperature, next 12 hours">
++      <path d={path} fill="none" stroke="currentColor" strokeWidth={2} />
++    </svg>
++  );
++}
+diff --git a/src/lib/forecast.ts b/src/lib/forecast.ts
+index 8551fba..0662ab5 100644
+--- a/src/lib/forecast.ts
++++ b/src/lib/forecast.ts
+@@ -3,13 +3,27 @@ export interface Forecast {
+   high: number;
+   low: number;
+   rain: number;
++  hourly: HourlyPoint[];
++}
++
++export interface HourlyPoint {
++  hour: number;
++  temp: number;
++  rain: number;
+ }
+ 
+ export async function fetchForecast(city: string): Promise<Forecast> {
+-  const res = await fetch(`/api/forecast?city=${city}`);
++  const res = await fetch(`/api/forecast?city=${encodeURIComponent(city)}&hourly=24`);
++  if (!res.ok) throw new Error(`Forecast for ${city} failed: ${res.status}`);
+   return res.json();
+ }
+ 
+ export function describe(f: Forecast): string {
+   return `${f.city}: ${f.high}° / ${f.low}°`;
+ }
++
++/** The next `hours` points, starting at the current hour */
++export function upcoming(f: Forecast, from: number, hours = 12): HourlyPoint[] {
++  const start = f.hourly.findIndex((p) => p.hour >= from);
++  return start < 0 ? [] : f.hourly.slice(start, start + hours);
++}

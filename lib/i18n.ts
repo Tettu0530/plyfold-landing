@@ -72,7 +72,7 @@ const en = {
     lead: "A desktop app for Claude Code, Codex, OpenCode and Antigravity. Each agent works in its own git worktree; you run your tests in each and keep the result you pick.",
     download: "Download for macOS",
     source: "Source on GitHub",
-    note: "MIT licensed. Windows and Linux in preview.",
+    note: "MIT licensed. Linux in preview.",
     screenshotAlt:
       "Two sessions side by side working on the same prompt: Claude Code and Codex each follow their own plan and run their tests in separate worktrees",
   },
@@ -160,7 +160,7 @@ const en = {
     notes: {
       macos: "Installs Plyfold.app in Applications. Apple silicon and Intel. The app updates itself after that.",
       linux: "Preview. Installs the .deb, or an AppImage where there is no apt.",
-      windows: "Preview. A per-user install on Windows 10 and 11, from PowerShell.",
+      windows: "A per-user install on Windows 10 and 11, from PowerShell.",
     } satisfies Record<OS, string>,
     unsignedBefore: "The builds are not signed yet. The scripts install without a warning; a file from the",
     releases: "releases",
@@ -230,7 +230,7 @@ const ja: Messages = {
     lead: "Claude Code、Codex、OpenCode、Antigravity のためのデスクトップアプリです。エージェントはそれぞれ専用の git worktree で作業します。各 worktree でテストを走らせて、選んだ結果を残せます。",
     download: "macOS 版をダウンロード",
     source: "GitHub でソースを見る",
-    note: "MIT ライセンス。Windows と Linux はプレビュー版です。",
+    note: "MIT ライセンス。Linux はプレビュー版です。",
     screenshotAlt:
       "同じ指示を受けた 2 つのセッションを並べた画面。Claude Code と Codex がそれぞれの計画に沿って、別々の worktree でテストを実行している",
   },
@@ -318,7 +318,7 @@ const ja: Messages = {
     notes: {
       macos: "アプリケーションフォルダに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
       linux: "プレビュー版です。.deb を入れ、apt がない環境では AppImage を入れます。",
-      windows: "プレビュー版です。PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
+      windows: "PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
     },
     unsignedBefore: "ビルドにはまだ署名がありません。スクリプトで入れれば警告は出ません。",
     releases: "リリース",
@@ -386,7 +386,7 @@ const zhCN: Messages = {
     lead: "一款面向 Claude Code、Codex、OpenCode 和 Antigravity 的桌面应用。每个智能体都在自己的 git worktree 中工作；在每个 worktree 中运行测试，保留你选中的结果。",
     download: "下载 macOS 版",
     source: "在 GitHub 上查看源码",
-    note: "MIT 许可。Windows 和 Linux 为预览版。",
+    note: "MIT 许可。Linux 为预览版。",
     screenshotAlt:
       "并排显示两个接收相同指令的会话：Claude Code 和 Codex 各自按照自己的计划，在不同的 worktree 中运行测试",
   },
@@ -474,7 +474,7 @@ const zhCN: Messages = {
     notes: {
       macos: "将 Plyfold.app 安装到“应用程序”中，支持 Apple 芯片和 Intel。之后应用会自动更新。",
       linux: "预览版。安装 .deb；没有 apt 的系统安装 AppImage。",
-      windows: "预览版。在 PowerShell 中为当前用户安装，支持 Windows 10 和 11。",
+      windows: "在 PowerShell 中为当前用户安装，支持 Windows 10 和 11。",
     },
     unsignedBefore: "构建尚未签名。通过脚本安装不会出现警告；从",
     releases: "Releases",

@@ -179,6 +179,17 @@ function questions(items: string[]) {
   );
 }
 
+/** A card listing names in hairline rows, like the home page's plugin list. */
+function rows(items: string[]) {
+  return h(
+    "div",
+    { position: "absolute", left: 624, top: 120, width: 516, flexDirection: "column", borderRadius: 14, border: `1px solid ${c.border}`, backgroundColor: c.card },
+    ...items.map((name, i) =>
+      h("div", { padding: "15px 24px", fontSize: 24, borderTop: i ? `1px solid ${c.border}` : "none" }, name),
+    ),
+  );
+}
+
 // ---- pages ---------------------------------------------------------------------------------
 const defaultHero: Partial<Record<FeatureSlug, string>> = {
   compare: "assets/compare-candidates.png",
@@ -200,6 +211,7 @@ async function card(locale: Locale, key: PageKey): Promise<El> {
     return frame(locale, p.name, p.title, questions(p.items.slice(0, 4).map((i) => i.q)));
   }
   const page = featurePages[locale][key];
+  if (key === "plugins") return frame(locale, page.name, page.title, rows(page.points.map((p) => p.title)));
   const hero = featureExtras[locale][key]?.hero?.file;
   const file = hero ? `assets/screens/${hero}.png` : defaultHero[key];
   if (!file) throw new Error(`no image for ${key}`);

@@ -5,14 +5,14 @@ import { Container, pillGhost, pillPrimary } from "./ui.tsx";
 import { links, t, type Locale } from "../lib/i18n.ts";
 
 export function Hero({ locale }: { locale: Locale }) {
-  const { hero: m, supporter } = t(locale);
+  const { hero: m, menu, supporter } = t(locale);
   return (
     <Container class="pt-20 pb-20 sm:pt-28 sm:pb-24">
       <a
         href={links.releases}
         class="inline-flex h-7 items-center gap-2 rounded-md border px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-secondary"
       >
-        <span class="font-mono text-foreground">0.21.0</span>
+        <span class="font-mono text-foreground">{menu.latestTitle}</span>
         <span>{m.badge}</span>
         <Icon name="arrowRight" size={14} />
       </a>

@@ -73,7 +73,9 @@ export function Sections({ sections }: { sections: Section[] }) {
                   {s.items.map((item, i) => (
                     <li class="bg-background px-5 py-6">
                       <span class="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 class="mt-3 text-[15px] font-semibold">{item.title}</h3>
+                      <h3 class="mt-3 text-[15px] font-semibold">
+                        <Rich text={item.title} />
+                      </h3>
                       <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
                         <Rich text={item.body} />
                       </p>
@@ -91,7 +93,9 @@ export function Sections({ sections }: { sections: Section[] }) {
                     {s.items.map((item) => (
                       <li class="flex items-start gap-2.5">
                         <Icon name="check" size={14} class="mt-[3px] shrink-0 text-muted-foreground" />
-                        <span>{item}</span>
+                        <span>
+                          <Rich text={item} />
+                        </span>
                       </li>
                     ))}
                   </ul>

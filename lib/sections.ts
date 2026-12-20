@@ -2,7 +2,8 @@
 // locale. Facts come from Plyfold's README, CHANGELOG, docs/workflows.md, docs/agents.md and
 // answers from the main Plyfold session. Screenshots are in assets/screens (see its README.md for
 // how they were made). Don't add: numbers for the Stalled timeout, adapter versions, or how a
-// child session's permission mode is chosen. Text in `backticks` renders as inline code.
+// child session's permission mode is chosen. Plugin numbers come only from the Reference of
+// docs/plugin-guide.md. Text in `backticks` renders as inline code.
 
 import type { Locale } from "./i18n.ts";
 import type { FeatureSlug } from "./pages.ts";
@@ -192,6 +193,44 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
   "built-in-tools": {
     hero: shot("en", "browser-pane"),
     sections: [],
+  },  plugins: {
+    sections: [
+      {
+        kind: "list",
+        title: "What keeps a plugin in its place",
+        items: [
+          "Plyfold never runs native code from a plugin. Commands and providers are declarations only.",
+          "Transforms, reports, hooks and sources are JavaScript in a QuickJS sandbox, with no files, timers or keys, and no network beyond the hosts the plugin declares.",
+          "Permissions are declared in `plugin.json` and shown in plain words before you install. A call the plugin did not declare fails.",
+          "A plugin kept in a repository's `.plyfold/plugins` loads only after you approve it, and any change to its files asks again.",
+          "A plugin's hooks can be turned off in Settings → Plugins.",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "Install a plugin",
+        items: [
+          { title: "A `.plyfold-plugin` file", body: "A plugin is shared as one file: a zip of the plugin folder." },
+          { title: "Open it", body: "Install it from Settings → Plugins → Install from file, drop it on the window, or open it from Finder or Explorer." },
+          { title: "Read what it may do", body: "Plyfold shows the name, the version, the commands, the hooks and permissions in plain words, and every host the plugin can reach. Nothing is added until you confirm." },
+          { title: "Official plugins", body: "Official plugins, such as the OpenKodo provider, are released from their own repository, plyfold-plugins, apart from the app." },
+        ],
+      },
+      {
+        kind: "table",
+        title: "Script limits",
+        columns: ["", "Transform, report", "Hook", "Source"],
+        rows: [
+          ["Script size", "64 KB", "64 KB", "64 KB"],
+          ["Compute at a time", "2 s", "2 s", "2 s"],
+          ["Memory", "32 MB", "32 MB", "32 MB"],
+          ["Whole run, waiting included", "—", "15 min", "30 s"],
+          ["Input", "2 MB", "—", "—"],
+          ["Output", "512 KB", "—", "100 items"],
+        ],
+        note: "From the reference in docs/plugin-guide.md. Everything on this page needs Plyfold 0.25 or later.",
+      },
+    ],
   },
 };
 
@@ -319,6 +358,44 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
   "built-in-tools": {
     hero: shot("ja", "browser-pane"),
     sections: [],
+  },  plugins: {
+    sections: [
+      {
+        kind: "list",
+        title: "プラグインを持ち場から出さない仕組み",
+        items: [
+          "Plyfold はプラグインのネイティブコードを動かしません。コマンドとプロバイダーは宣言だけでできています。",
+          "変換、レポート、フック、ソースは JavaScript で書き、QuickJS のサンドボックスで動きます。スクリプトはファイル、タイマー、キーに触れられず、宣言したホスト以外とは通信できません。",
+          "権限は `plugin.json` で宣言します。Plyfold はインストールの前に、その権限を平易な言葉で表示します。宣言していない呼び出しは失敗します。",
+          "リポジトリの `.plyfold/plugins` に置いたプラグインは、利用者が承認するまで読み込まれません。ファイルが変わるたびに、承認を求め直します。",
+          "プラグインのフックは、設定 → プラグイン で止められます。",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "プラグインを入れる",
+        items: [
+          { title: "`.plyfold-plugin` ファイル", body: "プラグインは、フォルダを zip にした 1 つのファイルで配ります。" },
+          { title: "開く", body: "設定 → プラグイン → ファイルから追加 で選ぶか、ウィンドウにドロップするか、Finder やエクスプローラーから開きます。" },
+          { title: "できることを確かめる", body: "Plyfold は、名前、バージョン、コマンド、フックと権限を平易な言葉で示し、プラグインが通信できるホストもすべて表示します。利用者が確かめて追加を選ぶまで、何も入りません。" },
+          { title: "公式プラグイン", body: "OpenKodo プロバイダーなどの公式プラグインは、アプリとは別のリポジトリ plyfold-plugins から出しています。" },
+        ],
+      },
+      {
+        kind: "table",
+        title: "スクリプトの制限",
+        columns: ["", "変換、レポート", "フック", "ソース"],
+        rows: [
+          ["スクリプトの大きさ", "64 KB", "64 KB", "64 KB"],
+          ["1 回の計算時間", "2 秒", "2 秒", "2 秒"],
+          ["メモリ", "32 MB", "32 MB", "32 MB"],
+          ["実行全体（待ち時間を含む）", "—", "15 分", "30 秒"],
+          ["入力", "2 MB", "—", "—"],
+          ["出力", "512 KB", "—", "100 件"],
+        ],
+        note: "数値は docs/plugin-guide.md のリファレンスによります。このページの機能は、すべて Plyfold 0.25 以降で使えます。",
+      },
+    ],
   },
 };
 
@@ -446,6 +523,44 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
   "built-in-tools": {
     hero: shot("zh-CN", "browser-pane"),
     sections: [],
+  },  plugins: {
+    sections: [
+      {
+        kind: "list",
+        title: "让插件守在自己的位置",
+        items: [
+          "Plyfold 从不运行插件中的原生代码。命令和提供商只是声明。",
+          "转换、报告、钩子和来源是在 QuickJS 沙箱中运行的 JavaScript，无法访问文件、定时器和密钥，也只能连接插件声明的主机。",
+          "权限在 `plugin.json` 中声明，安装前以易懂的文字显示。调用未声明的功能会失败。",
+          "放在仓库 `.plyfold/plugins` 中的插件，在你批准之前不会加载；其文件一有变化，就会再次请求批准。",
+          "可以在 设置 → 插件 中关闭某个插件的钩子。",
+        ],
+      },
+      {
+        kind: "steps",
+        title: "安装插件",
+        items: [
+          { title: "`.plyfold-plugin` 文件", body: "插件以一个文件分发：插件文件夹的 zip。" },
+          { title: "打开它", body: "在 设置 → 插件 → 从文件安装 中选择，拖放到窗口上，或在访达或资源管理器中打开。" },
+          { title: "确认它能做什么", body: "Plyfold 会以易懂的文字显示名称、版本、命令、钩子和权限，以及插件能连接的每个主机。你确认之前，什么都不会添加。" },
+          { title: "官方插件", body: "OpenKodo 提供商等官方插件，从独立于应用的仓库 plyfold-plugins 发布。" },
+        ],
+      },
+      {
+        kind: "table",
+        title: "脚本限制",
+        columns: ["", "转换、报告", "钩子", "来源"],
+        rows: [
+          ["脚本大小", "64 KB", "64 KB", "64 KB"],
+          ["单次计算时间", "2 秒", "2 秒", "2 秒"],
+          ["内存", "32 MB", "32 MB", "32 MB"],
+          ["整次运行（含等待）", "—", "15 分钟", "30 秒"],
+          ["输入", "2 MB", "—", "—"],
+          ["输出", "512 KB", "—", "100 项"],
+        ],
+        note: "数值来自 docs/plugin-guide.md 的参考部分。本页的全部功能需要 Plyfold 0.25 或更高版本。",
+      },
+    ],
   },
 };
 

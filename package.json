@@ -26,6 +26,7 @@
     "cf": "1.1.0",
     "concurrently": "^10.1.0",
     "nowaki": "1.0.0-rc.3",
+    "playwright": "1.58.2",
     "satori": "^0.65.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",

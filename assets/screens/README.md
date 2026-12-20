@@ -1,8 +1,11 @@
 # Screenshots
 
-Rendered from Plyfold's real frontend in a browser (Playwright), with the Tauri IPC replaced by mock data. The repositories (weather-board, forecast-api), sessions and keys are made up. The browser pane's content is an iframe standing in for the native webview, and the window buttons are drawn in.
+Taken from Plyfold 0.25.0's real frontend by `scripts/screens/` (see its README), with the Tauri IPC replaced by mock
+data. The repositories (weather-board, forecast-api), sessions and keys are made up. The browser pane's content is an
+iframe standing in for the native webview, and the window buttons are drawn in.
 
-Width 2400px (panes.png 2560px; composer.png is a 952px crop).
+At 2x: width 2400px (panes.png 2560px; composer.png is a 952px crop). The home page's images in `assets/` are 2560px
+wide.
 
 | File | Alt text |
 |---|---|
@@ -14,5 +17,3 @@ Width 2400px (panes.png 2560px; composer.png is a 952px crop).
 | panes.png | Four panes with working, waiting-for-permission, idle and stalled sessions, and their states in the sidebar |
 | composer.png | The composer close up: model and effort menu, mode, and context usage |
 | usage-limits.png | The header's usage limits opened: 5-hour and weekly remaining for a subscription |
-
-The input placeholders in profiles.png were replaced for the shot (the app's text is out of date and shows ~/bin/gemini for a Claude profile).

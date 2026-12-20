@@ -68,7 +68,7 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { title: "Merge, and keep the record", body: "Merge the candidate you pick. Past comparisons stay browsable by repository, profile and outcome, with the reason for the pick if you wrote one." },
     ],
     sources: [{ label: "README: Compare candidates", href: `${readme.en}compare-candidates` }],
-    shotAlt: "Comparing two candidates: a summary of what they share and where they differ, a verdict, verification commands with their results, and each candidate's time, tokens, cost and changes, next to a diff",
+    shotAlt: "Comparing two candidates: the verdict, the verification commands, and each candidate's time, tokens, cost, changes and check results",
   },
   superweave: {
     icon: "workflow",
@@ -218,7 +218,7 @@ const ja: Record<FeatureSlug, FeaturePage> = {
       { title: "マージして記録を残す", body: "選んだ候補をマージできます。過去の比較はリポジトリ、プロファイル、結果ごとに見返せます。選んだ理由を書いておくこともできます。" },
     ],
     sources: [{ label: "README: 候補を比べる", href: `${readme.ja}候補を比べる` }],
-    shotAlt: "2 つの候補を比べている画面。共通点と違いの要約、判定、検証コマンドとその結果、候補ごとの時間、トークン、費用、変更が並び、隣に差分がある",
+    shotAlt: "2 つの候補を比べている画面。判定と検証コマンドの下に、候補ごとの時間、トークン、費用、変更、チェックの結果が並んでいる",
   },
   superweave: {
     icon: "workflow",
@@ -368,7 +368,7 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { title: "合并并保留记录", body: "合并你选中的候选。过去的比较可以按仓库、配置文件和结果浏览，也可以记下选择的理由。" },
     ],
     sources: [{ label: "README：比较候选", href: `${readme["zh-CN"]}比较候选` }],
-    shotAlt: "比较两个候选的界面：共同点与差异的摘要、判定、验证命令及其结果，以及每个候选的耗时、令牌、费用和更改，旁边是差异",
+    shotAlt: "比较两个候选的界面：判定和验证命令下方，列出每个候选的耗时、令牌、费用、更改和检查结果",
   },
   superweave: {
     icon: "workflow",

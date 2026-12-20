@@ -190,7 +190,7 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { title: "Transforms", body: "A small function that turns a provider's response into its models or usage, for responses that need more than JSON Pointers." },
       { title: "Reports", body: "Read a check's output, such as tests or lint, into passed, failed and skipped counts and the failing tests, shown beside the command in Compare." },
       { title: "Hooks", body: "Run when a turn ends, a session is created, a merge starts, a comparison ends, a pull request is opened, an agent asks for permission, or the Git pane reads the branch's status. A hook before a merge can stop it with a reason." },
-      { title: "Integrations", body: "Hooks reach only the hosts the plugin declares, over HTTPS. You enter keys in Settings → Plugins and Plyfold keeps them in the keychain; a request names a key as `{{secret:name}}`, so the script never sees it." },
+      { title: "Integrations", body: "Hooks reach only the hosts the plugin declares, over HTTPS. You enter keys in Settings → Plugins and Plyfold keeps them in the OS credential store (the macOS Keychain, the Windows Credential Manager or the Secret Service on Linux); a request names a key as `{{secret:name}}`, so the script never sees it." },
       { title: "Sources", body: "List items from a service, such as a repository's open issues. Pick one on the new session screen to start a session or a comparison from its title, text and link." },
     ],
     sources: [
@@ -340,7 +340,7 @@ const ja: Record<FeatureSlug, FeaturePage> = {
       { title: "変換", body: "プロバイダーの応答を計算して、モデルの一覧や使用量に整える小さな関数です。JSON Pointer だけでは読み取れない応答に使います。" },
       { title: "レポート", body: "テストや lint などのチェックの出力から、成功、失敗、スキップの件数と、失敗したテストを読み取ります。読み取った結果は、比較の画面でコマンドの横に表示されます。" },
       { title: "フック", body: "フックが動くのは、ターンの終了、セッションの作成、マージの直前、比較の終了、プルリクエストの作成、エージェントの許可待ち、Git のペインがブランチの状態を読むときです。マージの直前に動くフックは、理由を添えてマージを止められます。" },
-      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけで、通信は HTTPS に限られます。キーは 設定 → プラグイン で入力し、Plyfold がキーチェーンに預かります。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
+      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけで、通信は HTTPS に限られます。キーは 設定 → プラグイン で入力し、Plyfold が OS の認証情報ストア（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に預かります。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
       { title: "ソース", body: "リポジトリの未解決の issue など、サービスの項目を一覧にします。新しいセッションの画面で 1 件を選ぶと、そのタイトル、本文、リンクを使ってセッションや比較を始められます。" },
     ],
     sources: [
@@ -490,7 +490,7 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { title: "转换", body: "一个小函数，把提供商的响应整理成模型列表或用量，用于仅靠 JSON Pointer 无法读取的响应。" },
       { title: "报告", body: "从测试或 lint 等检查的输出中读取通过、失败和跳过的数量以及失败的测试，显示在“比较”中对应命令的旁边。" },
       { title: "钩子", body: "在回合结束、会话创建、合并开始前、比较结束、创建拉取请求、智能体请求授权，或 Git 窗格读取分支状态时运行。合并前的钩子可以附上理由阻止合并。" },
-      { title: "外部集成", body: "钩子只能通过 HTTPS 访问插件声明的主机。密钥在 设置 → 插件 中输入，由 Plyfold 保存在钥匙串中；请求中以 `{{secret:name}}` 引用密钥，脚本永远读不到它。" },
+      { title: "外部集成", body: "钩子只能通过 HTTPS 访问插件声明的主机。密钥在 设置 → 插件 中输入，由 Plyfold 保存在系统的凭据存储中（macOS 钥匙串、Windows 凭据管理器或 Linux 的 Secret Service）；请求中以 `{{secret:name}}` 引用密钥，脚本永远读不到它。" },
       { title: "来源", body: "列出服务中的条目，例如仓库中未关闭的 issue。在新会话界面中选择一项，即可用它的标题、正文和链接开始会话或比较。" },
     ],
     sources: [

@@ -4,6 +4,7 @@ import { Hero } from "../components/Hero.tsx";
 import { Compare } from "../components/Compare.tsx";
 import { Superweave } from "../components/Superweave.tsx";
 import { Artifacts } from "../components/Artifacts.tsx";
+import { Plugins } from "../components/Plugins.tsx";
 import { Agents } from "../components/Agents.tsx";
 import { Features } from "../components/Features.tsx";
 import { Install } from "../components/Install.tsx";
@@ -28,6 +29,7 @@ export default function Home() {
         <Compare locale={locale} />
         <Superweave locale={locale} />
         <Artifacts locale={locale} />
+        <Plugins locale={locale} />
         <Agents locale={locale} />
         <Features locale={locale} />
         <Install locale={locale} />

@@ -1,8 +1,9 @@
 // Copy for the feature pages (/features/<slug>) and the agents page (/agents), in every locale.
 // Facts come from Plyfold's README Features section, docs/workflows.md, docs/agents.md and CHANGELOG.md.
 // Leave out: version numbers of the ACP adapters, numeric limits outside docs/workflows.md, how a
-// delegated or Superweave session's permission mode is chosen (still being designed), and unreleased
-// plugins. Text in `backticks` renders as inline code.
+// delegated or Superweave session's permission mode is chosen (still being designed), and plugin
+// numbers other than those in the Reference of docs/plugin-guide.md. Text in `backticks` renders as
+// inline code.
 
 import type { Locale } from "./i18n.ts";
 
@@ -14,6 +15,7 @@ export const featureSlugs = [
   "profiles-and-keys",
   "built-in-tools",
   "open-artifact",
+  "plugins",
 ] as const;
 export type FeatureSlug = (typeof featureSlugs)[number];
 
@@ -44,6 +46,10 @@ const docs = {
   agents: `${blob}/docs/agents.md`,
   workflows: `${blob}/docs/workflows.md`,
   changelog: `${blob}/CHANGELOG.md`,
+  pluginGuide: `${blob}/docs/plugin-guide.md`,
+  plugins: `${blob}/docs/plugins.md`,
+  pluginExamples: `${repo}/tree/main/examples/plugins`,
+  officialPlugins: "https://github.com/Tettu0530/plyfold-plugins",
 };
 
 const en: Record<FeatureSlug, FeaturePage> = {
@@ -171,6 +177,28 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { label: "openartifact.net", href: "https://openartifact.net/" },
     ],
     shotAlt: "A slide deck artifact open in the Artifacts pane next to the session that made it",
+  },
+  plugins: {
+    icon: "puzzle",
+    name: "Plugins",
+    short: "Commands, providers, hooks and issue sources",
+    title: "Add what your team needs. Plugins run in a sandbox.",
+    lead: "A plugin is a folder with a `plugin.json`. It can add slash commands, API providers, hooks and lists of issues to start from. Plyfold never runs native code from a plugin, and shows what a plugin may do before you install it.",
+    points: [
+      { title: "Slash commands", body: "A command is a prompt template with `{{args}}`, `{{cwd}}`, `{{branch}}` and `{{profile}}`, sent as an ordinary message. Nothing in it runs." },
+      { title: "Providers", body: "An API service that Claude Code, Codex or OpenCode can use with a base URL and a key. A custom-provider profile that picks it suggests the provider's models and shows its usage." },
+      { title: "Transforms", body: "A small function that turns a provider's response into its models or usage, for responses that need more than JSON Pointers." },
+      { title: "Reports", body: "Read a check's output, such as tests or lint, into passed, failed and skipped counts and the failing tests, shown beside the command in Compare." },
+      { title: "Hooks", body: "Run when a turn ends, a session is created, a merge starts, a comparison ends, a pull request is opened, an agent asks for permission, or the Git pane reads the branch's status. A hook before a merge can stop it with a reason." },
+      { title: "Integrations", body: "Hooks reach only the hosts the plugin declares, over HTTPS. You enter keys in Settings → Plugins and Plyfold keeps them in the keychain; a request names a key as `{{secret:name}}`, so the script never sees it." },
+      { title: "Sources", body: "List items from a service, such as a repository's open issues. Pick one on the new session screen to start a session or a comparison from its title, text and link." },
+    ],
+    sources: [
+      { label: "docs/plugin-guide.md: Writing a plugin", href: docs.pluginGuide },
+      { label: "docs/plugins.md: Design", href: docs.plugins },
+      { label: "examples/plugins", href: docs.pluginExamples },
+      { label: "plyfold-plugins", href: docs.officialPlugins },
+    ],
   },
 };
 
@@ -300,6 +328,28 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     ],
     shotAlt: "セッションの横の Artifacts のペインでスライドのアーティファクトを開いている画面",
   },
+  plugins: {
+    icon: "puzzle",
+    name: "プラグイン",
+    short: "コマンド、プロバイダー、フック、issue の一覧",
+    title: "チームに要るものを足す。動くのはサンドボックスの中だけ。",
+    lead: "プラグインは `plugin.json` を置いたフォルダです。スラッシュコマンド、API プロバイダー、フック、作業の起点にする issue の一覧を足せます。Plyfold はプラグインのネイティブコードを動かしません。プラグインに何ができるかは、インストールの前に表示されます。",
+    points: [
+      { title: "スラッシュコマンド", body: "コマンドは、`{{args}}`、`{{cwd}}`、`{{branch}}`、`{{profile}}` を埋め込めるプロンプトのテンプレートです。Plyfold は展開した文面を普通のメッセージとして送り、コマンドの中身を実行しません。" },
+      { title: "プロバイダー", body: "Claude Code、Codex、OpenCode がベース URL とキーで使う API サービスを足せます。カスタムプロバイダーのプロファイルでこれを選ぶと、そのサービスのモデルが候補に出て、使用量も表示されます。" },
+      { title: "変換", body: "プロバイダーの応答を計算して、モデルの一覧や使用量に整える小さな関数です。JSON Pointer だけでは読み取れない応答に使います。" },
+      { title: "レポート", body: "テストや lint などのチェックの出力から、成功、失敗、スキップの件数と、失敗したテストを読み取ります。読み取った結果は、比較の画面でコマンドの横に表示されます。" },
+      { title: "フック", body: "フックが動くのは、ターンの終了、セッションの作成、マージの直前、比較の終了、プルリクエストの作成、エージェントの許可待ち、Git のペインがブランチの状態を読むときです。マージの直前に動くフックは、理由を添えてマージを止められます。" },
+      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけで、通信は HTTPS に限られます。キーは 設定 → プラグイン で入力し、Plyfold がキーチェーンに預かります。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
+      { title: "ソース", body: "リポジトリの未解決の issue など、サービスの項目を一覧にします。新しいセッションの画面で 1 件を選ぶと、そのタイトル、本文、リンクを使ってセッションや比較を始められます。" },
+    ],
+    sources: [
+      { label: "docs/plugin-guide.md: プラグインの作り方（英語）", href: docs.pluginGuide },
+      { label: "docs/plugins.md: 設計（英語）", href: docs.plugins },
+      { label: "examples/plugins", href: docs.pluginExamples },
+      { label: "plyfold-plugins", href: docs.officialPlugins },
+    ],
+  },
 };
 
 const zhCN: Record<FeatureSlug, FeaturePage> = {
@@ -427,6 +477,28 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { label: "openartifact.net", href: "https://openartifact.net/" },
     ],
     shotAlt: "在会话旁边的 Artifacts 窗格中打开的幻灯片制品",
+  },
+  plugins: {
+    icon: "puzzle",
+    name: "插件",
+    short: "命令、提供商、钩子和 issue 列表",
+    title: "按团队所需扩展。插件只在沙箱中运行。",
+    lead: "插件是一个包含 `plugin.json` 的文件夹，可以添加斜杠命令、API 提供商、钩子，以及可作为工作起点的 issue 列表。Plyfold 从不运行插件中的原生代码，并会在安装前显示插件能做什么。",
+    points: [
+      { title: "斜杠命令", body: "命令是一个提示词模板，可以使用 `{{args}}`、`{{cwd}}`、`{{branch}}` 和 `{{profile}}`，展开后作为普通消息发送。其中的内容不会被执行。" },
+      { title: "提供商", body: "添加一个 API 服务，供 Claude Code、Codex 或 OpenCode 通过基础 URL 和密钥使用。选择它的自定义提供商配置文件会提示该服务的模型，并显示其用量。" },
+      { title: "转换", body: "一个小函数，把提供商的响应整理成模型列表或用量，用于仅靠 JSON Pointer 无法读取的响应。" },
+      { title: "报告", body: "从测试或 lint 等检查的输出中读取通过、失败和跳过的数量以及失败的测试，显示在“比较”中对应命令的旁边。" },
+      { title: "钩子", body: "在回合结束、会话创建、合并开始前、比较结束、创建拉取请求、智能体请求授权，或 Git 窗格读取分支状态时运行。合并前的钩子可以附上理由阻止合并。" },
+      { title: "外部集成", body: "钩子只能通过 HTTPS 访问插件声明的主机。密钥在 设置 → 插件 中输入，由 Plyfold 保存在钥匙串中；请求中以 `{{secret:name}}` 引用密钥，脚本永远读不到它。" },
+      { title: "来源", body: "列出服务中的条目，例如仓库中未关闭的 issue。在新会话界面中选择一项，即可用它的标题、正文和链接开始会话或比较。" },
+    ],
+    sources: [
+      { label: "docs/plugin-guide.md：编写插件（英文）", href: docs.pluginGuide },
+      { label: "docs/plugins.md：设计（英文）", href: docs.plugins },
+      { label: "examples/plugins", href: docs.pluginExamples },
+      { label: "plyfold-plugins", href: docs.officialPlugins },
+    ],
   },
 };
 

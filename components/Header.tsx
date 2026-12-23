@@ -38,7 +38,7 @@ export function Header({ locale, path = "/" }: { locale: Locale; path?: string }
   };
   return (
     <header class="sticky top-0 z-20 border-b bg-background/85 backdrop-blur-md">
-      <Container class="flex h-14 items-center gap-6">
+      <Container class="flex h-14 items-center gap-6 max-[359px]:gap-2">
         <a href={home} class="flex items-center gap-2 text-sm font-semibold">
           <img src="/icon.png" alt="" width={20} height={20} class="rounded-[4px]" />
           Plyfold
@@ -46,11 +46,11 @@ export function Header({ locale, path = "/" }: { locale: Locale; path?: string }
         <NavMenu client:idle {...nav} />
         <div class="ml-auto flex items-center gap-1">
           <LanguageMenu locale={locale} label={m.language} path={path} />
-          <a href={links.repo} aria-label={m.github} class={iconButton}>
+          <a href={links.repo} aria-label={m.github} class={`${iconButton} max-[359px]:hidden`}>
             <Icon name="github" />
           </a>
           <a href={`${home}#install`} class={`${pillPrimary} ml-2.5 h-8 px-3.5 text-[13px]`}>
-            <Icon name="download" size={14} />
+            <Icon name="download" size={14} class="max-[359px]:hidden" />
             {m.install}
           </a>
           <span class="ml-1.5">

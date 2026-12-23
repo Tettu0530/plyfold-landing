@@ -2,7 +2,9 @@
 // the macOS window buttons in.
 const { chromium } = require('playwright');
 exports.launch = async function (mockSource, { width = 1200, height = 780 } = {}) {
-  const browser = await chromium.launch({});
+  // PLAYWRIGHT_CHANNEL=chrome uses the installed Chrome when Playwright's own Chromium is missing
+  // Without site isolation off, Chrome draws a cross-origin iframe (the artifact) at 1x in a 2x screenshot
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL, args: ['--disable-site-isolation-trials', '--disable-features=IsolateOrigins,site-per-process'] });
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
   page.on('console', m => { if (['error','warning'].includes(m.type())) console.log('[console]', m.type(), m.text().slice(0, 300)); });
   page.on('pageerror', e => console.log('[pageerror]', e.message, (e.stack||'').split('\n').slice(1,4).join(' | ')));

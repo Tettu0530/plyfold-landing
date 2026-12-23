@@ -18,9 +18,9 @@ module.exports = function mockSource(w, extra = {}) {
       list_profiles: D.d.profiles,
       list_sessions: D.sessions,
       list_repos: repos.map(path => ({ path, settings: repoSettings(path) })),
-      list_tasks: [], waiting_mail: [], mail_asks: [], set_ui_lang: null, 'plugin:webview|set_webview_zoom': null, branch_status: [], git_info: null, scheduled_resumes: [], take_opened_packages: [], list_plugins: [], list_providers: [], shared_mcp: [],
+      list_tasks: [], waiting_mail: [], mail_asks: [], set_ui_lang: null, 'plugin:webview|set_webview_zoom': null, branch_status: [], scheduled_resumes: [], take_opened_packages: [], list_plugins: [], list_providers: [], shared_mcp: [],
       'plugin:window|scale_factor': 2, 'plugin:window|is_fullscreen': false,
-      app_info: { version: '0.25.0', license: 'MIT', repository: 'https://github.com/Tettu0530/plyfold', tauri: '2.9', os_name: 'macOS', os: '15.4', arch: 'aarch64', agents: [] },
+      app_info: { version: '0.28.1', license: 'MIT', repository: 'https://github.com/Tettu0530/plyfold', tauri: '2.9', os_name: 'macOS', os: '15.4', arch: 'aarch64', agents: [] },
       session_history: ({ id }) => { const ev = D.history[id] || []; return { events: ev, upto: ev.length ? ev[ev.length - 1].id : 0 }; },
       transcript_pages: () => null, save_transcript_pages: true,
       session_info: ({ id }) => D.infos[id] || null,
@@ -30,6 +30,10 @@ module.exports = function mockSource(w, extra = {}) {
       get_approval_mode: 'ask', workflows: [], workflow_activity: {}, usage_summary: [],
       profile_quota: { status: 'unsupported', plan: null, windows: [] },
       search_files: [], plugin_commands: [], folder_is_git: true,
+      git_info: ({ id }) => { const f = D.files[id] || []; const r = D.sessions.find(s => s.id === id); return { branch: r?.branch ?? 'main', base: 'main', ahead_base: 0, behind_base: 0, upstream: null, upstream_gone: null, ahead: 0, behind: 0, changed: f.length, commits: [], remote_url: null, web_url: null, fetched_at: null, conflict: null }; },
+      gh_status: null, agents: [], has_context_breakdown: false, context_breakdown: null, setup_progress: null, list_dir: [], file_states: [],
+      start_branches: { default: 'main', current: 'main', local: ['main'], remote: [], fetched: true },
+      repo_file_config: { setup: [], start_branch: null, checks: [], error: null },
     }, D.extra.mock || {});
     for (const [k, v] of Object.entries(D.extra.fns || {})) window.__MOCK__[k] = eval(v);
   })();`;

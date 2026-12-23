@@ -10,6 +10,8 @@
  * Tokens follow the Plyfold desktop app (apps/desktop/src/index.css + ui-tokens.css):
  * shadcn/ui neutral, dark only. Color is for state and diffs, nothing else.
  * No gradients, no glow, no emoji icons (see Plyfold's DESIGN.md).
+ * Motion shows the product at work: the live demos play the app's own states. Transform and opacity
+ * only (plus grid rows for folds), and all of it stops with Reduce motion.
  */
 :root {
   --radius: 0.625rem;
@@ -17,6 +19,7 @@
   --foreground: #fafafa;
   --card: #171717;
   --card-foreground: #fafafa;
+  --popover: #171717;
   --primary: #e5e5e5;
   --primary-foreground: #171717;
   --secondary: #262626;
@@ -31,6 +34,7 @@
 
   --state-working: #34d399;
   --state-permission: #fbbf24;
+  --state-stalled: #fb923c;
   --state-error: #f87171;
 
   /* Kanji, kana and hanzi fall through to a per-language system font */
@@ -45,7 +49,7 @@
 
 @theme inline {
   /* --font-geist / --font-geist-mono come from `fonts` in nowaki.config.mjs */
-  --font-sans: var(--font-geist), var(--font-cjk), system-ui, sans-serif;
+  --font-sans: "Key symbols", var(--font-geist), var(--font-cjk), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, var(--font-cjk), monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -55,6 +59,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -68,7 +73,14 @@
   --color-ring: var(--ring);
   --color-working: var(--state-working);
   --color-permission: var(--state-permission);
+  --color-stalled: var(--state-stalled);
   --color-error: var(--state-error);
+}
+
+/* From the app's index.css: a surface whose corner stays concentric with the 8px controls inside it */
+@utility nested-surface-* {
+  padding: calc(var(--spacing) * --value(number));
+  border-radius: calc(0.5rem + var(--spacing) * --value(number) + 1px);
 }
 
 @layer base {
@@ -96,6 +108,7 @@
     ::before,
     ::after {
       transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
     }
   }
   :focus-visible {
@@ -103,9 +116,139 @@
   }
 }
 
-/* Break Japanese headings and leads at phrase boundaries, not inside words (Chromium; others ignore it) */
+/* Break Japanese at phrase boundaries, not inside words (Chromium; others ignore it), and don't leave a
+   character or two on the last line. Headlines do this themselves in every browser (Title in ui.tsx). */
 @layer base {
-  :lang(ja) :is(h1, h2, h3, p) {
+  html:lang(ja) {
     word-break: auto-phrase;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+}
+
+/* Geist draws ⇧ and ⇥ too thin to read in running text */
+@font-face {
+  font-family: "Key symbols";
+  src: local("LucidaGrande"), local("Lucida Grande"), local("Apple Symbols"), local("Segoe UI Symbol"), local("DejaVu Sans");
+  unicode-range: U+21E5, U+21E7;
+}
+
+@layer components {
+  /* A cross where a band's top line meets the column's side lines */
+  .frame::before,
+  .frame::after {
+    @apply pointer-events-none absolute hidden size-[11px] text-muted-foreground xl:block;
+    content: "";
+    top: -6px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  .frame::before {
+    left: -6px;
+  }
+  .frame::after {
+    right: -6px;
+  }
+
+  /* The app's spinner: a bar at a time. It keeps turning with Reduce motion, as in the app */
+  .spinner {
+    animation: spinner-turn 1.2s steps(12) infinite !important;
+  }
+
+  /* Pane tabs, from the app's index.css */
+  .pane-tab-strip {
+    @apply flex h-8 min-w-0 shrink-0 items-stretch border-b bg-card;
+  }
+  .pane-tab {
+    @apply flex min-w-0 items-center border-r bg-background text-foreground;
+    box-shadow: inset 0 1px var(--muted-foreground);
+  }
+  .pane-tab-label {
+    @apply flex h-full min-w-0 items-center gap-1.5 px-2 text-xs;
+  }
+  .pane-tab-close {
+    @apply flex h-full w-8 shrink-0 items-center justify-center text-muted-foreground;
+  }
+
+  /* The light that passes over running work, from the app's index.css */
+  .shimmer {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    color: var(--foreground);
+  }
+  .shimmer::after {
+    --veil: color-mix(in srgb, var(--shimmer-surface, var(--background)) 37%, transparent);
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 250%;
+    background: linear-gradient(90deg, var(--veil) 0%, var(--veil) 40%, transparent 50%, var(--veil) 60%, var(--veil) 100%);
+    animation: shimmer 2.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer {
+      color: var(--muted-foreground);
+    }
+    .shimmer::after {
+      content: none;
+    }
+  }
+
+  /* A view that replaces another in a demo */
+  .demo-in {
+    animation: demo-in 240ms ease-out;
+  }
+
+  /* Folds without measuring: the row goes between 0fr and 1fr */
+  .collapsible {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease-out;
+  }
+  .collapsible > * {
+    min-height: 0;
+  }
+  .collapsible.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  /* Demos settle in as they scroll into view, where the browser can do it without JS */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  from {
+    transform: translate3d(-60%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }

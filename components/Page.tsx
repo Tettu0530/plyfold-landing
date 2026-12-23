@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { Icon, type IconName } from "./icons.tsx";
-import { Container, pillOutline, pillPrimary } from "./ui.tsx";
+import { Container, pillOutline, pillPrimary, Title } from "./ui.tsx";
 import { pathFor, t, type Locale } from "../lib/i18n.ts";
 import { pageChrome, type Point, type Source } from "../lib/pages.ts";
 
@@ -45,7 +45,7 @@ export function PageIntro({
         </span>
       </div>
       <h1 class="mt-6 max-w-[880px] text-[36px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-[56px] sm:leading-[1.04]">
-        {title}
+        <Title text={title} />
       </h1>
       <p class="mt-6 max-w-[680px] text-[17px] leading-relaxed text-muted-foreground">
         <Rich text={lead} />
@@ -91,7 +91,7 @@ export function PageCta({ locale, children }: { locale: Locale; children?: Compo
     <section class="border-t">
       <Container class="flex flex-col items-start gap-6 py-20 sm:flex-row sm:items-center sm:justify-between">
         <h2 class="text-[28px] leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
-          {pageChrome[locale].ctaTitle}
+          <Title text={pageChrome[locale].ctaTitle} />
         </h2>
         <div class="flex flex-wrap gap-3">
           <a href={`${pathFor("/", locale)}#install`} class={`${pillPrimary} h-11 px-5 text-[15px]`}>

@@ -15,6 +15,11 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
   neutral dark, Geist / Geist Mono, color only for state (`text-working`, `text-permission`,
   `text-error`). No gradients, glows or emoji icons. Tokens are in `styles/input.css`; keep them
   in sync with `apps/desktop/src/index.css` in the Plyfold repo.
+- **Live demos.** The home page shows Plyfold by rebuilding its UI in HTML (`components/app.tsx`,
+  `islands/*Demo.tsx`), not with screenshots. Rebuild what the released app really shows, with its own
+  words (`lib/demo.ts` follows `apps/desktop/src/i18n/`), and mark invented data as an example. Motion
+  shows the product working; it stops off screen and with Reduce motion, and anything that plays by
+  itself has a pause button.
 - **Components.** shadcn/ui and Radix are React; don't add them. Write the markup with Tailwind
   classes as shadcn does. Static parts go in `components/` (zero JS); only what needs state goes in
   `islands/`, hydrated with `client:visible` or `client:idle` where possible.
@@ -22,6 +27,10 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
   the copy of the feature pages and the agents page is in `lib/pages.ts`, and their flows,
   tables, screenshots and the FAQ in `lib/sections.ts`.
   Read the locale with `getLocale()`; link with `<Link>` from `@nowaki-dev/runtime/navigation`.
+- **Japanese line breaks.** Write the copy with plain spaces: `lib/jaSpacing.ts` keeps particles, counters
+  and names from starting a line or splitting. Render headlines with `Title` (or `SectionTitle`), which
+  breaks at 、 and 。 first and then between BudouX phrases; add a phrase it splits wrongly to `whole` in
+  `lib/phrases.ts`. Don't add `<br>`.
 - **Japanese copy.** Run new or changed Japanese strings through yomiyasu (github.com/Nanaism/yomiyasu)
   as doc type `promo`: keep catchphrase headings, fix dropped subjects, awkward lists and
   ambiguous references.

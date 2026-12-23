@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import sharp from "sharp";
-import { loadDefaultJapaneseParser, loadDefaultSimplifiedChineseParser } from "budoux";
+import { pieces } from "../lib/phrases.ts";
 import { locales, t, type Locale } from "../lib/i18n.ts";
 import { agentsPages, featurePages, featureSlugs, type FeatureSlug } from "../lib/pages.ts";
 import { faqs, featureExtras } from "../lib/sections.ts";
@@ -46,33 +46,24 @@ async function shot(file: string) {
   return shots.get(file)!;
 }
 
-/** Splits a title into pieces that may not be broken: words in English, BudouX phrases in Japanese
- * and Chinese. A phrase of one character (plus punctuation) stays with the one before it. */
-const budoux = { ja: loadDefaultJapaneseParser(), "zh-CN": loadDefaultSimplifiedChineseParser() };
-function pieces(locale: Locale, text: string) {
-  if (locale === "en") return text.split(/(?<= )/);
-  const out: string[] = [];
-  for (const phrase of budoux[locale].parse(text)) {
-    const prev = out.at(-1) ?? "";
-    const tiny = [...phrase.replace(/[\p{P}\s]+$/u, "")].length <= 1;
-    const insideWord = /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(phrase); // never split "CLI"
-    if (out.length && (tiny || insideWord)) out[out.length - 1] += phrase;
-    else out.push(phrase);
-  }
-  return out;
-}
-
 /** Breaks a title into lines between pieces, at an estimated width: full-width characters count
  * as one em, others as about 0.5 em (Geist semibold). */
 function lines(locale: Locale, text: string, size: number, max: number) {
   const width = (t: string) => [...t].reduce((w, ch) => w + (/[\u0000-\u024F]/.test(ch) ? 0.5 : 1), 0) * size;
   const out: string[] = [];
   let line = "";
-  for (const piece of pieces(locale, text)) {
-    if (line && width(line + piece) > max) {
+  // Like Title on the site: a clause that doesn't fit after the last one starts a line of its own
+  for (const clause of locale === "en" ? [text] : text.split(/(?<=[、。，])/)) {
+    if (line && width(line + clause) > max) {
       out.push(line);
-      line = piece;
-    } else line += piece;
+      line = "";
+    }
+    for (const piece of pieces(locale, clause)) {
+      if (line && width(line + piece) > max) {
+        out.push(line);
+        line = piece;
+      } else line += piece;
+    }
   }
   if (line) out.push(line);
   return out.map((l) => l.trim());
@@ -185,7 +176,7 @@ function rows(items: string[]) {
     "div",
     { position: "absolute", left: 624, top: 120, width: 516, flexDirection: "column", borderRadius: 14, border: `1px solid ${c.border}`, backgroundColor: c.card },
     ...items.map((name, i) =>
-      h("div", { padding: "15px 24px", fontSize: 24, borderTop: i ? `1px solid ${c.border}` : "none" }, name),
+      h("div", { padding: "16px 24px", fontSize: 22, wordBreak: "keep-all", borderTop: i ? `1px solid ${c.border}` : "none" }, name),
     ),
   );
 }
@@ -211,7 +202,7 @@ async function card(locale: Locale, key: PageKey): Promise<El> {
     return frame(locale, p.name, p.title, questions(p.items.slice(0, 4).map((i) => i.q)));
   }
   const page = featurePages[locale][key];
-  if (key === "plugins") return frame(locale, page.name, page.title, rows(page.points.map((p) => p.title)));
+  if (key === "plugins" || key === "workflows") return frame(locale, page.name, page.title, rows(page.points.map((p) => p.title)));
   const hero = featureExtras[locale][key]?.hero?.file;
   const file = hero ? `assets/screens/${hero}.png` : defaultHero[key];
   if (!file) throw new Error(`no image for ${key}`);

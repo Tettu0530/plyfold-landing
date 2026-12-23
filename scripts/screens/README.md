@@ -12,7 +12,7 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
 | `base.cjs` | Opens the page with the IPC mock and draws the macOS window buttons |
 | `mock.cjs` | Answers to Tauri commands, built from the world |
 | `data.cjs`, `scenario.cjs`, `world.cjs` | Profiles, settings, and the sessions with their transcripts |
-| `scenes.cjs` | Feature page scenes: `git-and-diffs`, `git-pane`, `profiles`, `browser-pane`, `superweave`, `panes`, `composer`, `usage-limits` |
+| `scenes.cjs` | Feature page scenes: `git-and-diffs`, `profiles`, `browser-pane`, `panes`, `composer`, `usage-limits` |
 | `home.cjs` | Home page scenes: `parallel-coding`, `compare-candidates`, `side-chat`, `open-artifact` |
 | `fixture/` | weather-board's files the diffs read, and the page the browser pane shows |
 | `deck/` | The slide deck the Open Artifact scene shows |
@@ -24,7 +24,7 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
 
    ```sh
    mkdir -p /tmp/plyfold-shots && cd /tmp/plyfold-shots
-   git -C ~/projects/plyfold archive v0.25.0 apps/desktop | tar -x
+   git -C ~/projects/plyfold archive v0.28.1 apps/desktop | tar -x
    cd apps/desktop && npm ci && npx vite --port 1430 --strictPort
    ```
 
@@ -38,11 +38,11 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
    export OA_VIEW=$(node scripts/screens/deck.cjs $CLI)
    ```
 
-3. Take every scene, or the ones you name:
+3. Take every scene, or the ones you name (`PLAYWRIGHT_CHANNEL=chrome` uses the installed Chrome):
 
    ```sh
    node scripts/screens/shoot.cjs
-   node scripts/screens/shoot.cjs panes git-pane
+   node scripts/screens/shoot.cjs panes composer
    ```
 
    `PLYFOLD_URL` points at another frontend address (default `http://localhost:1430`).

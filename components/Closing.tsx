@@ -1,4 +1,4 @@
-import { Band, pillOutline, pillPrimary, textLink } from "./ui.tsx";
+import { Band, pillOutline, pillPrimary, textLink, Title } from "./ui.tsx";
 import { links, t, type Locale } from "../lib/i18n.ts";
 
 export function Closing({ locale }: { locale: Locale }) {
@@ -6,7 +6,7 @@ export function Closing({ locale }: { locale: Locale }) {
   return (
     <Band class="py-28 sm:py-36">
       <h2 class="max-w-[820px] text-[40px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance sm:text-[64px] sm:leading-[1.04]">
-        {m.title}
+        <Title text={m.title} />
       </h2>
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <a href="#install" class={`${pillPrimary} h-11 px-5.5 text-[15px]`}>

@@ -1,15 +1,16 @@
 // Copy for the feature pages (/features/<slug>) and the agents page (/agents), in every locale.
 // Facts come from Plyfold's README Features section, docs/workflows.md, docs/agents.md and CHANGELOG.md.
-// Leave out: version numbers of the ACP adapters, numeric limits outside docs/workflows.md, how a
-// delegated or Superweave session's permission mode is chosen (still being designed), and plugin
+// Leave out: version numbers of the ACP adapters, numeric limits outside docs/workflows.md, a
+// workflow's limits other than those in docs/workflows.md, and plugin
 // numbers other than those in the Reference of docs/plugin-guide.md. Text in `backticks` renders as
 // inline code.
 
+import { jaSpacing } from "./jaSpacing.ts";
 import type { Locale } from "./i18n.ts";
 
 export const featureSlugs = [
   "compare",
-  "superweave",
+  "workflows",
   "sessions",
   "git-and-diffs",
   "profiles-and-keys",
@@ -64,29 +65,29 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { title: "Numbers side by side", body: "See each candidate's time, tokens, cost and changes, and a summary of what the candidates share and where they differ." },
       { title: "Your checks in every worktree", body: "Run verification commands (tests, a type check, a build) in each worktree. Results are kept with the candidate's revision and marked stale when it changes." },
       { title: "A second opinion", body: "Ask another agent for a verdict: it reads every candidate's diff, time, tokens and cost and names one. Or review each candidate and send the findings back as a revision request." },
-      { title: "Combine the best parts", body: "Combine selected files from several candidates in a new worktree. The original candidates stay available." },
-      { title: "Merge, and keep the record", body: "Merge the candidate you pick. Past comparisons stay browsable by repository, profile and outcome, with the reason for the pick if you wrote one." },
+      { title: "Combine the best parts", body: "Pick changes hunk by hunk and gather them in a new candidate. Plyfold tries your picks on a throwaway copy first and marks what applies and what conflicts. The original candidates stay as they were." },
+      { title: "Merge or open a PR, and keep the record", body: "Merge the candidate you pick, or open a pull request with a title and description drafted from the comparison. Past comparisons stay browsable by repository, profile and outcome, with the reason for the pick if you wrote one." },
     ],
     sources: [{ label: "README: Compare candidates", href: `${readme.en}compare-candidates` }],
     shotAlt: "Comparing two candidates: the verdict, the verification commands, and each candidate's time, tokens, cost, changes and check results",
   },
-  superweave: {
+  workflows: {
     icon: "workflow",
-    name: "Superweave and delegation",
+    name: "Workflows and delegation",
     short: "Hand work to other profiles, one task or many",
     title: "Hand work to other agents, one task or dozens.",
-    lead: "An agent can hand one task to another profile with `delegate`, or write a short JavaScript program that Superweave runs to start many sessions in parallel and combine what they report. Every session they start is an ordinary Plyfold session.",
+    lead: "An agent can hand one task to another profile with `delegate`, write a short program that runs many sessions as a workflow, or start an Ultra Workflow, where an orchestrator agent plans the work itself. Every session they start is an ordinary Plyfold session.",
     points: [
-      { title: "Delegate one task", body: "With the `delegate` and `list_profiles` tools, an agent hands a task to another profile, even another agent (Claude Code to Codex, for example). It runs in its own worktree and shows under the session that asked, like a subagent." },
-      { title: "Superweave for large work", body: "For work too large for one conversation, the agent writes a script. Plyfold runs it in an isolated runtime with no file system, network or process access; its only way out is the `plyfold` API." },
-      { title: "Any profile, any agent", body: "The sessions a script starts can use any profile and agent, not only copies of the agent that wrote it. Each runs with its own profile's settings." },
-      { title: "Nothing runs until you allow it", body: "Plyfold shows the script above the composer, with its inputs, before it runs. Allow and Deny are Plyfold's own, so an agent's auto-approval cannot start it." },
-      { title: "Watch and stop it", body: "The Superweave tab of the side panel shows the phases, each session's state, profile, model and time, the log and the result. Stop ends the script and every session it started." },
-      { title: "Sessions you can take over", body: "Open any session a workflow started, read it, stop it, review its diff and merge it with the tools you already use. Branching, loops and fan-out run in the script, not in the parent agent's context." },
+      { title: "Delegate one task", body: "With `delegate` and `list_profiles`, an agent hands a task to another profile, even another agent (Claude Code to Codex, for example). It runs in its own worktree and shows under the session that asked." },
+      { title: "A workflow for known steps", body: "For work too large for one conversation, the agent writes a script. Plyfold runs it in an isolated runtime with no file system, network or process access; its only way out is the `plyfold` API." },
+      { title: "An Ultra Workflow for a goal", body: "When the steps cannot be written down in advance, give a goal and limits. An orchestrator session plans tasks with dependencies, starts a session for each, checks them with the commands you declared and reports back." },
+      { title: "Checked, then allowed", body: "Plyfold tries a script against stand-ins before you see it, so a syntax error or an unknown profile goes back to the agent. You then allow or deny it on Plyfold's own card; an agent's auto-approval cannot start it." },
+      { title: "Limits Plyfold enforces", body: "Pick the sandbox its sessions run in: Read-only, Workspace write or Full access. Even Full access stays inside each session's worktree. Allowed profiles, commands, a token budget and the number of sessions are limits too." },
+      { title: "Sessions you can take over", body: "Any profile and agent can do the work. Open a session a workflow started, read it, stop it, review its diff and merge it with the tools you already use." },
     ],
     sources: [
-      { label: "docs/workflows.md: Superweave", href: docs.workflows },
-      { label: "Changelog: 0.19.0 and 0.20.0", href: docs.changelog },
+      { label: "docs/workflows.md", href: docs.workflows },
+      { label: "Changelog: 0.27.0 and 0.28.0", href: docs.changelog },
     ],
   },
   sessions: {
@@ -100,8 +101,10 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { title: "Split any pane", body: "Split right with ⌘\\ or down with ⌘⇧\\, drag sessions and panes to rearrange them, and resize by dragging the boundaries." },
       { title: "The whole turn", body: "The transcript shows messages, thoughts, tool calls, inline diffs, the agent's plan and running subagents." },
       { title: "Side chat", body: "⌘J asks about a session in a read-only fork beside it, while the session keeps working." },
+      { title: "Needs you", body: "One inbox (⌘⇧I) for everything waiting on you across sessions: permission requests, questions, workflows to allow, errors and failed checks. Answer most of them right there." },
+      { title: "Rewind and fork", body: "Continue in a new session from just before a message, or from right after a reply, with the worktree's files as they were. The original session stays as it is." },
       { title: "Hand over and review", body: "Hand a session over to another profile, or have another agent review each turn's diff." },
-      { title: "Queue, rest and reopen", body: "A task queue runs a set number of sessions at a time. Idle sessions can rest to free memory, and reopen with their conversation when the agent supports `session/load`." },
+      { title: "Queue, rest and reopen", body: "A task queue runs a set number of sessions at a time. Suspend an idle session to free memory and resume it later. Each session brings back the panes you had open around it." },
       { title: "The composer", body: "Switch model, effort and mode (⇧⇥ cycles modes), with context usage, tokens, tok/s and cost where the agent reports them." },
       { title: "Files, commands, attachments", body: "`@` mentions a file, `/` lists the agent's slash commands. Attach images and files with ⌘U, by pasting or by dropping them. Messages typed during a turn wait and go when it ends." },
     ],
@@ -120,8 +123,10 @@ const en: Record<FeatureSlug, FeaturePage> = {
     points: [
       { title: "A diff pane", body: "⌘⇧D opens the changes in unified or split layout: uncommitted changes, or everything committed against a branch you choose." },
       { title: "Comments as one review", body: "Comment on line ranges and send all the comments to the agent as one review request." },
-      { title: "A Git pane", body: "See the branch, upstream, pull request and its checks, and the commit history." },
-      { title: "Commit to pull request", body: "Commit, push, pull, merge into the original branch, open a pull request with `gh`, or discard." },
+      { title: "One next step", body: "The Git pane puts one step forward: commit, push and create the PR, sync, resolve a conflict, fix failing checks, or clean up once merged. When there is nothing to do, it says why." },
+      { title: "Commit to pull request", body: "The commit box is always at the top, and the session's agent can write the message. Push and create the PR in one step with `gh`, or merge into the start branch." },
+      { title: "Hand the trouble back", body: "Have the agent resolve a conflict or fix failing checks: it gets the files, or the checks by name with their links." },
+      { title: "Setup kept in the repository", body: "`.plyfold.yaml` declares setup commands, the start branch and the default checks; `.worktreeinclude` lists untracked files to copy. Setup commands run only after you allow them." },
       { title: "Open it elsewhere", body: "Open a worktree in Zed, Cursor, VS Code or the file manager." },
     ],
     sources: [{ label: "README: Git and diffs", href: `${readme.en}git-and-diffs` }],
@@ -148,14 +153,16 @@ const en: Record<FeatureSlug, FeaturePage> = {
   "built-in-tools": {
     icon: "terminal",
     name: "Built-in tools",
-    short: "A browser pane, terminals, a file viewer",
-    title: "The browser and terminal are already beside the session.",
+    short: "A browser, terminals, a file explorer and editor",
+    title: "The browser, terminal and files, beside the session.",
     lead: "Open the dev server the agent started, a terminal in the session's folder, or a file it wrote, in a pane next to the conversation.",
     points: [
       { title: "A browser pane", body: "Open dev servers the agent started, or any site. It is a native webview, so sites that forbid framing work and sign-ins stay." },
       { title: "Terminals", body: "Open terminals in the session's folder." },
-      { title: "A file viewer", body: "Read Markdown and local files without leaving the app." },
-      { title: "Search and notifications", body: "⌘K searches sessions, and notifications tell you when a turn finishes or a permission request waits." },
+      { title: "A file explorer", body: "Browse the session's whole working folder, with changed files marked. Search names or contents, or jump to a file with ⌘P. PDF, SVG, video, audio and CSV files open too." },
+      { title: "Ask about lines", body: "Select lines in a file and ask the session's agent to explain, review or fix them. Requests from several files go as one message." },
+      { title: "A Markdown editor", body: "Edit Markdown with slash commands and movable blocks. If the agent changes the same file, both edits are merged line by line; where they overlap, you choose." },
+      { title: "Search and notifications", body: "⌘K searches sessions, comparisons and recent files, and notifications tell you when a turn finishes or a permission request waits." },
       { title: "Your shortcuts, updates", body: "Change keyboard shortcuts, and update in the app." },
       { title: "An event log", body: "Every ACP message is logged, with secrets redacted." },
     ],
@@ -208,35 +215,35 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     name: "候補を比べる",
     short: "同じ指示を 2〜4 個のエージェントに。各 worktree でテスト",
     title: "同じ課題を複数のエージェントに。選んだ根拠も残す。",
-    lead: "新しいセッションの画面で「比較」をオンにし、プロファイルを 2〜4 個選びます。それぞれが専用の worktree で同じ指示を受け、横に並んで開きます。どの候補も同じ方法で確かめてから、選んだものをマージします。",
+    lead: "新しいセッションの画面で「比較」をオンにして、プロファイルを 2〜4 個選びます。各候補は専用の worktree で同じ指示を受け取って、横に並んで開きます。どの候補も同じ手順で確かめてから、選んだものをマージします。",
     points: [
       { title: "同じ指示、別々の worktree", body: "各候補は専用のブランチで作業します。リポジトリのセットアップとポートも候補ごとに用意されるので、変更が混ざりません。" },
       { title: "数字を並べて比べる", body: "候補ごとの時間、トークン、費用、変更を並べて見られます。候補の共通点と違いの要約も出せます。" },
-      { title: "各 worktree で検証", body: "検証コマンド（テスト、型チェック、ビルド）を各 worktree で実行できます。結果は候補のリビジョンと結びつけて保存され、候補が変わると「古い」と表示されます。" },
-      { title: "別のエージェントの意見", body: "別のエージェントに判定を頼めます。そのエージェントが各候補の差分、時間、トークン、費用を読んで、1 つを挙げます。候補ごとにレビューし、指摘を修正依頼として送ることもできます。" },
-      { title: "良いところを組み合わせる", body: "複数の候補から選んだファイルを、新しい worktree にまとめられます。元の候補はそのまま残ります。" },
-      { title: "マージして記録を残す", body: "選んだ候補をマージできます。過去の比較はリポジトリ、プロファイル、結果ごとに見返せます。選んだ理由を書いておくこともできます。" },
+      { title: "各 worktree で検証", body: "検証コマンド（テスト、型チェック、ビルド）を各 worktree で実行できます。結果は候補のリビジョンに結びつけて保存されるので、候補が変わると、もう一度実行が必要だと表示されます。" },
+      { title: "別のエージェントの意見", body: "別のエージェントに判定を頼めます。判定役が各候補の差分、時間、トークン、費用を読んで、1 つを挙げます。候補ごとのレビューを頼んで、指摘を修正依頼として送ることもできます。" },
+      { title: "良いところを組み合わせる", body: "変更をハンク単位で選んで、新しい候補にまとめられます。選んだ変更は Plyfold が使い捨てのコピーで先に試して、取り込めるものと衝突するものを表示します。元の候補はそのまま残ります。" },
+      { title: "マージか PR。記録も残る", body: "選んだ候補をマージするか、プルリクエストを作成できます。タイトルと本文は、比較の内容をもとに用意されます。過去の比較はリポジトリ、プロファイル、結果ごとに見返せます。選んだ理由を書いておくこともできます。" },
     ],
     sources: [{ label: "README: 候補を比べる", href: `${readme.ja}候補を比べる` }],
     shotAlt: "2 つの候補を比べている画面。判定と検証コマンドの下に、候補ごとの時間、トークン、費用、変更、チェックの結果が並んでいる",
   },
-  superweave: {
+  workflows: {
     icon: "workflow",
-    name: "Superweave と委任",
+    name: "ワークフローと委任",
     short: "ほかのプロファイルに任せる。1 件でも、数十件でも",
     title: "ほかのエージェントに任せる。1 件でも、数十件でも。",
-    lead: "エージェントは `delegate` で別のプロファイルに 1 件の作業を任せられます。大きな作業ではエージェントが短い JavaScript を書き、Superweave がそれを実行して多数のセッションを並列に動かし、結果をまとめます。起動したセッションは、どれも普通の Plyfold のセッションです。",
+    lead: "エージェントは `delegate` で別のプロファイルに 1 件の作業を任せられます。大きな作業では、短いプログラムを書いて多数のセッションをワークフローとして動かします。Ultra ワークフローなら、オーケストレーターが計画から受け持ちます。起動したセッションは、どれも普通の Plyfold のセッションです。",
     points: [
-      { title: "1 件を任せる", body: "`delegate` と `list_profiles` のツールで、別のプロファイルや別のエージェントに作業を任せられます（Claude Code から Codex へ、など）。任された作業は専用の worktree で動き、頼んだセッションの下にサブエージェントのように表示されます。" },
-      { title: "大きな作業は Superweave で", body: "1 つの会話に収まらない作業では、エージェントがスクリプトを書きます。Plyfold はそれを、ファイル、ネットワーク、プロセスに触れられない隔離環境で動かします。外とやり取りする手段は `plyfold` の API だけです。" },
-      { title: "どのプロファイルでも、どのエージェントでも", body: "スクリプトが起動するセッションには、書いたエージェントの複製だけでなく、どのプロファイルとエージェントも使えます。各セッションは自分のプロファイルの設定で動きます。" },
-      { title: "許可するまで動かない", body: "Plyfold は実行の前に、スクリプトとその入力を入力欄の上に表示します。許可と拒否のボタンは Plyfold 自身のものなので、エージェントの自動承認では始まりません。" },
-      { title: "見守って、止める", body: "サイドパネルの Superweave タブに、フェーズ、各セッションの状態、プロファイル、モデル、時間、ログ、結果が出ます。停止すると、スクリプトと起動したセッションがすべて止まります。" },
-      { title: "引き継げるセッション", body: "ワークフローが起動したセッションは、開く、読む、止める、差分を見る、マージする、といったいつもの操作ができます。分岐やループ、並列化はスクリプトの中で動くので、親のエージェントの文脈には入りません。" },
+      { title: "1 件を任せる", body: "`delegate` と `list_profiles` のツールで、別のプロファイルや別のエージェントに作業を任せられます（Claude Code から Codex へ、など）。任された作業は専用の worktree で動き、頼んだセッションの下に表示されます。" },
+      { title: "手順が決まっているならワークフロー", body: "1 つの会話に収まらない作業では、エージェントがスクリプトを書きます。Plyfold はそれを、ファイル、ネットワーク、プロセスに触れられない隔離環境で動かします。外とやり取りする手段は `plyfold` の API だけです。" },
+      { title: "目標だけ決まっているなら Ultra ワークフロー", body: "手順を前もって書けない作業では、目標と上限を渡します。オーケストレーターのセッションが依存関係つきの計画を立てて、タスクごとにセッションを起動します。結果は、宣言済みのコマンドで確かめてから報告します。" },
+      { title: "検査してから、許可を求める", body: "Plyfold はスクリプトを見せる前に、モックを使って試走させます。構文エラーや存在しないプロファイルがあれば、エージェントに差し戻します。許可と拒否のボタンは Plyfold 自身のものなので、エージェントの自動承認では始まりません。" },
+      { title: "上限は Plyfold が守らせる", body: "セッションのサンドボックスは、読み取り専用、worktree への書き込み、フルアクセスから選べます。フルアクセスでも、範囲は各セッションの worktree の中だけです。使えるプロファイル、コマンド、トークン、セッション数にも上限を付けられます。" },
+      { title: "引き継げるセッション", body: "作業には、どのプロファイルとエージェントも使えます。ワークフローが起動したセッションは、開く、読む、止める、差分を見る、マージするなど、いつもの操作ができます。" },
     ],
     sources: [
-      { label: "docs/workflows.md: Superweave（英語）", href: docs.workflows },
-      { label: "Changelog: 0.19.0 と 0.20.0（英語）", href: docs.changelog },
+      { label: "docs/workflows.md（英語）", href: docs.workflows },
+      { label: "Changelog: 0.27.0 と 0.28.0（英語）", href: docs.changelog },
     ],
   },
   sessions: {
@@ -244,34 +251,38 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     name: "セッションと入力欄",
     short: "ペインの分割、サイドチャット、タスクのキュー",
     title: "たくさんのセッションを、全部見えるところに。",
-    lead: "セッションはリポジトリごとに状態つきでまとまり、自由に分割したペインで開きます。入力欄から、エージェントのモデル、モード、スラッシュコマンドを使えます。",
+    lead: "リポジトリごとに状態つきでまとまったセッションを、自由に分割したペインで開けます。入力欄から、エージェントのモデル、モード、スラッシュコマンドを使えます。",
     points: [
-      { title: "状態がひと目でわかる", body: "サイドバーにはセッションがリポジトリごとにまとまり、状態（作業中、許可待ち、無応答、待機中、停止、エラー）が出ます。" },
-      { title: "ペインを自由に分割", body: "⌘\\ で右に、⌘⇧\\ で下に分割できます。セッションやペインはドラッグで並べ替え、境界をドラッグして大きさを変えられます。" },
+      { title: "状態がひと目でわかる", body: "サイドバーではセッションがリポジトリごとにまとまっていて、それぞれの状態（作業中、許可待ち、無応答、待機中、停止、エラー）が表示されます。" },
+      { title: "ペインを自由に分割", body: "⌘\\ で右に、⌘⇧\\ で下に分割できます。セッションやペインの並べ替えも、境界を動かしてのサイズ変更も、ドラッグでできます。" },
       { title: "ターンの中身をすべて", body: "会話にはメッセージ、思考、ツールの呼び出し、インラインの差分、エージェントの計画、動いているサブエージェントが表示されます。" },
-      { title: "サイドチャット", body: "⌘J でセッションの読み取り専用のフォークを横に開き、質問できます。元のセッションは作業を続けます。" },
+      { title: "サイドチャット", body: "⌘J でセッションの読み取り専用のフォークを横に開いて質問できます。元のセッションは作業を続けます。" },
+      { title: "対応待ち", body: "許可の確認、質問、許可を待つワークフロー、エラー、失敗したチェックを、全セッションから 1 か所（⌘⇧I）に集めます。ほとんどは、その場で答えられます。" },
+      { title: "巻き戻しと分岐", body: "メッセージの直前、または返答の直後から、新しいセッションで続けられます。worktree のファイルも、その時点の状態に戻せます。元のセッションはそのまま残ります。" },
       { title: "引き継ぎとレビュー", body: "セッションを別のプロファイルに引き継いだり、ターンごとの差分を別のエージェントにレビューさせたりできます。" },
-      { title: "キュー、休止、再開", body: "タスクのキューで、決めた数ずつセッションを動かせます。使っていないセッションは休ませてメモリを空け、エージェントが `session/load` に対応していれば会話ごと開き直せます。" },
+      { title: "キュー、休止、再開", body: "タスクのキューで、決めた数ずつセッションを動かせます。使っていないセッションは一時停止してメモリを空けて、あとで再開できます。セッションを開くと、そのとき並べていたペインも戻ります。" },
       { title: "入力欄", body: "model、effort、mode を切り替えられます（⇧⇥ で mode を順に切り替え）。エージェントが報告する場合は、コンテキストの使用量、トークン、tok/s、費用も出ます。" },
-      { title: "ファイル、コマンド、添付", body: "`@` でファイルを指定し、`/` でエージェントのスラッシュコマンドを補完します。画像やファイルは ⌘U、貼り付け、ドロップで添付できます。ターンの途中に打ったメッセージは、そのターンが終わってから送られます。" },
+      { title: "ファイル、コマンド、添付", body: "`@` でファイルの指定、`/` でエージェントのスラッシュコマンドの補完ができます。画像やファイルは ⌘U、貼り付け、ドロップで添付できます。ターンの途中に打ったメッセージは、そのターンが終わってから送られます。" },
     ],
     sources: [
       { label: "README: セッションとペイン", href: `${readme.ja}セッションとペイン` },
       { label: "README: 入力欄", href: `${readme.ja}入力欄` },
     ],
-    shotAlt: "テストを実行中のセッションの横にサイドチャットを開き、元の会話についての質問に答えている画面",
+    shotAlt: "テストを実行中のセッションの横にサイドチャットを開いて、元の会話についての質問に答えている画面",
   },
   "git-and-diffs": {
     icon: "gitBranch",
     name: "Git と差分",
     short: "行へのコメント、コミット、マージ、プルリクエスト",
     title: "エージェントが作業した場所で、変更を確かめる。",
-    lead: "コーディングのセッションはそれぞれ専用の git worktree で動き、差分は git から作ります。差分を読んでコメントし、アプリを離れずに最後まで進められます。",
+    lead: "コーディングのセッションは、それぞれ専用の git worktree で動きます。git から作った差分を読んでコメントを付けたら、アプリを離れずに最後まで進められます。",
     points: [
-      { title: "差分のペイン", body: "⌘⇧D で、変更を統合と左右の 2 つの表示で開きます。未コミットの変更か、選んだブランチに対するコミット済みの変更を見られます。" },
-      { title: "コメントを 1 回のレビューに", body: "行の範囲にコメントを付け、まとめて 1 回のレビュー依頼としてエージェントに送れます。" },
-      { title: "Git のペイン", body: "ブランチ、上流、プルリクエストとそのチェック、コミットの履歴が出ます。" },
-      { title: "コミットからプルリクエストまで", body: "コミット、push、pull、元のブランチへのマージ、`gh` でのプルリクエストの作成、変更の破棄ができます。" },
+      { title: "差分のペイン", body: "⌘⇧D で、変更を統合表示か左右表示で開けます。未コミットの変更か、選んだブランチに対するコミット済みの変更を見られます。" },
+      { title: "コメントを 1 回のレビューに", body: "行の範囲にコメントを付けて、まとめて 1 回のレビュー依頼としてエージェントに送れます。" },
+      { title: "次にすることを 1 つ", body: "Git のペインは、次の一手を 1 つだけ示します。コミット、push と PR の作成、同期、競合の解決、失敗したチェックの修正、マージ後の片付けです。することがないときは、その理由を示します。" },
+      { title: "コミットからプルリクエストまで", body: "コミット欄はいつも一番上にあります。メッセージはセッションのエージェントに書かせることもできます。`gh` を使った push と PR の作成は 1 回の操作で済みます。開始ブランチにマージすることもできます。" },
+      { title: "困ったらエージェントに戻す", body: "競合の解決や、失敗したチェックの修正をエージェントに任せられます。競合したファイルや、失敗したチェックの名前とリンクが、エージェントに渡ります。" },
+      { title: "準備の手順はリポジトリに", body: "`.plyfold.yaml` にセットアップのコマンド、開始ブランチ、既定のチェックを書きます。コピーする未追跡ファイルは `.worktreeinclude` に並べます。セットアップのコマンドは、許可するまで動きません。" },
       { title: "ほかのアプリで開く", body: "worktree を Zed、Cursor、VS Code、ファイルマネージャーで開けます。" },
     ],
     sources: [{ label: "README: Git と差分", href: `${readme.ja}git-と差分` }],
@@ -281,12 +292,12 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     name: "プロファイルとキー",
     short: "CLI ごとに複数のログイン。キーは OS に保存",
     title: "1 つの CLI に、複数のキーとログインを。混ざらずに。",
-    lead: "プロファイルは、エージェントと認証情報、必要なら専用の設定ディレクトリの組み合わせです。同じ CLI に仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを持たせ、セッションごとに選べます。",
+    lead: "プロファイルは、エージェントと認証情報、必要なら専用の設定ディレクトリの組み合わせです。同じ CLI に仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを持たせて、セッションごとに選べます。",
     points: [
       { title: "3 種類の認証", body: "CLI 自身のログイン、キーを使う公式 API、カスタムプロバイダー（ベース URL とキー）から選べます。" },
       { title: "混ざらない", body: "専用の設定ディレクトリを持つプロファイルは、ログインと履歴をいつもの CLI の設定と分けて保ちます。シェルのキーが入り込むこともありません。" },
-      { title: "キーは OS に保存", body: "API キーは macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service に保存し、起動時に環境変数としてだけエージェントに渡します。画面には末尾 4 文字だけを出します。" },
-      { title: "接続テスト", body: "接続テストでは、設定したモデルと、エージェントが報告するモデルを比べ、最初の文字が出るまでの時間も確かめられます。" },
+      { title: "キーは OS に保存", body: "API キーは macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service に保存します。エージェントには、起動時に環境変数でだけ渡します。画面に出すのは末尾 4 文字だけです。" },
+      { title: "接続テスト", body: "接続テストでは、設定したモデルとエージェントが報告するモデルを比べます。最初の文字が出るまでの時間も確かめられます。" },
       { title: "使用量の上限", body: "サブスクリプションの使用量の上限をヘッダーに表示します。API キーのプロファイルは、上限に達したときに別のキーへ切り替えられます。上限が解除されると、Plyfold が指示を送り直します。" },
       { title: "MCP サーバー", body: "MCP サーバーは全プロファイルで共有することも、プロファイルごとに設定することもできます。指定できるのは、ローカルのコマンドか、HTTP や SSE のアドレスです。トークンやヘッダーは OS の認証情報ストアに保存します。" },
     ],
@@ -298,16 +309,18 @@ const ja: Record<FeatureSlug, FeaturePage> = {
   "built-in-tools": {
     icon: "terminal",
     name: "内蔵のツール",
-    short: "ブラウザ、ターミナル、ファイルビューアー",
-    title: "ブラウザもターミナルも、セッションのすぐ横に。",
+    short: "ブラウザ、ターミナル、ファイルの閲覧と編集",
+    title: "ブラウザもターミナルもファイルも、セッションのすぐ横に。",
     lead: "エージェントが起動した dev サーバー、セッションのフォルダのターミナル、エージェントが書いたファイルを、会話の隣のペインで開けます。",
     points: [
-      { title: "ブラウザのペイン", body: "エージェントが起動した dev サーバーや任意のサイトを開けます。ネイティブの WebView なので、埋め込みを禁止しているサイトも表示でき、ログインも保たれます。" },
+      { title: "ブラウザのペイン", body: "エージェントが起動した dev サーバーや任意のサイトを開けます。ネイティブの WebView なので、埋め込みを禁止しているサイトも表示できて、ログインも保たれます。" },
       { title: "ターミナル", body: "セッションのフォルダでターミナルを開けます。" },
-      { title: "ファイルビューアー", body: "Markdown やローカルのファイルを、アプリの中で読めます。" },
-      { title: "検索と通知", body: "⌘K でセッションを検索できます。ターンの終了や許可の確認は通知でお知らせします。" },
+      { title: "ファイルエクスプローラー", body: "セッションの作業フォルダ全体を見渡せます。変更のあるファイルには印が付きます。名前や内容で検索できるほか、⌘P ですぐに開けます。PDF、SVG、動画、音声、CSV も表示できます。" },
+      { title: "行を選んで頼む", body: "ファイルの行を選んで、説明、レビュー、修正をセッションのエージェントに頼めます。複数のファイルへの依頼も、1 通にまとめて送れます。" },
+      { title: "Markdown エディター", body: "スラッシュコマンドとブロックの並べ替えを使って、Markdown を編集できます。エージェントが同じファイルを変えたときは、両方の変更を行単位で統合します。重なった場合は、どちらを残すか選べます。" },
+      { title: "検索と通知", body: "⌘K でセッション、比較、最近開いたファイルを検索できます。ターンの終了や許可の確認は通知でお知らせします。" },
       { title: "ショートカットと更新", body: "キーボードショートカットを変えられます。アプリ自体の更新も、アプリの中でできます。" },
-      { title: "イベントログ", body: "ACP のメッセージはすべてイベントログに記録し、秘密の値は伏せます。" },
+      { title: "イベントログ", body: "ACP のメッセージは、秘密の値を伏せたうえで、すべてイベントログに記録します。" },
     ],
     sources: [{ label: "README: 内蔵のツール", href: `${readme.ja}内蔵のツール` }],
   },
@@ -316,17 +329,17 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     name: "Open Artifact",
     short: "スライドとホワイトボードをペインで",
     title: "スライドもボードも、コードの隣で。",
-    lead: "Plyfold は Open Artifact を内蔵しています。stdio の MCP に対応したエージェントにスライドやホワイトボードを作らせ、Artifacts のペインで一覧と編集ができます。",
+    lead: "Plyfold は Open Artifact を内蔵しています。stdio の MCP に対応したエージェントにスライドやホワイトボードを作らせて、アーティファクトのペインで一覧表示や編集ができます。",
     points: [
       { title: "セッションの中で頼む", body: "作業中のセッションでそのまま頼めます。エージェントがその場で作ります。" },
-      { title: "一覧と編集", body: "セッションのアーティファクトを、作ったセッションの隣の Artifacts のペインで開けます。" },
+      { title: "一覧と編集", body: "セッションのアーティファクトを、作ったセッションの隣のペインで開けます。" },
       { title: "worktree とは別に", body: "アーティファクトは worktree とは別に、セッションごとに保存されます。コードの変更とは混ざりません。" },
     ],
     sources: [
       { label: "README: 内蔵のツール", href: `${readme.ja}内蔵のツール` },
       { label: "openartifact.net", href: "https://openartifact.net/" },
     ],
-    shotAlt: "セッションの横の Artifacts のペインでスライドのアーティファクトを開いている画面",
+    shotAlt: "セッションの横のペインでスライドのアーティファクトを開いている画面",
   },
   plugins: {
     icon: "puzzle",
@@ -335,12 +348,12 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     title: "チームに要るものを足す。動くのはサンドボックスの中だけ。",
     lead: "プラグインは `plugin.json` を置いたフォルダです。スラッシュコマンド、API プロバイダー、フック、作業の起点にする issue の一覧を足せます。Plyfold はプラグインのネイティブコードを動かしません。プラグインに何ができるかは、インストールの前に表示されます。",
     points: [
-      { title: "スラッシュコマンド", body: "コマンドは、`{{args}}`、`{{cwd}}`、`{{branch}}`、`{{profile}}` を埋め込めるプロンプトのテンプレートです。Plyfold は展開した文面を普通のメッセージとして送り、コマンドの中身を実行しません。" },
+      { title: "スラッシュコマンド", body: "コマンドは、`{{args}}`、`{{cwd}}`、`{{branch}}`、`{{profile}}` を埋め込めるプロンプトのテンプレートです。Plyfold は展開した文面を普通のメッセージとして送るだけで、コマンドの中身は実行しません。" },
       { title: "プロバイダー", body: "Claude Code、Codex、OpenCode がベース URL とキーで使う API サービスを足せます。カスタムプロバイダーのプロファイルでこれを選ぶと、そのサービスのモデルが候補に出て、使用量も表示されます。" },
       { title: "変換", body: "プロバイダーの応答を計算して、モデルの一覧や使用量に整える小さな関数です。JSON Pointer だけでは読み取れない応答に使います。" },
       { title: "レポート", body: "テストや lint などのチェックの出力から、成功、失敗、スキップの件数と、失敗したテストを読み取ります。読み取った結果は、比較の画面でコマンドの横に表示されます。" },
       { title: "フック", body: "フックが動くのは、ターンの終了、セッションの作成、マージの直前、比較の終了、プルリクエストの作成、エージェントの許可待ち、Git のペインがブランチの状態を読むときです。マージの直前に動くフックは、理由を添えてマージを止められます。" },
-      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけで、通信は HTTPS に限られます。キーは 設定 → プラグイン で入力し、Plyfold が OS の認証情報ストア（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に預かります。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
+      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけです。通信は HTTPS に限られます。キーは 設定 → プラグイン で入力すると、Plyfold が OS の認証情報ストア（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に保存します。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
       { title: "ソース", body: "リポジトリの未解決の issue など、サービスの項目を一覧にします。新しいセッションの画面で 1 件を選ぶと、そのタイトル、本文、リンクを使ってセッションや比較を始められます。" },
     ],
     sources: [
@@ -364,29 +377,29 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { title: "并排比较数据", body: "查看每个候选的耗时、令牌、费用和更改，以及候选之间共同点与差异的摘要。" },
       { title: "在每个 worktree 中验证", body: "在每个 worktree 中运行验证命令（测试、类型检查、构建）。结果与候选的版本绑定保存，候选发生变化后会标记为过期。" },
       { title: "另一个智能体的意见", body: "请另一个智能体给出判定：它读取每个候选的差异、耗时、令牌和费用，并选出一个。也可以逐个审查候选，把发现作为修改请求发回。" },
-      { title: "组合各自的长处", body: "把多个候选中选中的文件合并到新的 worktree 中。原来的候选仍然保留。" },
-      { title: "合并并保留记录", body: "合并你选中的候选。过去的比较可以按仓库、配置文件和结果浏览，也可以记下选择的理由。" },
+      { title: "组合各自的长处", body: "按 hunk 挑选更改，汇集成一个新的候选。Plyfold 会先在一次性副本上试用你的选择，标出可应用和有冲突的部分。原来的候选保持不变。" },
+      { title: "合并或创建 PR，并保留记录", body: "合并你选中的候选，或创建拉取请求，标题和描述会根据比较内容起草。过去的比较可以按仓库、配置文件和结果浏览，也可以记下选择的理由。" },
     ],
     sources: [{ label: "README：比较候选", href: `${readme["zh-CN"]}比较候选` }],
     shotAlt: "比较两个候选的界面：判定和验证命令下方，列出每个候选的耗时、令牌、费用、更改和检查结果",
   },
-  superweave: {
+  workflows: {
     icon: "workflow",
-    name: "Superweave 与委派",
+    name: "工作流与委派",
     short: "把工作交给其他配置文件，一个或许多个",
     title: "把工作交给其他智能体，一个任务或几十个。",
-    lead: "智能体可以用 `delegate` 把一个任务交给另一个配置文件；面对更大的工作，它可以写一段简短的 JavaScript，由 Superweave 运行，并行启动许多会话并汇总结果。它们启动的每个会话都是普通的 Plyfold 会话。",
+    lead: "智能体可以用 `delegate` 把一个任务交给另一个配置文件；面对更大的工作，它可以写一段简短的程序，以工作流的形式运行许多会话。使用 Ultra 工作流时，则由编排智能体自己制定计划。它们启动的每个会话都是普通的 Plyfold 会话。",
     points: [
-      { title: "委派一个任务", body: "通过 `delegate` 和 `list_profiles` 工具，智能体可以把任务交给另一个配置文件，甚至另一个智能体（例如从 Claude Code 交给 Codex）。任务在自己的 worktree 中运行，像子智能体一样显示在发起的会话下方。" },
-      { title: "大型工作交给 Superweave", body: "对于一次对话容纳不下的工作，智能体会写一个脚本。Plyfold 在隔离的运行时中执行它，无法访问文件系统、网络或进程；它与外部交互的唯一途径是 `plyfold` API。" },
-      { title: "任意配置文件，任意智能体", body: "脚本启动的会话可以使用任意配置文件和智能体，而不只是编写脚本的智能体的副本。每个会话都按自己配置文件的设置运行。" },
-      { title: "未经允许不会运行", body: "运行前，Plyfold 会在输入框上方显示脚本及其输入。允许和拒绝按钮属于 Plyfold 自身，因此智能体的自动批准无法启动它。" },
-      { title: "查看与停止", body: "侧边面板的 Superweave 标签页显示各阶段、每个会话的状态、配置文件、模型和耗时，以及日志和结果。停止会结束脚本及其启动的所有会话。" },
-      { title: "可以接手的会话", body: "工作流启动的会话可以像平常一样打开、阅读、停止、查看差异并合并。分支、循环和并行都在脚本中运行，不会占用父智能体的上下文。" },
+      { title: "委派一个任务", body: "通过 `delegate` 和 `list_profiles` 工具，智能体可以把任务交给另一个配置文件，甚至另一个智能体（例如从 Claude Code 交给 Codex）。任务在自己的 worktree 中运行，显示在发起的会话下方。" },
+      { title: "步骤明确时用工作流", body: "对于一次对话容纳不下的工作，智能体会写一个脚本。Plyfold 在隔离的运行时中执行它，无法访问文件系统、网络或进程；它与外部交互的唯一途径是 `plyfold` API。" },
+      { title: "只有目标时用 Ultra 工作流", body: "无法事先写明步骤时，给出目标和限制即可。编排会话会制定带依赖关系的计划，为每个任务启动会话，用你声明的命令检查，最后汇报结果。" },
+      { title: "先检查，再请你允许", body: "在给你看之前，Plyfold 会用替身试运行脚本，语法错误或不存在的配置文件会退回给智能体。允许和拒绝按钮属于 Plyfold 自身，因此智能体的自动批准无法启动它。" },
+      { title: "由 Plyfold 执行的限制", body: "可以选择会话的沙盒：只读、工作区写入或完全访问。即使是完全访问，也只限于各会话的 worktree。可用的配置文件、命令、Token 和会话数量也都可以设限。" },
+      { title: "可以接手的会话", body: "任意配置文件和智能体都可以承担工作。工作流启动的会话可以像平常一样打开、阅读、停止、查看差异并合并。" },
     ],
     sources: [
-      { label: "docs/workflows.md：Superweave（英文）", href: docs.workflows },
-      { label: "Changelog：0.19.0 与 0.20.0（英文）", href: docs.changelog },
+      { label: "docs/workflows.md（英文）", href: docs.workflows },
+      { label: "Changelog：0.27.0 与 0.28.0（英文）", href: docs.changelog },
     ],
   },
   sessions: {
@@ -400,8 +413,10 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { title: "任意拆分窗格", body: "⌘\\ 向右拆分，⌘⇧\\ 向下拆分。拖动会话和窗格即可重新排列，拖动边界可调整大小。" },
       { title: "完整的一轮", body: "对话中显示消息、思考过程、工具调用、内联差异、智能体的计划以及正在运行的子智能体。" },
       { title: "侧边对话", body: "⌘J 在旁边打开会话的只读分叉，用来提问，原会话继续工作。" },
+      { title: "待处理", body: "把所有会话中等待你处理的事项集中到一处（⌘⇧I）：权限请求、问题、等待允许的工作流、错误和失败的检查。大多数可以当场回应。" },
+      { title: "回退与分叉", body: "可以从某条消息之前，或某条回复之后，用新会话继续，worktree 中的文件也可恢复到当时的状态。原会话保持不变。" },
       { title: "交接与审查", body: "可以把会话交接给另一个配置文件，或让另一个智能体审查每一轮的差异。" },
-      { title: "排队、休眠与重新打开", body: "任务队列按设定的数量运行会话。空闲的会话可以休眠以释放内存；如果智能体支持 `session/load`，重新打开时对话也会恢复。" },
+      { title: "排队、休眠与重新打开", body: "任务队列按设定的数量运行会话。空闲的会话可以暂停以释放内存，之后再恢复。打开会话时，之前围绕它排列的窗格也会一并恢复。" },
       { title: "输入框", body: "切换 model、effort 和 mode（⇧⇥ 依次切换 mode）。智能体提供相关数据时，还会显示上下文用量、令牌、tok/s 和费用。" },
       { title: "文件、命令与附件", body: "输入 `@` 引用文件，输入 `/` 补全智能体的斜杠命令。可以通过 ⌘U、粘贴或拖放附加图片和文件。一轮进行中输入的消息会在本轮结束后发送。" },
     ],
@@ -420,8 +435,10 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
     points: [
       { title: "差异窗格", body: "⌘⇧D 以统一或左右布局打开更改：未提交的更改，或相对于所选分支已提交的全部更改。" },
       { title: "评论汇成一次审查", body: "对行范围添加评论，并作为一次审查请求发送给智能体。" },
-      { title: "Git 窗格", body: "显示分支、上游、拉取请求及其检查结果，以及提交历史。" },
-      { title: "从提交到拉取请求", body: "可以提交、推送、拉取、合并到原分支、用 `gh` 创建拉取请求，或丢弃更改。" },
+      { title: "只给出一个下一步", body: "Git 窗格每次只提示一个步骤：提交、推送并创建 PR、同步、解决冲突、修复失败的检查，或在合并后清理。没有可做的事时，会说明原因。" },
+      { title: "从提交到拉取请求", body: "提交框始终位于顶部，提交信息也可以让会话的智能体撰写。用 `gh` 一步完成推送并创建 PR，或合并到起始分支。" },
+      { title: "把麻烦交还给智能体", body: "可以让智能体解决冲突或修复失败的检查：它会收到冲突的文件，或失败检查的名称和链接。" },
+      { title: "准备步骤保存在仓库中", body: "`.plyfold.yaml` 声明初始化命令、起始分支和默认检查；`.worktreeinclude` 列出要复制的未跟踪文件。初始化命令只有在你允许后才会运行。" },
       { title: "在其他应用中打开", body: "可以在 Zed、Cursor、VS Code 或文件管理器中打开 worktree。" },
     ],
     sources: [{ label: "README：Git 与差异", href: `${readme["zh-CN"]}git-与差异` }],
@@ -448,14 +465,16 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
   "built-in-tools": {
     icon: "terminal",
     name: "内置工具",
-    short: "浏览器窗格、终端、文件查看器",
-    title: "浏览器和终端就在会话旁边。",
+    short: "浏览器、终端、文件浏览与编辑",
+    title: "浏览器、终端和文件，就在会话旁边。",
     lead: "在对话旁边的窗格中打开智能体启动的开发服务器、会话文件夹中的终端，或它写下的文件。",
     points: [
       { title: "浏览器窗格", body: "打开智能体启动的开发服务器或任意网站。它使用原生 WebView，因此禁止嵌入的网站也能显示，登录状态也会保留。" },
       { title: "终端", body: "在会话的文件夹中打开终端。" },
-      { title: "文件查看器", body: "在应用内阅读 Markdown 和本地文件。" },
-      { title: "搜索与通知", body: "⌘K 搜索会话；轮次结束或有授权请求时会发出通知。" },
+      { title: "文件浏览器", body: "浏览会话的整个工作文件夹，有更改的文件会带标记。可以按名称或内容搜索，也可以用 ⌘P 快速打开。PDF、SVG、视频、音频和 CSV 也能显示。" },
+      { title: "选中几行来提问", body: "在文件中选中若干行，让会话的智能体解释、审查或修复。来自多个文件的请求可以合成一条消息发送。" },
+      { title: "Markdown 编辑器", body: "用斜杠命令和可移动的块编辑 Markdown。如果智能体更改了同一个文件，双方的更改会逐行合并；有重叠时由你选择。" },
+      { title: "搜索与通知", body: "⌘K 搜索会话、比较和最近打开的文件；轮次结束或有授权请求时会发出通知。" },
       { title: "快捷键与更新", body: "可以自定义键盘快捷键，并在应用内更新。" },
       { title: "事件日志", body: "所有 ACP 消息都会写入事件日志，其中的机密信息会被隐藏。" },
     ],
@@ -502,7 +521,7 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
   },
 };
 
-export const featurePages: Record<Locale, Record<FeatureSlug, FeaturePage>> = { en, ja, "zh-CN": zhCN };
+export const featurePages: Record<Locale, Record<FeatureSlug, FeaturePage>> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };
 
 /** Page chrome shared by the feature and agents pages. */
 export const pageChrome: Record<Locale, { features: string; sources: string; previous: string; next: string; ctaTitle: string }> = {
@@ -547,7 +566,7 @@ const enAgents: AgentsPage = {
   ],
   more: {
     title: "Add more agents",
-    body: "Add agents from the ACP Registry in Profiles → Add agents, or define any ACP agent in `config.toml`.",
+    body: "Add agents from the ACP Registry in Profiles → Add agents, or add any other ACP agent by its command under Custom.",
     points: [
       "Agents started through npx or uvx are pinned to the registry's version",
       "Agents that ship as binaries are downloaded and checked against the registry's SHA-256",
@@ -563,17 +582,17 @@ const enAgents: AgentsPage = {
 const jaAgents: AgentsPage = {
   name: "エージェント",
   title: "いつもの CLI を、ACP でそのまま。",
-  lead: "Plyfold は独自のエージェントループを持ちません。各エージェントを stdio の ACP サーバーとして起動し、その動きを表示し、許可の確認に答え、git の作業を受け持ちます。",
+  lead: "Plyfold は独自のエージェントループを持ちません。各エージェントを stdio の ACP サーバーとして起動して、その動きを表示します。許可の確認への応答や git の作業も、Plyfold が受け持ちます。",
   labels: { start: "Plyfold の起動方法", signIn: "ログイン", profiles: "プロファイルの分離", notes: "注意" },
   agents: [
     { id: "claude-code", name: "Claude Code", start: "ACP アダプター。初回に `npx` で取得します", signIn: "CLI 自身のログイン、API キー、カスタムプロバイダー", profiles: "専用の設定ディレクトリ（`CLAUDE_CONFIG_DIR`）", notes: ["使用量の上限を設定ディレクトリごとに確認できます"] },
     { id: "codex", name: "Codex", start: "ACP アダプター。初回に `npx` で取得します", signIn: "CLI 自身のログイン、API キー、カスタムプロバイダー", profiles: "専用の設定ディレクトリ（`CODEX_HOME`）", notes: ["使用量の上限を設定ディレクトリごとに確認できます"] },
     { id: "opencode", name: "OpenCode", start: "`opencode acp`", signIn: "CLI 自身のログイン、またはプロファイルごとのキー", profiles: "専用のデータディレクトリ（`XDG_DATA_HOME`）", notes: ["先に `opencode` を入れて、`PATH` に通しておいてください"] },
-    { id: "antigravity", name: "Antigravity", start: "初めてセッションで使うときに ACP Registry からダウンロードし、Registry の SHA-256 で確認します", signIn: "ターミナルで一度 `agy` でログインすれば、Plyfold がそれを使います。Gemini の API キーも使えます", profiles: "専用の設定ディレクトリ（`GEMINI_HOME`）。プロファイルごとに別の Google アカウントでログインできます", notes: ["初回の起動にはネットワークが必要です", "fork に対応していないため、サイドチャットは使えません", "Google のエージェントとして Gemini CLI に代わって内蔵されました。Gemini CLI は ACP Registry から追加できます"] },
+    { id: "antigravity", name: "Antigravity", start: "初めてセッションで使うときに ACP Registry からダウンロードして、Registry の SHA-256 で確認します", signIn: "ターミナルで一度 `agy` でログインすれば、Plyfold がそれを使います。Gemini の API キーも使えます", profiles: "専用の設定ディレクトリ（`GEMINI_HOME`）。プロファイルごとに別の Google アカウントでログインできます", notes: ["初回の起動にはネットワークが必要です", "fork に対応していないため、サイドチャットは使えません", "Google のエージェントとして Gemini CLI に代わって内蔵されました。Gemini CLI は ACP Registry から追加できます"] },
   ],
   more: {
     title: "エージェントを追加する",
-    body: "プロファイル → エージェントを追加 から、ACP Registry のエージェントを追加できます。`config.toml` で任意の ACP エージェントを定義することもできます。",
+    body: "プロファイル → エージェントを追加 から、ACP Registry のエージェントを追加できます。Registry にない ACP エージェントも、起動コマンドを指定して追加できます。",
     points: [
       "npx や uvx で起動するエージェントは、Registry に載っているバージョンに固定されます",
       "バイナリで配布されるエージェントは、ダウンロードして Registry の SHA-256 で確認します",
@@ -599,7 +618,7 @@ const zhAgents: AgentsPage = {
   ],
   more: {
     title: "添加更多智能体",
-    body: "在配置文件 → 添加智能体中，可以从 ACP Registry 添加智能体。也可以在 `config.toml` 中定义任意 ACP 智能体。",
+    body: "在配置文件 → 添加智能体中，可以从 ACP Registry 添加智能体。不在 Registry 中的 ACP 智能体，也可以通过启动命令添加。",
     points: [
       "通过 npx 或 uvx 启动的智能体固定为 Registry 中的版本",
       "以二进制分发的智能体会被下载并用 Registry 的 SHA-256 校验",
@@ -612,4 +631,4 @@ const zhAgents: AgentsPage = {
   ],
 };
 
-export const agentsPages: Record<Locale, AgentsPage> = { en: enAgents, ja: jaAgents, "zh-CN": zhAgents };
+export const agentsPages: Record<Locale, AgentsPage> = { en: enAgents, ja: jaSpacing(jaAgents), "zh-CN": zhAgents };

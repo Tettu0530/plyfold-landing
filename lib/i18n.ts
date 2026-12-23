@@ -1,7 +1,7 @@
+import { jaSpacing } from "./jaSpacing.ts";
 // Nowaki routes locales but doesn't translate: the strings live here.
 // Facts come from Plyfold's README.md / README.ja.md / README.zh-CN.md, CHANGELOG.md and docs/.
-// UI terms in the mocks (Idle, Passed, Merge this run, ...) match the app's own dictionaries
-// (apps/desktop/src/i18n/{en,ja,zh}). Keep them in sync.
+// The words inside the live demos are in lib/demo.ts.
 
 export const locales = ["en", "ja", "zh-CN"] as const;
 export type Locale = (typeof locales)[number];
@@ -37,7 +37,7 @@ const en = {
   },
   nav: {
     compare: "Compare",
-    superweave: "Superweave",
+    workflows: "Workflows",
     artifacts: "Artifacts",
     changelog: "Changelog",
     install: "Install",
@@ -57,58 +57,54 @@ const en = {
     resourceItems: [
       { icon: "book", title: "README", desc: "Overview, install and where data lives", href: "https://github.com/Tettu0530/plyfold#readme" },
       { icon: "fileText", title: "Agents and profiles", desc: "Built-in agents, keys and logins", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "Superweave", desc: "How a workflow runs, and its script API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
+      { icon: "workflow", title: "Workflows", desc: "How a workflow runs, and its script API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
       { icon: "puzzle", title: "Plugin guide", desc: "Write a plugin, with a reference", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
       { icon: "history", title: "Changelog", desc: "What shipped in each release", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "Roadmap", desc: "What comes next", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "Latest release",
-    latestTitle: "0.25.0",
-    latestDesc: "Plugin hooks for permission waits, pull requests and branch status, and sources that start a session from an issue. Downloads for macOS, Windows and Linux.",
+    latestTitle: "0.28.1",
+    latestDesc: "Ultra Workflow, the Needs you inbox, rewind and fork, and a new Git pane. Downloads for macOS, Windows and Linux.",
   },
   hero: {
-    badge: "Start a session from an issue",
+    badge: "Ultra Workflow and the Needs you inbox",
     title: "Run coding agents side by side. Merge the one that passes.",
     lead: "A desktop app for Claude Code, Codex, OpenCode and Antigravity. Each agent works in its own git worktree; you run your tests in each and keep the result you pick.",
     download: "Download for macOS",
     source: "Source on GitHub",
     note: "MIT licensed. Linux in preview.",
-    screenshotAlt:
-      "Two sessions side by side working on the same prompt: Claude Code and Codex each follow their own plan and run their tests in separate worktrees",
+    stagesLabel: "One task, from prompt to pull request",
+    stages: [
+      { name: "Run", body: "The same prompt, a worktree per agent.", alt: "Claude Code and Codex work on the same prompt side by side, each following its own plan" },
+      { name: "Check", body: "Your tests in every worktree, then a verdict.", alt: "Two candidates compared: npm test and the type check pass in both worktrees, and the verdict picks candidate 1" },
+      { name: "Combine", body: "Take the best hunks from each.", alt: "Combining two candidates: one hunk of cache.test.ts and docs/caching.md are picked, and both apply" },
+      { name: "Ship", body: "Merge it, or open the pull request.", alt: "A pull request drafted from the comparison, pushed and opened, with its checks passed" },
+    ],
   },
   compare: {
-    title: "Same task. Several agents. Keep the evidence.",
-    body: "Pick 2 to 4 profiles. Each gets the same prompt in a worktree of its own. Run your tests in every one, ask another agent for a verdict, then merge the candidate you pick.",
+    title: "Same task. Several agents. Take the best hunks.",
+    body: "Pick 2 to 4 profiles and give them one prompt. When both answers have something you want, combine them hunk by hunk. Plyfold tries your picks on a throwaway copy first, so conflicts show before anything is created.",
     points: [
       "Results are marked stale when the candidate changes",
-      "Combine selected files into a new worktree",
-      "Past comparisons stay browsable",
+      "Another agent can give a verdict, or review each candidate",
+      "Create the pull request straight from the comparison",
     ],
-    mockLabel: "Example: two candidates compared, with their tests passed and a verdict",
-    candidate: "Candidate",
-    time: "Time",
-    tokens: "Tokens",
-    cost: "Cost",
-    changes: "Changes",
-    files: (n: number) => `${n} files`,
-    passed: "Passed",
-    verdict: "Verdict: take this",
-    idle: "Idle",
-    diff: "Diff",
-    merge: "Merge this run",
+    tryIt: "Try it: pick cache.ts and see it conflict.",
   },
-  superweave: {
+  inbox: {
+    title: "Many sessions. One place that needs you.",
+    body: "Permission requests, questions, workflows to allow, errors and failed checks from every session arrive in one inbox. Answer there and stay where you are.",
+    points: ["⌘⇧I opens it from anywhere", "Allow several requests of one kind at once, after you see the list", "On macOS, the Dock badge shows how many wait"],
+  },
+  workflows: {
     title: "Work too large for one conversation.",
-    body: "With Superweave, an agent writes a short program that starts many sessions in parallel, waits for them and combines what they report. Delegation hands a single task to another profile.",
+    body: "When the steps are known, an agent writes a script that runs many sessions in parallel. When only the goal is known, an Ultra Workflow gives it to an orchestrator that plans, starts and checks the tasks.",
     points: [
       "Any profile and agent, not copies of the one that asked",
-      "Every session is a normal one you can open, stop and merge",
-      "Runs only after you allow it, isolated from files and network",
+      "Nothing starts until you allow it",
+      "Access stays inside each session's worktree, within the limits you set",
     ],
-    mockLabel: "Example: a Superweave run starting test sessions on four profiles",
-    task: "Add tests for every module",
-    working: "Working",
-    done: "Done",
+    kinds: "Kind of workflow",
   },
   artifacts: {
     title: "Decks and boards, beside the code.",
@@ -146,12 +142,15 @@ const en = {
       "More agents from the ACP Registry",
     ],
   },
-  features: [
-    { title: "Sessions and panes", body: "Split panes any way, see every session's status, reopen with context." },
-    { title: "Side chat", body: "Ask about a session in a read-only fork while it keeps working." },
-    { title: "Git and diffs", body: "Comment on diff lines, then commit, push, merge or open a pull request." },
-    { title: "Built-in tools", body: "A browser pane, terminals in the session's folder, a file viewer." },
-  ],
+  features: {
+    title: "The rest of the work, in the same window.",
+    items: [
+      { title: "One next step in Git", body: "The Git pane shows what to do next: commit, push and create the PR, resolve a conflict, fix a failing check." },
+      { title: "Rewind and fork", body: "Go back to a message, files included, or branch off after a reply. The original session stays as it is." },
+      { title: "Ask about lines", body: "Browse the whole working folder, pick lines, and send the agent one message with every request." },
+      { title: "Edit Markdown", body: "Slash commands and movable blocks. If the agent edits the same file, the changes are merged line by line." },
+    ],
+  },
   install: {
     title: "Install",
     os: "Operating system",
@@ -170,7 +169,7 @@ const en = {
     title: "Pick the result with the evidence in front of you.",
     download: "Download for macOS",
     other: "Other platforms",
-    next: "Next: comparing two candidates directly.",
+    next: "Next: comparison templates you can run again.",
     roadmap: "Roadmap",
   },
   supporter: {
@@ -191,11 +190,11 @@ const ja: Messages = {
   meta: {
     title: "Plyfold: コーディングエージェントを並べて動かす",
     description:
-      "Claude Code、Codex、OpenCode、Antigravity をそれぞれ専用の git worktree で並べて動かし、テストに通った結果をマージするデスクトップアプリです。",
+      "Claude Code、Codex、OpenCode、Antigravity をそれぞれ専用の git worktree で並べて動かせるデスクトップアプリです。テストに通った結果をマージできます。",
   },
   nav: {
     compare: "比較",
-    superweave: "Superweave",
+    workflows: "ワークフロー",
     artifacts: "Artifact",
     changelog: "変更履歴",
     install: "インストール",
@@ -215,70 +214,66 @@ const ja: Messages = {
     resourceItems: [
       { icon: "book", title: "README", desc: "概要、インストール、データの保存場所", href: "https://github.com/Tettu0530/plyfold/blob/main/README.ja.md" },
       { icon: "fileText", title: "エージェントとプロファイル", desc: "組み込みのエージェント、キーとログイン", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "Superweave", desc: "ワークフローの動き方とスクリプト API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
+      { icon: "workflow", title: "ワークフロー", desc: "ワークフローの動き方とスクリプト API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
       { icon: "puzzle", title: "プラグインの作り方", desc: "書き方とリファレンス（英語）", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
       { icon: "history", title: "変更履歴", desc: "各リリースで入ったもの", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "ロードマップ", desc: "次に予定しているもの", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新リリース",
-    latestTitle: "0.25.0",
-    latestDesc: "許可待ち、プルリクエスト、ブランチの状態で動くプラグインのフックと、issue からセッションを始めるソースが入りました。macOS、Windows、Linux 版をダウンロードできます。",
+    latestTitle: "0.28.1",
+    latestDesc: "Ultra ワークフロー、対応待ちの受信箱、巻き戻しと分岐、新しい Git のペインが入りました。macOS、Windows、Linux 版をダウンロードできます。",
   },
   hero: {
-    badge: "issue からセッションを始められます",
-    title: "エージェントを並べて動かし、テストに通った結果をマージする。",
-    lead: "Claude Code、Codex、OpenCode、Antigravity のためのデスクトップアプリです。エージェントはそれぞれ専用の git worktree で作業します。各 worktree でテストを走らせて、選んだ結果を残せます。",
+    badge: "Ultra ワークフローと対応待ちの受信箱",
+    title: "エージェントを並べて動かす。テストに通った結果をマージする。",
+    lead: "Claude Code、Codex、OpenCode、Antigravity 用のデスクトップアプリです。エージェントはそれぞれ専用の git worktree で作業します。各 worktree でテストを走らせて、選んだ結果を残せます。",
     download: "macOS 版をダウンロード",
     source: "GitHub でソースを見る",
     note: "MIT ライセンス。Linux はプレビュー版です。",
-    screenshotAlt:
-      "同じ指示を受けた 2 つのセッションを並べた画面。Claude Code と Codex がそれぞれの計画に沿って、別々の worktree でテストを実行している",
+    stagesLabel: "1 つの課題が、指示からプルリクエストになるまで",
+    stages: [
+      { name: "実行", body: "同じ指示を、エージェントごとの worktree で。", alt: "Claude Code と Codex が同じ指示を受けて、それぞれの計画を並んで進めている" },
+      { name: "検証", body: "各 worktree でテストを走らせて、判定を頼む。", alt: "2 つの候補の比較。どちらの worktree でも npm test と型チェックが成功していて、候補 1 が採用と判定されている" },
+      { name: "組み合わせ", body: "それぞれの良いところをハンク単位で。", alt: "2 つの候補の組み合わせ。cache.test.ts の 1 ハンクと docs/caching.md を選んだ状態で、どちらも取り込めると表示されている" },
+      { name: "仕上げ", body: "マージするか、プルリクエストを作る。", alt: "比較の内容から下書きされたプルリクエストが作成されて、チェックが成功している" },
+    ],
   },
   compare: {
-    title: "同じ課題を複数のエージェントに。根拠を残して選ぶ。",
-    body: "2〜4 個のプロファイルを選ぶと、それぞれが専用の worktree で同じ指示を受けます。すべての worktree でテストを走らせ、別のエージェントに判定を頼み、選んだ候補をマージできます。",
+    title: "同じ課題を複数のエージェントに。良いところをハンク単位で。",
+    body: "2〜4 個のプロファイルを選んで、同じ指示を渡します。どちらの答えにも欲しい部分があれば、ハンク単位で組み合わせられます。選んだ変更は Plyfold が使い捨てのコピーで先に試すので、衝突は候補を作る前にわかります。",
     points: [
-      "候補が変わると、テストの結果は古いものとして示されます",
-      "選んだファイルを組み合わせて新しい worktree を作れます",
-      "過去の比較はあとから見返せます",
+      "候補が変わると、テストのやり直しが必要だと表示されます",
+      "別のエージェントに判定を頼んだり、候補ごとにレビューさせたりできます",
+      "比較の画面から、そのままプルリクエストを作成できます",
     ],
-    mockLabel: "例: 2 つの候補を比べた画面。どちらもテストに成功し、判定が出ている",
-    candidate: "候補",
-    time: "時間",
-    tokens: "トークン",
-    cost: "費用",
-    changes: "変更",
-    files: (n: number) => `${n} ファイル`,
-    passed: "成功",
-    verdict: "判定: 採用",
-    idle: "待機",
-    diff: "差分",
-    merge: "これをマージ",
+    tryIt: "試せます。cache.ts を選ぶと衝突します。",
   },
-  superweave: {
+  inbox: {
+    title: "セッションは多くても、見る場所は 1 つ。",
+    body: "許可の確認、質問、許可を待つワークフロー、エラー、失敗したチェックが、全セッションから 1 つの受信箱に届きます。いまの画面を離れずに、その場で答えられます。",
+    points: ["⌘⇧I でどこからでも開けます", "同じ種類の確認は、一覧を見てからまとめて許可できます", "macOS では、待っている件数が Dock に出ます"],
+  },
+  workflows: {
     title: "1 つの会話に収まらない作業を。",
-    body: "Superweave では、エージェントが短いプログラムを書き、多数のセッションを並列に起動して、その結果をまとめます。委任を使えば、1 つの作業を別のプロファイルに任せられます。",
+    body: "手順が決まっていれば、エージェントがスクリプトを書いて多数のセッションを並列に動かします。目標しか決まっていなければ Ultra ワークフローを。オーケストレーターが計画を立てて、タスクの開始から結果の確認まで受け持ちます。",
     points: [
-      "依頼したエージェントの複製に限らず、どのプロファイルやエージェントでもセッションを動かせます",
-      "起動されるのは普通のセッションで、開いたり、止めたり、マージしたりできます",
-      "許可するまで始まらず、ファイルやネットワークから隔離された環境で動きます",
+      "頼んだエージェントの複製に限らず、どのプロファイルやエージェントでも動かせます",
+      "許可するまで、何も始まりません",
+      "動ける範囲は各セッションの worktree の中だけで、決めた上限も超えません",
     ],
-    mockLabel: "例: Superweave が 4 つのプロファイルでテスト作成のセッションを動かしている",
-    task: "各モジュールにテストを追加",
-    working: "実行中",
-    done: "完了",
+    kinds: "ワークフローの種類",
   },
   artifacts: {
     title: "スライドもボードも、コードの隣で。",
     before: "エージェントに",
-    after: "でスライドやホワイトボードを作らせ、Artifacts ペインで見たり編集したりできます。Artifact はセッションごとに worktree とは別に保存されます。",
-    alt: "スライドの Artifact を、それを作ったセッションの隣の Artifacts ペインで開いている",
+    after: "でスライドやホワイトボードを作らせて、アーティファクトのペインで見たり編集したりできます。アーティファクトは worktree とは別に、セッションごとに保存されます。",
+    alt: "スライドのアーティファクトを、それを作ったセッションの隣のペインで開いている",
   },
   plugins: {
     title: "プラグインで広げる。動くのはサンドボックスの中だけ。",
-    body: "スラッシュコマンド、API プロバイダー、セッションの節目で動くフック、作業の起点にする issue の一覧を足せます。プラグインは 1 つのファイルで、設定から入れるか、ウィンドウにドロップして入れます。",
+    body: "スラッシュコマンド、API プロバイダー、セッションの節目で動くフック、作業の起点にする issue の一覧を足せます。プラグインは 1 つのファイルで、設定から選ぶか、ウィンドウにドロップして入れます。",
     points: [
-      "ネイティブコードは動かず、スクリプトは QuickJS のサンドボックスで動きます",
+      "ネイティブコードは実行しません。スクリプトは QuickJS のサンドボックスで動きます",
       "プラグインの権限は、インストールの前に平易な言葉で表示されます",
       "リポジトリに置いたプラグインは、承認するまで読み込まれません",
     ],
@@ -295,7 +290,7 @@ const ja: Messages = {
   },
   agents: {
     title: "いつもの CLI をそのまま使う。",
-    body: "Plyfold は独自のエージェントのループを持ちません。CLI を ACP で起動し、その動きを表示し、権限の確認に答え、git まわりを受け持ちます。",
+    body: "Plyfold は独自のエージェントループを持ちません。CLI を ACP で起動して、その動きを表示します。許可の確認への応答や git まわりの作業も、Plyfold が受け持ちます。",
     adapter: "npx、ACP アダプター",
     registry: "agy、ACP Registry",
     points: [
@@ -304,12 +299,15 @@ const ja: Messages = {
       "ACP Registry からエージェントを追加できます",
     ],
   },
-  features: [
-    { title: "セッションとペイン", body: "ペインを自由に分割し、各セッションの状態を確認し、文脈ごと再開できます。" },
-    { title: "サイドチャット", body: "セッションの作業を止めずに、読み取り専用のフォークで質問できます。" },
-    { title: "Git と差分", body: "差分の行にコメントし、コミット、プッシュ、マージ、プルリクエストの作成までできます。" },
-    { title: "内蔵ツール", body: "ブラウザペイン、セッションのフォルダで開くターミナル、ファイルビューアー。" },
-  ],
+  features: {
+    title: "残りの作業も、同じウィンドウで。",
+    items: [
+      { title: "Git の次の一手", body: "コミット、push と PR の作成、競合の解決、失敗したチェックの修正。次にすることを、Git のペインが 1 つ示します。" },
+      { title: "巻き戻しと分岐", body: "ファイルごと過去のメッセージに戻るか、返答の直後から分岐できます。元のセッションはそのまま残ります。" },
+      { title: "行を選んで頼む", body: "作業フォルダ全体から気になる行を選んで、1 通の依頼にまとめてエージェントに送れます。" },
+      { title: "Markdown の編集", body: "スラッシュコマンドとブロックの並べ替えが使えます。エージェントが同じファイルを変えても、行単位で統合します。" },
+    ],
+  },
   install: {
     title: "インストール",
     os: "OS",
@@ -317,7 +315,7 @@ const ja: Messages = {
     copied: "コピーしました",
     notes: {
       macos: "アプリケーションフォルダに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
-      linux: "プレビュー版です。.deb を入れ、apt がない環境では AppImage を入れます。",
+      linux: "プレビュー版です。.deb を入れます。apt がない環境では、代わりに AppImage を入れます。",
       windows: "PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
     },
     unsignedBefore: "ビルドにはまだ署名がありません。スクリプトで入れれば警告は出ません。",
@@ -328,7 +326,7 @@ const ja: Messages = {
     title: "根拠を目の前にして、結果を選ぶ。",
     download: "macOS 版をダウンロード",
     other: "ほかの OS",
-    next: "次の予定: 2 つの候補の直接比較。",
+    next: "次の予定: 繰り返し使える比較のテンプレート。",
     roadmap: "ロードマップ",
   },
   supporter: {
@@ -351,7 +349,7 @@ const zhCN: Messages = {
   },
   nav: {
     compare: "比较",
-    superweave: "Superweave",
+    workflows: "工作流",
     artifacts: "Artifact",
     changelog: "更新日志",
     install: "安装",
@@ -371,58 +369,54 @@ const zhCN: Messages = {
     resourceItems: [
       { icon: "book", title: "README", desc: "概览、安装和数据存放位置", href: "https://github.com/Tettu0530/plyfold/blob/main/README.zh-CN.md" },
       { icon: "fileText", title: "智能体和配置文件", desc: "内置智能体、密钥和登录", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "Superweave", desc: "工作流的运行方式和脚本 API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
+      { icon: "workflow", title: "工作流", desc: "工作流的运行方式和脚本 API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
       { icon: "puzzle", title: "插件编写指南", desc: "写法与参考（英文）", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
       { icon: "history", title: "更新日志", desc: "每个版本带来的内容", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "路线图", desc: "接下来的计划", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新版本",
-    latestTitle: "0.25.0",
-    latestDesc: "在授权等待、拉取请求和分支状态时运行的插件钩子，以及从 issue 开始会话的来源。提供 macOS、Windows 和 Linux 版下载。",
+    latestTitle: "0.28.1",
+    latestDesc: "新增 Ultra 工作流、待处理收件箱、回退与分叉，以及新的 Git 窗格。提供 macOS、Windows 和 Linux 版下载。",
   },
   hero: {
-    badge: "可以从 issue 开始会话",
+    badge: "Ultra 工作流与待处理收件箱",
     title: "并排运行编程智能体，合并通过测试的那个。",
     lead: "一款面向 Claude Code、Codex、OpenCode 和 Antigravity 的桌面应用。每个智能体都在自己的 git worktree 中工作；在每个 worktree 中运行测试，保留你选中的结果。",
     download: "下载 macOS 版",
     source: "在 GitHub 上查看源码",
     note: "MIT 许可。Linux 为预览版。",
-    screenshotAlt:
-      "并排显示两个接收相同指令的会话：Claude Code 和 Codex 各自按照自己的计划，在不同的 worktree 中运行测试",
+    stagesLabel: "一个任务，从指令到拉取请求",
+    stages: [
+      { name: "运行", body: "相同的指令，每个智能体一个 worktree。", alt: "Claude Code 和 Codex 收到相同的指令，并排按各自的计划工作" },
+      { name: "验证", body: "在每个 worktree 中运行测试，再请求判定。", alt: "比较两个候选：两个 worktree 中的 npm test 和类型检查都已通过，判定采用候选 1" },
+      { name: "组合", body: "从各候选中挑选最好的 hunk。", alt: "组合两个候选：选中 cache.test.ts 的一个 hunk 和 docs/caching.md，两者都可应用" },
+      { name: "交付", body: "合并，或创建拉取请求。", alt: "根据比较内容起草的拉取请求已创建，检查已通过" },
+    ],
   },
   compare: {
-    title: "同一个任务，多个智能体，保留依据。",
-    body: "选择 2 到 4 个配置文件，每个都在自己的 worktree 中收到相同的指令。在每个 worktree 中运行测试，请另一个智能体给出判定，然后合并你选中的候选。",
+    title: "同一个任务，多个智能体，取各自最好的 hunk。",
+    body: "选择 2 到 4 个配置文件，给它们同一条指令。如果两个答案各有可取之处，可以按 hunk 组合。Plyfold 会先在一次性副本上试用你的选择，因此在创建之前就能看到冲突。",
     points: [
       "候选发生变化时，测试结果会被标记为过期",
-      "把选中的文件组合到一个新的 worktree 中",
-      "过去的比较可以随时回看",
+      "可以请另一个智能体给出判定，或逐个审查候选",
+      "直接从比较界面创建拉取请求",
     ],
-    mockLabel: "示例：比较两个候选，测试均已通过，并给出了判定",
-    candidate: "候选",
-    time: "时间",
-    tokens: "Token",
-    cost: "费用",
-    changes: "更改",
-    files: (n: number) => `${n} 个文件`,
-    passed: "通过",
-    verdict: "判定：采用",
-    idle: "空闲",
-    diff: "差异",
-    merge: "合并此项",
+    tryIt: "可以试试：选中 cache.ts，看它如何冲突。",
   },
-  superweave: {
+  inbox: {
+    title: "会话再多，需要你的地方只有一处。",
+    body: "所有会话的权限请求、问题、等待允许的工作流、错误和失败的检查，都会汇入同一个收件箱。不必离开当前界面，当场就能回应。",
+    points: ["随时用 ⌘⇧I 打开", "看过列表后，可以一次允许多个同类请求", "在 macOS 上，Dock 角标会显示等待的数量"],
+  },
+  workflows: {
     title: "一次对话装不下的工作。",
-    body: "借助 Superweave，智能体会编写一段简短的程序，并行启动多个会话，等待它们完成并汇总结果。委派则可以把单个任务交给另一个配置文件。",
+    body: "步骤明确时，智能体会编写脚本，并行运行许多会话。只有目标时，可以用 Ultra 工作流交给编排者，由它制定计划、启动任务并检查结果。",
     points: [
       "可使用任意配置文件和智能体，而不只是发起者的副本",
-      "启动的都是普通会话，可以打开、停止和合并",
-      "经你允许后才会运行，并与文件和网络隔离",
+      "在你允许之前，什么都不会开始",
+      "权限仅限于各会话的 worktree，且不超出你设定的限制",
     ],
-    mockLabel: "示例：Superweave 在 4 个配置文件上运行编写测试的会话",
-    task: "为每个模块添加测试",
-    working: "运行中",
-    done: "已完成",
+    kinds: "工作流类型",
   },
   artifacts: {
     title: "幻灯片和白板，就在代码旁边。",
@@ -460,12 +454,15 @@ const zhCN: Messages = {
       "可从 ACP Registry 添加更多智能体",
     ],
   },
-  features: [
-    { title: "会话和窗格", body: "随意拆分窗格，查看每个会话的状态，连同上下文重新打开。" },
-    { title: "侧边对话", body: "在只读分支中询问会话的情况，会话本身继续工作。" },
-    { title: "Git 和差异", body: "在差异行上评论，然后提交、推送、合并或创建拉取请求。" },
-    { title: "内置工具", body: "浏览器窗格、在会话目录中打开的终端、文件查看器。" },
-  ],
+  features: {
+    title: "其余的工作，也在同一个窗口里。",
+    items: [
+      { title: "Git 的下一步", body: "提交、推送并创建 PR、解决冲突、修复失败的检查：Git 窗格会告诉你接下来做什么。" },
+      { title: "回退与分叉", body: "连同文件回到某条消息，或从某条回复之后分叉。原会话保持不变。" },
+      { title: "选中几行来提问", body: "浏览整个工作文件夹，选中若干行，把所有请求合成一条消息发给智能体。" },
+      { title: "编辑 Markdown", body: "支持斜杠命令和可移动的块。智能体修改同一文件时，更改会逐行合并。" },
+    ],
+  },
   install: {
     title: "安装",
     os: "操作系统",
@@ -484,7 +481,7 @@ const zhCN: Messages = {
     title: "依据摆在眼前，再选择结果。",
     download: "下载 macOS 版",
     other: "其他平台",
-    next: "下一步：直接比较两个候选。",
+    next: "下一步：可重复使用的比较模板。",
     roadmap: "路线图",
   },
   supporter: {
@@ -499,7 +496,7 @@ const zhCN: Messages = {
   },
 };
 
-const dict: Record<Locale, Messages> = { en, ja, "zh-CN": zhCN };
+const dict: Record<Locale, Messages> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };
 
 export function t(locale: string | undefined | null): Messages {
   return dict[toLocale(locale)];

@@ -49,15 +49,6 @@ const gitMock = {
   branch_status: [{ plugin: 'ci-status', state: 'pass', label: 'CI: 6 checks passed', url: 'https://github.com/demo/weather-board/actions' }],
   diff_branches: ['main', [{ name: 'main', sha: sha(3), remote: false }]],
 };
-module.exports['git-pane'] = {
-  extra: () => ({ mock: gitMock }),
-  run: async (page) => {
-    await closeEmptyPane(page); await page.waitForTimeout(300);
-    await open(page, 'Cache forecast responses');
-    await page.evaluate(async () => { const m = await import('/src/state/store.ts'); m.useStore.getState().openDiff('s-cache', 'git'); });
-    await page.waitForTimeout(1500);
-  },
-};
 
 const form = (name, agent, auth, extra = {}) => ({ name, agent, label: null, auth, base_url: null, isolate: false, config_dir: null, command: null, mcp: [], fallback: null, model: null, provider: null, ...extra });
 const details = {
@@ -111,53 +102,6 @@ module.exports['browser-pane'] = {
     await open(page, 'Add an hourly forecast chart');
     await page.evaluate(async () => { const m = await import('/src/state/store.ts'); const s = m.useStore.getState(); m.useStore.setState({ focusedPane: 1 }); m.useStore.getState().openPreview('http://localhost:3142/'); });
     await page.waitForTimeout(2000);
-  },
-};
-
-function superweaveWorld(w) {
-  const MIN = 60e3, T = (m) => now - m * MIN;
-  const parent = w.session({ id: 's-a11y', title: 'Accessibility pass across the app', profile: 'claude-work', agent: 'claude', status: 'idle', age: 22, touched: 0, model: 'opus' });
-  w.turn(parent.id, T(21), 'Do an accessibility pass over every screen: keyboard access, labels, contrast. Split the work, fix what you find, and have the fixes reviewed.', [
-    { think: 'There are six screens. One survey per screen in parallel, then fixes per finding group, then a review by a different agent.' },
-    { say: 'I will run this as a Superweave: survey each screen, fix in parallel, then review the fixes with Codex.' },
-    { tool: { id: 'wf', title: 'mcp__plyfold-mailbox__run_workflow', kind: 'other', content: w.text('{"workflow":"w-a11y"}') } },
-    { say: 'The workflow is running. I will combine the results when it reports back.' },
-  ]);
-  const kids = [
-    ['Survey: city cards', 'Survey', 'claude-work', 'claude', 'sonnet', 'medium', 19, 15, 'idle'],
-    ['Survey: settings', 'Survey', 'claude-work', 'claude', 'sonnet', 'medium', 19, 14, 'idle'],
-    ['Survey: search and filters', 'Survey', 'codex', 'codex', null, 'medium', 19, 13, 'idle'],
-    ['Fix: focus order in dialogs', 'Fix', 'claude-work', 'claude', 'opus', 'high', 12, null, 'working'],
-    ['Fix: missing labels on icon buttons', 'Fix', 'codex', 'codex', null, 'high', 12, null, 'working'],
-    ['Fix: contrast in the chart', 'Fix', 'opencode', 'opencode', null, null, 11, 3, 'idle'],
-    ['Review the fixes', 'Review', 'codex', 'codex', null, 'high', null, null, null],
-  ];
-  const agents = kids.map(([title, phase, profile, agent, model, effort, started, done, status], i) => {
-    const id = 's-wf' + i;
-    if (status) {
-      w.session({ id, title, profile, agent, status, age: started, touched: done ?? 0, delegate_of: parent.id });
-      w.turn(id, T(started), `${title}. Report what you changed and why.`, [{ say: done ? 'Done. Changes are in this worktree.' : 'Working on it.' }], { open: !done });
-    }
-    return { session: status ? id : 'pending:' + i, phase, title, prompt: `${title}. Report what you changed and why.`, profile, model, effort, started_at: started ? T(started) : null, finished_at: done ? T(done) : null };
-  });
-  const wf = { id: 'w-a11y', session_id: parent.id, title: 'Accessibility pass', script: '', inputs: {}, profile: 'claude-work', concurrency: 4, status: 'running', phase: 'Fix',
-    log: ['Survey found 14 issues on 3 screens', 'Fix: 3 groups'], agents, result: null, error: null, created_at: T(20), finished_at: null,
-    governance: { access: 'edit', profiles: [], max_sessions: 12, budget_tokens: null, commands: [] }, audit: [], tokens: 1840000, state: {}, question: null };
-  const activity = {};
-  kids.forEach((k, i) => { activity['s-wf' + i] = { tools: { read: 6 + i * 2, edit: i > 2 ? 3 + i : 0, execute: 1 + (i % 3) }, read: 5 + i, written: i > 2 ? 2 + (i % 2) : 0 }; });
-  return { wf, activity, parent };
-}
-module.exports.superweave = {
-  init: () => `localStorage.setItem('plyfold.sidePanelWidth', '560');`,
-  prepare: (w) => { module.exports.superweave._sw = superweaveWorld(w); },
-  extra: () => { const { wf, activity } = module.exports.superweave._sw; return { mock: { workflows: [wf], workflow_activity: activity } }; },
-  run: async (page) => {
-    await closeEmptyPane(page); await page.waitForTimeout(300);
-    await open(page, 'Accessibility pass across the app');
-    await page.evaluate(async () => { const m = await import('/src/state/store.ts'); m.useStore.getState().openSidePanel('s-a11y', { tab: 'workflow', workflowId: 'w-a11y', sessionId: null }); });
-    await page.waitForTimeout(1200);
-    await page.keyboard.press('Meta+KeyB'); await page.waitForTimeout(600);
-
   },
 };
 

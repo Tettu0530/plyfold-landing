@@ -31,7 +31,13 @@ routes/agents.tsx    the supported agents, one section each (/agents#<agent>)
 routes/faq.tsx       short answers (/faq)
 routes/_layout.tsx   global CSS, favicon, Open Graph defaults
 components/          server components (zero client JS): sections, icons, ui recipes
-islands/             the code that ships JS: InstallCommand, NavMenu (mega menu), MobileMenu
+islands/             the code that ships JS: InstallCommand, NavMenu (mega menu), MobileMenu, and the live
+                     demos: AppDemo (hero), CombineDemo, InboxDemo, WorkflowDemo
+components/app.tsx   pieces of Plyfold's own UI in HTML, shared by the demos
+lib/demo.ts          the demos' text and example data, per locale
+lib/jaSpacing.ts     no-break spaces for the Japanese copy
+lib/phrases.ts       where headlines may break in Japanese and Chinese (also used by pnpm og)
+lib/usePlayback.ts   the demos' clock: plays on screen only, and not with Reduce motion
 lib/i18n.ts          locales, copy for en / ja / zh-CN, links, install commands
 lib/pages.ts         copy for the feature pages and the agents page
 lib/sections.ts      flows, tables and screenshots on the feature pages, and the FAQ
@@ -40,7 +46,7 @@ scripts/og.mts       makes the Open Graph images (pnpm og)
 public/og/           the Open Graph images, one per page and locale
 assets/screens/      app screenshots made with mock data (see its README.md)
 assets/              screenshots (from Plyfold's docs/assets) and agent logos
-styles/input.css     Tailwind entry and design tokens
+styles/input.css     Tailwind entry, design tokens and motion
 public/              files served as is (icon.png)
 nowaki.config.mjs    site URL, i18n, fonts (Geist, Geist Mono)
 ```

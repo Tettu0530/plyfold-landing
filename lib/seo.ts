@@ -10,8 +10,8 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
   en: {
     compare:
       "Give one task to 2 to 4 coding agents, each in its own git worktree. Run your tests in every worktree, compare time, tokens and cost, and merge the pick.",
-    superweave:
-      "Let an agent hand one task to another profile with delegate, or write a script that Superweave runs to start many sessions in parallel. Each is a normal session.",
+    workflows:
+      "Let an agent delegate one task to another profile, run many sessions in parallel as a workflow, or give an orchestrator a goal with an Ultra Workflow.",
     sessions:
       "Run many agent sessions at once in split panes, grouped by repository with their status. Side chat, a task queue, and the agent's models, modes and commands.",
     "git-and-diffs":
@@ -19,7 +19,7 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
     "profiles-and-keys":
       "Keep several keys and logins for the same CLI as profiles: a work key, a personal subscription, a custom endpoint. Keys live in the OS credential store.",
     "built-in-tools":
-      "Open the dev server the agent started, a terminal in the session's folder, or a file it wrote, in a pane beside the conversation.",
+      "Open the dev server the agent started, a terminal, or any file in the session's folder beside the conversation. Search contents, edit Markdown and ask about lines.",
     "open-artifact":
       "Plyfold includes Open Artifact: ask an agent to make a slide deck or a whiteboard, then browse and edit it in a pane next to the code.",
     plugins:
@@ -30,21 +30,21 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
   },
   ja: {
     compare:
-      "同じ課題を 2〜4 個のコーディングエージェントに、それぞれ専用の git worktree で任せます。各 worktree でテストを走らせ、時間やトークン、コストを比べて、選んだ候補をマージできます。",
-    superweave:
-      "エージェントは delegate で別のプロファイルに 1 件の作業を任せたり、Superweave が実行するスクリプトを書いて多数のセッションを並列に動かしたりできます。どのセッションも普通のセッションです。",
+      "同じ課題を 2〜4 個のコーディングエージェントに、それぞれ専用の git worktree で任せます。各 worktree でテストを走らせて、時間やトークン、費用を比べたうえで、選んだ候補をマージできます。",
+    workflows:
+      "エージェントは別のプロファイルに 1 件の作業を任せたり、ワークフローで多数のセッションを並列に動かしたりできます。Ultra ワークフローでは、目標を渡せば計画から任せられます。",
     sessions:
-      "たくさんのエージェントのセッションを、分割したペインで同時に動かせます。セッションはリポジトリごとに状態つきでまとまり、サイドチャットやタスクの待ち行列も使えます。",
+      "たくさんのエージェントのセッションを、分割したペインで同時に動かせます。セッションはリポジトリごとに状態つきでまとまります。サイドチャットやタスクのキューも使えます。",
     "git-and-diffs":
-      "各セッションは専用の git worktree で動きます。差分を読み、行にコメントしてまとめてレビューを送り、コミット、マージ、プルリクエストの作成まで Plyfold の中で進められます。",
+      "各セッションは専用の git worktree で動きます。差分を読んで行にコメントを付けたら、まとめてレビューを送れます。コミット、マージ、プルリクエストの作成まで Plyfold の中で進められます。",
     "profiles-and-keys":
-      "同じ CLI に、仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを、プロファイルとして分けて持てます。キーは OS の資格情報ストアに保存されます。",
+      "同じ CLI に、仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを、プロファイルとして分けて持てます。キーは OS の認証情報ストアに保存されます。",
     "built-in-tools":
       "エージェントが起動した dev サーバー、セッションのフォルダのターミナル、エージェントが書いたファイルを、会話の隣のペインで開けます。",
     "open-artifact":
-      "Plyfold は Open Artifact を内蔵しています。エージェントにスライドやホワイトボードを作らせ、コードの隣のペインで見たり編集したりできます。",
+      "Plyfold は Open Artifact を内蔵しています。エージェントにスライドやホワイトボードを作らせて、コードの隣のペインで見たり編集したりできます。",
     plugins:
-      "プラグインで、スラッシュコマンド、API プロバイダー、フック、issue の一覧を Plyfold に足せます。スクリプトはサンドボックスで動き、権限はインストールの前に表示されます。",
+      "プラグインで、スラッシュコマンド、API プロバイダー、フック、issue の一覧を Plyfold に足せます。スクリプトはサンドボックスで動きます。権限はインストールの前に表示されます。",
     agents:
       "Claude Code、Codex、OpenCode、Antigravity を ACP で Plyfold から使えます。それぞれの起動とログインの方法、プロファイルの分け方、ACP Registry からの追加方法をまとめています。",
     faq: "エージェントの料金、キーの送り先、CLI が別に必要か、手元のチェックアウトへの影響、対応 OS など、Plyfold についてよく聞かれることに短く答えます。",
@@ -52,8 +52,8 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
   "zh-CN": {
     compare:
       "把同一任务交给 2 到 4 个编程智能体，各自在独立的 git worktree 中工作。在每个 worktree 中运行测试，比较时间、token 和费用，再合并你选中的候选。",
-    superweave:
-      "智能体可以用 delegate 把一个任务交给另一个配置文件，也可以写一段脚本，由 Superweave 运行，并行启动许多会话。每个会话都是普通的 Plyfold 会话。",
+    workflows:
+      "智能体可以把一个任务委派给另一个配置文件，也可以用工作流并行运行许多会话。使用 Ultra 工作流时，只需给出目标，由编排智能体制定计划并检查结果。",
     sessions:
       "在可拆分的窗格中同时运行许多智能体会话，会话按仓库分组并显示状态。还有侧边聊天、任务队列，以及智能体的模型、模式和斜杠命令。",
     "git-and-diffs":

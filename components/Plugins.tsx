@@ -6,7 +6,7 @@ import { pathFor, t, type Locale } from "../lib/i18n.ts";
 export function Plugins({ locale }: { locale: Locale }) {
   const m = t(locale).plugins;
   return (
-    <Band id="plugins" class="grid items-center gap-12 py-24 sm:py-30 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+    <Band id="plugins" class="grid items-center gap-12 py-24 sm:py-30 lg:grid-cols-2 lg:gap-16">
       <div class="min-w-0 lg:order-2">
         <SectionTitle>{m.title}</SectionTitle>
         <Lead>{m.body}</Lead>

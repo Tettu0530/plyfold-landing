@@ -1,11 +1,13 @@
 import { getLocale } from "@nowaki-dev/runtime/navigation";
+import WorkflowDemo from "../../islands/WorkflowDemo.tsx";
 import { Header } from "../../components/Header.tsx";
 import { Footer } from "../../components/Footer.tsx";
 import { Icon } from "../../components/icons.tsx";
 import { PageCta, PageIntro, PointGrid, Sources } from "../../components/Page.tsx";
 import { Sections, ShotFigure } from "../../components/Sections.tsx";
 import { Container } from "../../components/ui.tsx";
-import { pathFor, toLocale, type Locale } from "../../lib/i18n.ts";
+import { demoText } from "../../lib/demo.ts";
+import { pathFor, t, toLocale, type Locale } from "../../lib/i18n.ts";
 import { agentsPages, featurePages, featureSlugs, pageChrome, type FeatureSlug } from "../../lib/pages.ts";
 import { featureExtras, type ScreenFile, type Shot } from "../../lib/sections.ts";
 import { descriptions, shareMeta } from "../../lib/seo.ts";
@@ -57,12 +59,18 @@ export default function FeatureRoute({ params }: Props) {
             <ShotFigure shot={hero} eager />
           </Container>
         )}
-        {slug === "superweave" && <ScriptCard />}
+        {slug === "workflows" && (
+          <Container class="pb-16">
+            <div class="max-w-[820px]">
+              <WorkflowDemo client:load m={demoText[locale]} label={t(locale).workflows.kinds} />
+            </div>
+          </Container>
+        )}
         <Container class="pb-20">
           <PointGrid points={page.points} />
           {extra && extra.sections.length > 0 && (
             <div class="mt-20">
-              <Sections sections={extra.sections} />
+              <Sections sections={extra.sections} locale={locale} />
             </div>
           )}
           <Sources locale={locale} sources={page.sources} />
@@ -105,42 +113,5 @@ function PrevNext({ locale, prev, next }: { locale: Locale; prev: FeatureSlug | 
         </a>
       </div>
     </nav>
-  );
-}
-
-// An illustrative workflow script, written against the script API in Plyfold's docs/workflows.md.
-const script = `const modules = ["parse", "cache", "router", "auth"];
-
-plyfold.phase("Tests");
-const runs = await Promise.all(
-  modules.map((name) =>
-    plyfold.agent({
-      prompt: \`Add tests for src/\${name}.ts\`,
-      profile: name === "auth" ? "claude-work" : "codex-work",
-      title: \`\${name} tests\`,
-    }),
-  ),
-);
-
-plyfold.phase("Review");
-const done = runs.filter((r) => r.status === "done");
-plyfold.log(\`\${done.length} of \${runs.length} done\`);
-
-return { summary: "Tests added", sessions: runs.map((r) => r.session) };`;
-
-function ScriptCard() {
-  return (
-    <Container class="pb-16">
-      <figure class="m-0 overflow-hidden rounded-xl border bg-card">
-        <figcaption class="flex items-center gap-2.5 border-b px-5 py-3 text-[13px]">
-          <Icon name="workflow" class="text-muted-foreground" />
-          <span class="font-semibold">Superweave</span>
-          <span class="font-mono text-muted-foreground">run_workflow</span>
-        </figcaption>
-        <pre class="m-0 overflow-x-auto bg-background px-5 py-5 font-mono text-[13px] leading-[1.7] text-muted-foreground">
-          <code>{script}</code>
-        </pre>
-      </figure>
-    </Container>
   );
 }

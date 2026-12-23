@@ -135,7 +135,7 @@ export default function NavMenu(props: NavMenuProps) {
           isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div class="w-[680px] overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/50">
+        <div class="w-[min(680px,calc(100vw-144px))] overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/50">
           <div
             class="relative"
             style={{

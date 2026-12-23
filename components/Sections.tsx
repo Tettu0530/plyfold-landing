@@ -5,13 +5,14 @@ import openArtifact from "../assets/open-artifact.png?image";
 import panes from "../assets/screens/panes.png?image";
 import composer from "../assets/screens/composer.png?image";
 import gitAndDiffs from "../assets/screens/git-and-diffs.png?image";
-import gitPane from "../assets/screens/git-pane.png?image";
 import profiles from "../assets/screens/profiles.png?image";
 import usageLimits from "../assets/screens/usage-limits.png?image";
 import browserPane from "../assets/screens/browser-pane.png?image";
-import superweave from "../assets/screens/superweave.png?image";
+import { Demo } from "./Demo.tsx";
 import { Icon } from "./icons.tsx";
 import { Rich } from "./Page.tsx";
+import { Title } from "./ui.tsx";
+import type { Locale } from "../lib/i18n.ts";
 import type { ScreenFile, Section, Shot } from "../lib/sections.ts";
 
 const screens: Record<ScreenFile, typeof panes> = {
@@ -21,11 +22,9 @@ const screens: Record<ScreenFile, typeof panes> = {
   panes,
   composer,
   "git-and-diffs": gitAndDiffs,
-  "git-pane": gitPane,
   profiles,
   "usage-limits": usageLimits,
   "browser-pane": browserPane,
-  superweave,
 };
 
 /** A screenshot at full width; the composer crop stays at its own, smaller size. */
@@ -57,10 +56,10 @@ function Keys({ text }: { text: string }) {
 }
 
 function SectionHeading({ children }: { children: string }) {
-  return <h2 class="text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]">{children}</h2>;
+  return <h2 class="text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]"><Title text={children} /></h2>;
 }
 
-export function Sections({ sections }: { sections: Section[] }) {
+export function Sections({ sections, locale }: { sections: Section[]; locale: Locale }) {
   return (
     <div class="flex flex-col gap-16">
       {sections.map((s) => {
@@ -127,7 +126,7 @@ export function Sections({ sections }: { sections: Section[] }) {
                                 {s.keys ? <Keys text={cell} /> : <Rich text={cell} />}
                               </th>
                             ) : (
-                              <td class="px-5 py-3.5 align-top leading-relaxed text-muted-foreground">
+                              <td class="min-w-44 px-5 py-3.5 align-top leading-relaxed text-muted-foreground">
                                 <Rich text={cell} />
                               </td>
                             ),
@@ -142,6 +141,8 @@ export function Sections({ sections }: { sections: Section[] }) {
             );
           case "shot":
             return <ShotFigure shot={s.shot} />;
+          case "demo":
+            return <Demo name={s.demo} locale={locale} />;
           case "callout":
             return (
               <p class="flex items-start gap-3 rounded-xl border bg-card px-5 py-4 text-sm leading-relaxed">

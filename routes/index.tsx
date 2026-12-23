@@ -2,7 +2,8 @@ import { getLocale } from "@nowaki-dev/runtime/navigation";
 import { Header } from "../components/Header.tsx";
 import { Hero } from "../components/Hero.tsx";
 import { Compare } from "../components/Compare.tsx";
-import { Superweave } from "../components/Superweave.tsx";
+import { Inbox } from "../components/Inbox.tsx";
+import { Workflows } from "../components/Workflows.tsx";
 import { Artifacts } from "../components/Artifacts.tsx";
 import { Plugins } from "../components/Plugins.tsx";
 import { Agents } from "../components/Agents.tsx";
@@ -27,11 +28,12 @@ export default function Home() {
       <main id="top">
         <Hero locale={locale} />
         <Compare locale={locale} />
-        <Superweave locale={locale} />
+        <Inbox locale={locale} />
+        <Workflows locale={locale} />
+        <Features locale={locale} />
         <Artifacts locale={locale} />
         <Plugins locale={locale} />
         <Agents locale={locale} />
-        <Features locale={locale} />
         <Install locale={locale} />
         <Closing locale={locale} />
       </main>

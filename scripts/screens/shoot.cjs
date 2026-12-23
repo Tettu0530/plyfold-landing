@@ -1,6 +1,6 @@
 // Takes the landing page's app screenshots from Plyfold's real frontend. See README.md for the setup.
 //   node scripts/screens/shoot.cjs            every scene
-//   node scripts/screens/shoot.cjs panes git-pane
+//   node scripts/screens/shoot.cjs panes composer
 const fs = require('fs');
 const path = require('path');
 const { launch } = require('./base.cjs');

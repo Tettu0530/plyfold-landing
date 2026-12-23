@@ -5,6 +5,7 @@
 // child session's permission mode is chosen. Plugin numbers come only from the Reference of
 // docs/plugin-guide.md. Text in `backticks` renders as inline code.
 
+import { jaSpacing } from "./jaSpacing.ts";
 import type { Locale } from "./i18n.ts";
 import type { FeatureSlug } from "./pages.ts";
 
@@ -15,11 +16,11 @@ export type ScreenFile =
   | "panes"
   | "composer"
   | "git-and-diffs"
-  | "git-pane"
   | "profiles"
   | "usage-limits"
-  | "browser-pane"
-  | "superweave";
+  | "browser-pane";
+
+export type DemoName = "combine" | "inbox" | "git";
 
 export type Shot = { file: ScreenFile; alt: string; caption?: string };
 
@@ -28,6 +29,8 @@ export type Section =
   | { kind: "list"; title: string; items: string[]; note?: string }
   | { kind: "table"; title: string; columns: string[]; rows: string[][]; note?: string; keys?: boolean }
   | { kind: "shot"; shot: Shot }
+  /** A piece of the app rebuilt in HTML (components/Demo.tsx). */
+  | { kind: "demo"; demo: DemoName }
   | { kind: "callout"; body: string };
 
 export type FeatureExtra = { hero?: Shot; sections: Section[] };
@@ -37,31 +40,25 @@ const alts: Record<Locale, Record<Exclude<ScreenFile, "compare-candidates" | "si
     panes: "Four panes with working, waiting-for-permission, idle and stalled sessions, and their states in the sidebar",
     composer: "The composer close up: model and effort menu, mode, and context usage",
     "git-and-diffs": "A session beside the diff of all its changes, with one comment on a line of forecast.ts",
-    "git-pane": "The Git pane: branch, worktree, upstream, and PR #42 with its review and checks",
     profiles: "Profile settings: claude-work uses an API key shown by its last 4 characters, with the connection test result and usage",
-    "usage-limits": "The header's usage limits opened: 5-hour and weekly remaining for a subscription",
+    "usage-limits": "The header's usage limits opened: how much of a subscription's 5-hour and weekly windows is used",
     "browser-pane": "The browser pane next to a session, showing the worktree's dev server on localhost:3142",
-    superweave: "A running Superweave: the side panel lists child sessions by phase with profile, model, effort and elapsed time",
   },
   ja: {
-    panes: "4 つのペインに、作業中、許可待ち、待機中、無応答のセッションが並び、サイドバーにそれぞれの状態が出ている画面",
+    panes: "4 つのペインに、作業中、許可待ち、待機中、無応答のセッションが並んでいて、サイドバーにそれぞれの状態が出ている画面",
     composer: "入力欄のアップ。モデルと effort のメニュー、モード、コンテキストの使用量",
-    "git-and-diffs": "セッションの隣に全変更の差分を開き、forecast.ts の 1 行にコメントを付けている画面",
-    "git-pane": "Git のペイン。ブランチ、worktree、上流、プルリクエスト #42 とそのレビューとチェック",
-    profiles: "プロファイルの設定画面。claude-work は API キーを末尾 4 文字で表示し、接続テストの結果と使用量が出ている",
-    "usage-limits": "ヘッダーの使用量の上限を開いた画面。サブスクリプションの 5 時間と週の残り",
+    "git-and-diffs": "セッションの隣に全変更の差分を開いて、forecast.ts の 1 行にコメントを付けている画面",
+    profiles: "プロファイルの設定画面。claude-work の API キーは末尾 4 文字だけ表示されていて、接続テストの結果と使用量も出ている",
+    "usage-limits": "ヘッダーの使用量の上限を開いた画面。サブスクリプションの 5 時間と週の枠を、どれだけ使ったかが出ている",
     "browser-pane": "セッションの隣のブラウザのペインで、worktree の dev サーバー（localhost:3142）を開いている画面",
-    superweave: "実行中の Superweave。サイドパネルに子セッションがフェーズごとに並び、プロファイル、モデル、effort、経過時間が出ている",
   },
   "zh-CN": {
     panes: "四个窗格中分别是运行中、等待授权、空闲和无响应的会话，侧边栏显示它们的状态",
     composer: "输入框特写：模型和 effort 菜单、模式以及上下文用量",
     "git-and-diffs": "会话旁边打开了全部更改的差异，并在 forecast.ts 的一行上添加了评论",
-    "git-pane": "Git 窗格：分支、worktree、上游，以及拉取请求 #42 及其审查和检查",
     profiles: "配置文件设置：claude-work 使用 API 密钥，只显示最后 4 个字符，并显示连接测试结果和用量",
-    "usage-limits": "展开标题栏中的用量上限：订阅的 5 小时和每周剩余额度",
+    "usage-limits": "展开标题栏中的用量上限：订阅的 5 小时和每周额度已使用多少",
     "browser-pane": "会话旁边的浏览器窗格，显示 worktree 的开发服务器（localhost:3142）",
-    superweave: "运行中的 Superweave：侧边面板按阶段列出子会话，并显示配置文件、模型、effort 和已用时间",
   },
 };
 
@@ -72,6 +69,7 @@ function shot(locale: Locale, file: keyof (typeof alts)["en"], caption?: string)
 const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
   compare: {
     sections: [
+      { kind: "demo", demo: "combine" },
       {
         kind: "steps",
         title: "How a comparison runs",
@@ -80,7 +78,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
           { title: "Run", body: "The candidates open side by side and work at the same time, each on a branch of its own." },
           { title: "Verify", body: "Run tests, a type check or a build in every worktree. Results are saved with the candidate's revision and marked stale when it changes." },
           { title: "Judge", body: "A reviewer agent reads each candidate's diff, time, tokens and cost and answers in a session of its own; the comparison marks the candidate it names. You can also review each candidate and send the findings back as a revision request." },
-          { title: "Merge or combine", body: "Merge the pick into the original branch, or gather files chosen from several candidates in a new worktree." },
+          { title: "Combine, merge or open a PR", body: "Gather hunks from two candidates in a new one, then merge the pick into its start branch or open a pull request from the comparison." },
         ],
       },
       {
@@ -92,19 +90,19 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
       { kind: "callout", body: "A comparison runs the same prompt separately for each candidate. It does not split one run across several models." },
     ],
   },
-  superweave: {
-    hero: shot("en", "superweave"),
+  workflows: {
     sections: [
       {
         kind: "table",
-        title: "Delegate or Superweave",
-        columns: ["", "delegate", "Superweave"],
+        title: "Which one to use",
+        columns: ["", "Delegate", "Workflow", "Ultra Workflow"],
         rows: [
-          ["Sessions", "One child session", "Many: up to 50 per run, 8 at once"],
-          ["How", "The parent agent asks for it directly", "The parent agent writes JavaScript; Plyfold runs it in an isolated runtime"],
-          ["Before it starts", "No approval step", "A card shows the script, the profiles it uses and its limits. Nothing runs until you allow it"],
-          ["Result", "The child's answer returns to the parent; the rest of a long answer is read with `read_result`", "The script's return value reaches the parent as a message when it ends"],
-          ["In the window", "Listed under the parent in the sidebar", "Listed under the parent; the Superweave tab shows the phases and each session's state"],
+          ["For", "One task", "Many tasks whose steps are known", "A goal whose steps are not known yet"],
+          ["Who coordinates", "The agent that asks", "A script the agent writes, in an isolated runtime", "An orchestrator session that plans and checks"],
+          ["Sessions", "One", "Up to 50 per run, 4 at once by default, 8 at most", "Up to 50 besides the orchestrator, 4 at once by default, 8 at most"],
+          ["Before it starts", "No approval step", "A card with the script and its limits", "The same card, with the goal and its limits"],
+          ["Time", "—", "Up to 4 hours", "Up to 4 hours"],
+          ["Result", "The child's answer returns to the parent", "The script's return value arrives as a message", "The orchestrator's summary arrives as a message"],
         ],
         note: "Limits from docs/workflows.md. They may change.",
       },
@@ -113,6 +111,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
   sessions: {
     hero: shot("en", "panes"),
     sections: [
+      { kind: "demo", demo: "inbox" },
       {
         kind: "table",
         title: "Session states",
@@ -161,14 +160,14 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
         kind: "steps",
         title: "From worktree to merge",
         items: [
-          { title: "A worktree", body: "Each coding session gets a git worktree. The repository's setup script runs in a login shell before the agent starts (Settings → Repositories)." },
+          { title: "A worktree", body: "Each coding session gets a git worktree. It starts from the branch you pick, the remote's default branch unless you change it." },
           { title: "A port of its own", body: "Each session gets a port for its dev server, passed as `PORT` and `PLYFOLD_PORT` to the agent and the setup script, so sessions side by side never fight over port 3000." },
           { title: "Review", body: "⌘⇧D opens the diff. Comment on line ranges and send the comments to the agent as one review request." },
           { title: "Commit or open a pull request", body: "From the Git pane: commit, push, pull, or open a pull request with `gh` and follow its checks." },
-          { title: "Merge", body: "Merge into the original branch, or discard. Your own checkout stays as it is until then." },
+          { title: "Merge", body: "Merge into the start branch, or discard. Your own checkout stays as it is until then." },
         ],
       },
-      { kind: "shot", shot: shot("en", "git-pane", "The Git pane: branch, worktree, upstream, and the pull request with its review and checks.") },
+      { kind: "demo", demo: "git" },
       { kind: "callout", body: "A folder that is not a git repository works too. The agent works in the folder itself, without comparisons or the Git pane." },
     ],
   },
@@ -187,7 +186,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "Key fallback only moves to profiles that use an API key or a custom provider. Profiles with a CLI sign-in or a subscription are never a fallback, since moving between subscriptions may break the provider's terms.",
       },
-      { kind: "shot", shot: shot("en", "usage-limits", "Usage limits in the header: what is left of a subscription's windows.") },
+      { kind: "shot", shot: shot("en", "usage-limits", "Usage limits in the header: how much of a subscription's windows is used, and when they reset.") },
     ],
   },
   "built-in-tools": {
@@ -237,15 +236,16 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
 const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
   compare: {
     sections: [
+      { kind: "demo", demo: "combine" },
       {
         kind: "steps",
         title: "比較の流れ",
         items: [
-          { title: "開始", body: "新しいセッションの画面で「比較」をオンにし、プロファイルを 2〜4 個選びます。同じ指示が候補ごとの worktree で走ります。" },
-          { title: "実行", body: "候補は横に並んで開き、それぞれ専用のブランチで同時に作業します。" },
-          { title: "検証", body: "テスト、型チェック、ビルドを各 worktree で実行します。結果は候補のリビジョンと一緒に保存され、候補が変わると「古い」と表示されます。" },
-          { title: "判定", body: "判定役のエージェントが各候補の差分、時間、トークン、費用を読み、自分のセッションで答えます。比較の画面では、名指しされた候補に印が付きます。候補ごとにレビューし、指摘を修正依頼として送ることもできます。" },
-          { title: "マージか組み合わせ", body: "選んだ候補を元のブランチにマージします。または、複数の候補から選んだファイルを新しい worktree に集めます。" },
+          { title: "開始", body: "新しいセッションの画面で「比較」をオンにして、プロファイルを 2〜4 個選びます。同じ指示が候補ごとの worktree で走ります。" },
+          { title: "実行", body: "候補は横に並んで開きます。それぞれ専用のブランチで同時に作業します。" },
+          { title: "検証", body: "テスト、型チェック、ビルドを各 worktree で実行します。結果は候補のリビジョンと一緒に保存されるので、候補が変わると、もう一度実行が必要だと表示されます。" },
+          { title: "判定", body: "判定役のエージェントが各候補の差分、時間、トークン、費用を読んで、自分のセッションで答えます。比較の画面では、名指しされた候補に印が付きます。候補ごとのレビューを頼んで、指摘を修正依頼として送ることもできます。" },
+          { title: "組み合わせ、マージ、PR", body: "2 つの候補からハンクを選んで、新しい候補にまとめられます。決まったら、開始ブランチにマージするか、比較の画面からプルリクエストを作成します。" },
         ],
       },
       {
@@ -257,19 +257,19 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
       { kind: "callout", body: "比較は、1 つの実行を複数のモデルで分担するものではなく、同じ指示を候補ごとに別々に実行するものです。" },
     ],
   },
-  superweave: {
-    hero: shot("ja", "superweave"),
+  workflows: {
     sections: [
       {
         kind: "table",
-        title: "delegate と Superweave の違い",
-        columns: ["", "delegate", "Superweave"],
+        title: "どれを使うか",
+        columns: ["", "委任", "ワークフロー", "Ultra ワークフロー"],
         rows: [
-          ["セッション", "子セッション 1 件", "多数。1 回の実行で最大 50 件、同時に最大 8 件"],
-          ["進め方", "親のエージェントが直接頼む", "親のエージェントが JavaScript を書き、Plyfold が隔離された環境で実行する"],
-          ["開始の前", "承認の手順はない", "スクリプト、使うプロファイル、上限をカードで見せる。許可するまで何も動かない"],
-          ["結果", "子の答えが親に返る。長い答えの残りは `read_result` で読む", "スクリプトの戻り値が、終わったときに親へメッセージとして届く"],
-          ["画面", "サイドバーで親の下に並ぶ", "親の下に並び、Superweave タブにフェーズと各セッションの状態が出る"],
+          ["向いている作業", "1 件の作業", "手順が決まっている多数の作業", "目標はあるが、手順はまだ決まっていない作業"],
+          ["進行役", "頼んだエージェント", "エージェントが書いたスクリプト（隔離された環境で動く）", "計画と確認を受け持つオーケストレーターのセッション"],
+          ["セッション", "1 件", "1 回の実行で最大 50 件。同時に動くのは既定で 4 件、最大 8 件", "オーケストレーターを除いて最大 50 件。同時に動くのは既定で 4 件、最大 8 件"],
+          ["開始の前", "承認の手順はない", "スクリプトと上限をカードで見せる", "同じカードで、目標と上限を見せる"],
+          ["時間", "—", "最長 4 時間", "最長 4 時間"],
+          ["結果", "子の答えが親に返る", "スクリプトの戻り値がメッセージで届く", "オーケストレーターのまとめがメッセージで届く"],
         ],
         note: "上限は docs/workflows.md によります。今後変わることがあります。",
       },
@@ -278,6 +278,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
   sessions: {
     hero: shot("ja", "panes"),
     sections: [
+      { kind: "demo", demo: "inbox" },
       {
         kind: "table",
         title: "セッションの状態",
@@ -286,12 +287,12 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
           ["作業中", "エージェントがターンを処理している"],
           ["許可待ち", "ツールを実行する前に、許可を求めて止まっている"],
           ["無応答", "ターンの途中で、しばらく何も届いていない。この時間は設定で変えられる"],
-          ["待機中", "ターンが終わり、次のメッセージを待っている"],
+          ["待機中", "ターンが終わって、次のメッセージを待っている"],
           ["停止", "エージェントのプロセスが止まっている。セッションは開き直せる"],
           ["エラー", "エージェントの起動か実行に失敗した"],
         ],
       },
-      { kind: "shot", shot: { file: "side-chat", alt: "テストを実行中のセッションの横にサイドチャットを開き、元の会話についての質問に答えている画面", caption: "サイドチャット（⌘J）。セッションの読み取り専用のフォークを横に開き、元のセッションは作業を続けます。" } },
+      { kind: "shot", shot: { file: "side-chat", alt: "テストを実行中のセッションの横にサイドチャットを開いて、元の会話についての質問に答えている画面", caption: "サイドチャット（⌘J）。セッションの読み取り専用のフォークを横に開きます。元のセッションは作業を続けます。" } },
       { kind: "shot", shot: shot("ja", "composer", "入力欄。モデル、effort、モードと、コンテキストの使用量。") },
       {
         kind: "table",
@@ -326,15 +327,15 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         kind: "steps",
         title: "worktree からマージまで",
         items: [
-          { title: "worktree", body: "コーディングのセッションには、それぞれ git worktree が作られます。リポジトリのセットアップ用スクリプトが、エージェントの起動前にログインシェルで走ります（設定 → リポジトリ）。" },
-          { title: "専用のポート", body: "各セッションに dev サーバー用のポートが割り当てられ、`PORT` と `PLYFOLD_PORT` としてエージェントとセットアップ用スクリプトに渡ります。並べたセッション同士で 3000 番を取り合いません。" },
-          { title: "レビュー", body: "⌘⇧D で差分を開きます。行の範囲にコメントを付け、まとめて 1 回のレビュー依頼としてエージェントに送れます。" },
-          { title: "コミットかプルリクエスト", body: "Git のペインから、コミット、push、pull、`gh` でのプルリクエストの作成ができ、チェックの結果も追えます。" },
-          { title: "マージ", body: "元のブランチにマージするか、破棄します。それまで、手元のチェックアウトは変わりません。" },
+          { title: "worktree", body: "コーディングのセッションには、それぞれ git worktree が作られます。開始ブランチは選べます。既定はリモートのデフォルトブランチです。" },
+          { title: "専用のポート", body: "各セッションに dev サーバー用のポートが割り当てられます。ポートは `PORT` と `PLYFOLD_PORT` でエージェントとセットアップ用スクリプトに渡ります。並べたセッション同士で 3000 番を取り合いません。" },
+          { title: "レビュー", body: "⌘⇧D で差分を開きます。行の範囲にコメントを付けて、まとめて 1 回のレビュー依頼としてエージェントに送れます。" },
+          { title: "コミットかプルリクエスト", body: "Git のペインから、コミット、push、pull、`gh` でのプルリクエストの作成ができます。チェックの結果も追えます。" },
+          { title: "マージ", body: "開始ブランチにマージするか、破棄します。それまで、手元のチェックアウトは変わりません。" },
         ],
       },
-      { kind: "shot", shot: shot("ja", "git-pane", "Git のペイン。ブランチ、worktree、上流、プルリクエストとそのレビューとチェック。") },
-      { kind: "callout", body: "Git リポジトリでないフォルダでも使えます。エージェントはそのフォルダで直接作業し、比較と Git のペインは使えません。" },
+      { kind: "demo", demo: "git" },
+      { kind: "callout", body: "Git リポジトリでないフォルダでも使えます。エージェントはそのフォルダで直接作業します。ただし、比較と Git のペインは使えません。" },
     ],
   },
   "profiles-and-keys": {
@@ -352,7 +353,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "キーのフォールバック先にできるのは、API キーかカスタムプロバイダーのプロファイルだけです。CLI のログインやサブスクリプションのプロファイルは、フォールバック先になりません。サブスクリプション間の切り替えは、提供元の規約に反するおそれがあるためです。",
       },
-      { kind: "shot", shot: shot("ja", "usage-limits", "ヘッダーの使用量の上限。サブスクリプションの各期間の残り。") },
+      { kind: "shot", shot: shot("ja", "usage-limits", "ヘッダーの使用量の上限。サブスクリプションの各期間でどれだけ使ったかと、リセットまでの時間。") },
     ],
   },
   "built-in-tools": {
@@ -365,7 +366,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         title: "プラグインを持ち場から出さない仕組み",
         items: [
           "Plyfold はプラグインのネイティブコードを動かしません。コマンドとプロバイダーは宣言だけでできています。",
-          "変換、レポート、フック、ソースは JavaScript で書き、QuickJS のサンドボックスで動きます。スクリプトはファイル、タイマー、キーに触れられず、宣言したホスト以外とは通信できません。",
+          "JavaScript で書いた変換、レポート、フック、ソースは、QuickJS のサンドボックスで動きます。スクリプトはファイル、タイマー、キーに触れられません。宣言したホスト以外との通信もできません。",
           "権限は `plugin.json` で宣言します。Plyfold はインストールの前に、その権限を平易な言葉で表示します。宣言していない呼び出しは失敗します。",
           "リポジトリの `.plyfold/plugins` に置いたプラグインは、利用者が承認するまで読み込まれません。ファイルが変わるたびに、承認を求め直します。",
           "プラグインのフックは、設定 → プラグイン で止められます。",
@@ -377,7 +378,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         items: [
           { title: "`.plyfold-plugin` ファイル", body: "プラグインは、フォルダを zip にした 1 つのファイルで配ります。" },
           { title: "開く", body: "設定 → プラグイン → ファイルから追加 で選ぶか、ウィンドウにドロップするか、Finder やエクスプローラーから開きます。" },
-          { title: "できることを確かめる", body: "Plyfold は、名前、バージョン、コマンド、フックと権限を平易な言葉で示し、プラグインが通信できるホストもすべて表示します。利用者が確かめて追加を選ぶまで、何も入りません。" },
+          { title: "できることを確かめる", body: "Plyfold は、名前、バージョン、コマンド、フックと権限を平易な言葉で示します。プラグインが通信できるホストもすべて表示します。利用者が確かめて追加を選ぶまで、何も入りません。" },
           { title: "公式プラグイン", body: "OpenKodo プロバイダーなどの公式プラグインは、アプリとは別のリポジトリ plyfold-plugins から出しています。" },
         ],
       },
@@ -402,6 +403,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
 const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
   compare: {
     sections: [
+      { kind: "demo", demo: "combine" },
       {
         kind: "steps",
         title: "比较的流程",
@@ -410,7 +412,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
           { title: "运行", body: "候选并排打开，各自在自己的分支上同时工作。" },
           { title: "验证", body: "在每个 worktree 中运行测试、类型检查或构建。结果与候选的版本一起保存，候选发生变化后会标记为过期。" },
           { title: "判定", body: "判定用的智能体读取每个候选的差异、耗时、令牌和费用，并在自己的会话中给出答复；比较界面会标记它选中的候选。也可以逐个审查候选，把发现作为修改请求发回。" },
-          { title: "合并或组合", body: "把选中的候选合并到原分支，或把从多个候选中选出的文件汇集到新的 worktree 中。" },
+          { title: "组合、合并或创建 PR", body: "可以从两个候选中挑选 hunk，汇集成新的候选；然后合并到起始分支，或直接从比较界面创建拉取请求。" },
         ],
       },
       {
@@ -422,19 +424,19 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
       { kind: "callout", body: "比较是为每个候选分别运行同一指令，而不是让多个模型分担一次运行。" },
     ],
   },
-  superweave: {
-    hero: shot("zh-CN", "superweave"),
+  workflows: {
     sections: [
       {
         kind: "table",
-        title: "delegate 与 Superweave 的区别",
-        columns: ["", "delegate", "Superweave"],
+        title: "该用哪一种",
+        columns: ["", "委派", "工作流", "Ultra 工作流"],
         rows: [
-          ["会话", "一个子会话", "多个：每次运行最多 50 个，同时最多 8 个"],
-          ["方式", "父智能体直接发起", "父智能体编写 JavaScript，由 Plyfold 在隔离的运行时中执行"],
-          ["开始之前", "没有批准步骤", "以卡片显示脚本、使用的配置文件和上限。未经允许不会运行"],
-          ["结果", "子会话的答复返回给父会话；较长答复的其余部分用 `read_result` 读取", "脚本结束时，其返回值以消息形式送达父会话"],
-          ["界面", "在侧边栏中列在父会话下方", "列在父会话下方；Superweave 标签页显示各阶段和每个会话的状态"],
+          ["适合", "一个任务", "步骤明确的许多任务", "有目标但步骤尚未确定的工作"],
+          ["由谁协调", "发起的智能体", "智能体编写的脚本，在隔离的运行时中执行", "负责计划和检查的编排会话"],
+          ["会话", "一个", "每次运行最多 50 个，默认同时 4 个，最多 8 个", "编排会话之外最多 50 个，默认同时 4 个，最多 8 个"],
+          ["开始之前", "没有批准步骤", "以卡片显示脚本和限制", "以同样的卡片显示目标和限制"],
+          ["时间", "—", "最长 4 小时", "最长 4 小时"],
+          ["结果", "子会话的答复返回给父会话", "脚本的返回值以消息形式送达", "编排者的总结以消息形式送达"],
         ],
         note: "上限来自 docs/workflows.md，今后可能变化。",
       },
@@ -443,6 +445,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
   sessions: {
     hero: shot("zh-CN", "panes"),
     sections: [
+      { kind: "demo", demo: "inbox" },
       {
         kind: "table",
         title: "会话状态",
@@ -491,14 +494,14 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
         kind: "steps",
         title: "从 worktree 到合并",
         items: [
-          { title: "worktree", body: "每个编码会话都有自己的 git worktree。仓库的初始化脚本会在智能体启动前于登录 shell 中运行（设置 → 仓库）。" },
+          { title: "worktree", body: "每个编码会话都有自己的 git worktree。起始分支可以选择，默认是远程的默认分支。" },
           { title: "专属端口", body: "每个会话都会分配一个开发服务器端口，以 `PORT` 和 `PLYFOLD_PORT` 传给智能体和初始化脚本，并排的会话不会争用 3000 端口。" },
           { title: "审查", body: "⌘⇧D 打开差异。对行范围添加评论，并作为一次审查请求发送给智能体。" },
           { title: "提交或创建拉取请求", body: "在 Git 窗格中提交、推送、拉取，或用 `gh` 创建拉取请求并跟踪其检查结果。" },
-          { title: "合并", body: "合并到原分支，或丢弃更改。在此之前，你自己的检出不会改变。" },
+          { title: "合并", body: "合并到起始分支，或丢弃更改。在此之前，你自己的检出不会改变。" },
         ],
       },
-      { kind: "shot", shot: shot("zh-CN", "git-pane", "Git 窗格：分支、worktree、上游，以及拉取请求及其审查和检查。") },
+      { kind: "demo", demo: "git" },
       { kind: "callout", body: "不是 git 仓库的文件夹也可以使用。智能体直接在该文件夹中工作，但没有比较和 Git 窗格。" },
     ],
   },
@@ -517,7 +520,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "密钥回退只会切换到使用 API 密钥或自定义提供商的配置文件。使用 CLI 登录或订阅的配置文件不会作为回退目标，因为在订阅之间切换可能违反提供商的条款。",
       },
-      { kind: "shot", shot: shot("zh-CN", "usage-limits", "标题栏中的用量上限：订阅各时段的剩余额度。") },
+      { kind: "shot", shot: shot("zh-CN", "usage-limits", "标题栏中的用量上限：订阅各时段已使用的额度和重置时间。") },
     ],
   },
   "built-in-tools": {
@@ -564,7 +567,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
   },
 };
 
-export const featureExtras: Record<Locale, Partial<Record<FeatureSlug, FeatureExtra>>> = { en, ja, "zh-CN": zhCN };
+export const featureExtras: Record<Locale, Partial<Record<FeatureSlug, FeatureExtra>>> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };
 
 // ---- FAQ (/faq) ----
 
@@ -585,20 +588,20 @@ export const faqs: Record<Locale, Faq> = {
       { q: "Does Compare split one task across models?", a: "No. Each candidate runs the same prompt on its own, and you pick one of the results." },
     ],
   },
-  ja: {
+  ja: jaSpacing({
     name: "よくある質問",
     title: "よく聞かれること。",
     lead: "Plyfold がすることとしないことについて、短く答えます。",
     items: [
       { q: "エージェントの料金は？", a: "Plyfold は肩代わりしません。各 CLI のサブスクリプションや API キーの料金が、そのままかかります。" },
-      { q: "キーはどこに送られますか？", a: "OS の認証情報ストアに保存され、起動時に環境変数としてエージェントに渡ります。送り先は、プロファイルで設定した接続先と、その使用量の取得先だけです。Plyfold 独自のサーバーはありません。" },
+      { q: "キーはどこに送られますか？", a: "OS の認証情報ストアに保存したうえで、起動時に環境変数としてエージェントに渡します。送り先は、プロファイルで設定した接続先と、その使用量の取得先だけです。Plyfold 独自のサーバーはありません。" },
       { q: "CLI は別に必要ですか？", a: "必要です。Plyfold は ACP で各エージェントを動かす画面で、エージェント自体は含みません。Claude Code と Codex は、`npx` で取得する ACP アダプター経由で動きます。" },
-      { q: "手元のチェックアウトは変わりますか？", a: "変わりません。各セッションは専用の worktree で作業し、変更がブランチに入るのはマージしたときだけです。" },
+      { q: "手元のチェックアウトは変わりますか？", a: "変わりません。各セッションは専用の worktree で作業します。変更がブランチに入るのはマージしたときだけです。" },
       { q: "対応 OS は？", a: "macOS と Windows 10/11 です。Linux 版はプレビュー版です。" },
-      { q: "Git リポジトリでなくても使えますか？", a: "使えます。エージェントはそのフォルダで直接作業し、比較と Git のペインは使えません。" },
-      { q: "比較は 1 つの作業を複数のモデルで分担するものですか？", a: "いいえ。各候補が同じ指示を別々に実行し、その結果から 1 つを選びます。" },
+      { q: "Git リポジトリでなくても使えますか？", a: "使えます。エージェントはそのフォルダで直接作業します。ただし、比較と Git のペインは使えません。" },
+      { q: "比較は 1 つの作業を複数のモデルで分担するものですか？", a: "いいえ。各候補が同じ指示を別々に実行します。その結果から 1 つを選びます。" },
     ],
-  },
+  }),
   "zh-CN": {
     name: "常见问题",
     title: "常见问题。",

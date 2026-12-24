@@ -107,11 +107,11 @@ export function Sections({ sections, locale }: { sections: Section[]; locale: Lo
               <section>
                 <SectionHeading>{s.title}</SectionHeading>
                 <div class="mt-8 overflow-x-auto rounded-xl border">
-                  <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+                  <table class={`w-full border-collapse text-left text-sm ${s.fit ? "" : "min-w-[560px]"}`}>
                     <thead>
                       <tr class="border-b bg-card">
                         {s.columns.map((c) => (
-                          <th scope="col" class="px-5 py-3 font-medium text-muted-foreground">
+                          <th scope="col" class={`py-3 font-medium text-muted-foreground ${s.fit ? "px-3 first:pl-4 sm:px-5 sm:first:pl-5 [html:lang(zh-CN)_&]:break-keep" : "px-5"}`}>
                             {c}
                           </th>
                         ))}
@@ -122,11 +122,11 @@ export function Sections({ sections, locale }: { sections: Section[]; locale: Lo
                         <tr class="border-b last:border-b-0">
                           {row.map((cell, i) =>
                             i === 0 ? (
-                              <th scope="row" class="px-5 py-3.5 align-top font-medium whitespace-nowrap">
+                              <th scope="row" class={`py-3.5 align-top font-medium ${s.keys ? "px-5 whitespace-nowrap" : s.fit ? "px-3 pl-4 sm:px-5" : "min-w-44 px-5 sm:whitespace-nowrap"}`}>
                                 {s.keys ? <Keys text={cell} /> : <Rich text={cell} />}
                               </th>
                             ) : (
-                              <td class="min-w-44 px-5 py-3.5 align-top leading-relaxed text-muted-foreground">
+                              <td class={`py-3.5 align-top leading-relaxed text-muted-foreground ${s.fit ? "px-3 whitespace-nowrap sm:px-5" : "min-w-44 px-5"}`}>
                                 <Rich text={cell} />
                               </td>
                             ),

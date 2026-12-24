@@ -1,4 +1,3 @@
-const { closeEmptyPane } = require('./base.cjs');
 // Scenes for the home page images: two agents side by side, Compare, side chat
 const H = 3600e3, MIN = 60e3, now = Date.now();
 const prompt = 'Forecasts are cached for 10 minutes. Add tag-based invalidation, so saving a city clears only that city\'s forecasts. Keep TTL expiry.';
@@ -115,11 +114,11 @@ module.exports = {
     prepare: artifactWorld,
     run: async (page) => {
       if (!OA_VIEW) throw new Error('open-artifact needs OA_VIEW, the deck URL that deck.cjs prints');
-      await closeEmptyPane(page); await page.waitForTimeout(300);
       await page.getByText('Slides for the forecast cache rollout').first().click(); await page.waitForTimeout(900);
       await page.evaluate(async (url) => { const m = await import('/src/state/store.ts'); const s = m.useStore.getState(); const slot = s.splitPane(s.focusedPane, 'right', null); s.openArtifact(url + '#slide-~problem', 'app:artifacts', slot); const L = m.useStore.getState().layout; if (L && L.kind === 'split') m.useStore.setState({ layout: { ...L, sizes: [0.36, 0.64] } }); }, OA_VIEW);
       await page.waitForTimeout(4500);
-      await page.mouse.click(866, 154);
+      // The deck opens with its properties beside it: close them, for a larger slide
+      await page.frames().find((f) => f.url().includes('/slides/')).getByLabel('Properties').first().click();
       await page.waitForTimeout(1500);
     },
   },
@@ -135,7 +134,6 @@ module.exports = {
     prepare: sideWorld,
     init: () => `localStorage.setItem('plyfold.sidePanelWidth', '460');`,
     run: async (page) => {
-      await closeEmptyPane(page); await page.waitForTimeout(300);
       await page.getByText('Add an hourly forecast chart').first().click(); await page.waitForTimeout(900);
       await page.evaluate(async () => { const m = await import('/src/state/store.ts'); await m.useStore.getState().openSideChat('s-hourly'); });
       await page.waitForTimeout(1500);
@@ -149,8 +147,8 @@ module.exports = {
       { session_id: 's-tag1', profile: 'claude-work', branch: 'plyfold/s-tag1', diff: 'full', failed: false, has_checks: true },
       { session_id: 's-tag2', profile: 'codex', branch: 'plyfold/s-tag2', diff: 'full', failed: false, has_checks: true }] } }));`,
     run: async (page) => {
-      await closeEmptyPane(page); await page.waitForTimeout(300);
-      await page.evaluate(async () => { const m = await import('/src/state/store.ts'); for (const id of ['s-tag1', 's-tag2', 's-verdict', 's-summary']) await m.loadSession(id); const s = m.useStore.getState(); await s.openInPane('compare:g-tags', s.focusedPane, 'compare:g-tags'); });
+      // Restoring panes with none saved opens two: the empty one on the right goes
+      await page.evaluate(async () => { const m = await import('/src/state/store.ts'); for (const id of ['s-tag1', 's-tag2', 's-verdict', 's-summary']) await m.loadSession(id); m.useStore.getState().closePane(1); const s = m.useStore.getState(); await s.openInPane('compare:g-tags', s.focusedPane, 'compare:g-tags'); });
       await page.waitForTimeout(1800);
       await page.mouse.move(760, 500); await page.mouse.wheel(0, 300);
       await page.waitForTimeout(600);

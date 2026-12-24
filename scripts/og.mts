@@ -206,7 +206,7 @@ async function card(locale: Locale, key: PageKey): Promise<El> {
     return frame(locale, p.name, p.title, questions(p.items.slice(0, 4).map((i) => i.q)));
   }
   const page = featurePages[locale][key];
-  if (key === "plugins" || key === "workflows") return frame(locale, page.name, page.title, rows(page.points.map((p) => p.title)));
+  if (key === "plugins" || key === "workflows" || key === "remote") return frame(locale, page.name, page.title, rows(page.points.map((p) => p.title)));
   const hero = featureExtras[locale][key]?.hero?.file;
   const file = hero ? `assets/screens/${hero}.png` : defaultHero[key];
   if (!file) throw new Error(`no image for ${key}`);

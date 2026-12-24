@@ -1,9 +1,9 @@
-// The whole Plyfold window (v0.29), as a picture without state: several agents on one task, side by side. Structure,
+// The whole Plyfold window (v0.30), as a picture without state: several agents on one task, side by side. Structure,
 // classes and icons follow apps/desktop/src/components in the Plyfold repo: App, Rail, Sidebar, ViewTabs, StatusBar,
 // pane/{PaneTabs,Transcript,ToolCall,Composer}. It is always laid out at `width`, whatever the screen: scale it with a
 // transform. Nothing in it takes focus or clicks.
 import type { ComponentChildren } from "preact";
-import { Composer, Rail, Spinner, StatusBar, StatusIcon, TitleBar, ViewTab, type AppTheme, type Status } from "./app.tsx";
+import { Composer, Keys, Rail, Spinner, StatusBar, StatusIcon, TitleBar, ViewTab, type AppTheme, type Status } from "./app.tsx";
 import { Icon, type IconName } from "./icons.tsx";
 import { RacerLogo, type Racer } from "./play.tsx";
 import { fill, type DemoText } from "../lib/demo.ts";
@@ -15,11 +15,17 @@ export interface WindowPane {
   part: number;
   /** How its tests end, shown at 1. */
   result?: "passed" | "failed";
+  /** It has stopped to ask whether it may run the tests. Give it a `part` from 0.78, where the tests come. */
+  waiting?: boolean;
+  /** At 1: how much of its answer is written, if it's still writing. */
+  answer?: number;
 }
 
 export type WindowLayout = "full" | "panes" | "rows";
 
 const FILE = "src/cache.ts";
+/** What the agents run to test it. */
+export const testCommand = "npm test -- src/cache.test.ts";
 /** The parts of a run: thinking, saying what it will do, editing, testing. */
 const SAY = 0.06;
 const EDIT = 0.16;
@@ -35,7 +41,8 @@ const runs: Record<Racer, { seconds: number; context: number; input: string; out
 const order: Racer[] = ["claude", "codex", "opencode", "antigravity"];
 const profile: Record<Racer, string> = { claude: "claude-work", codex: "Codex", opencode: "OpenCode", antigravity: "Antigravity" };
 
-const busy = (p: WindowPane) => p.part < 1;
+const writing = (p: WindowPane) => p.part >= 1 && (p.answer ?? 1) < 1;
+const busy = (p: WindowPane) => (p.part < 1 && !p.waiting) || writing(p);
 const time = (s: number) => (s < 60 ? `${s.toFixed(1)}s` : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`);
 
 export function PlyfoldWindow({
@@ -93,7 +100,7 @@ export function PlyfoldWindow({
           ))}
         </div>
       </div>
-      <StatusBar m={m} agents={panes.map((p) => p.agent)} waiting={1} />
+      <StatusBar m={m} agents={panes.map((p) => p.agent)} waiting={1 + panes.filter((p) => p.waiting).length} />
     </div>
   );
 }
@@ -132,12 +139,12 @@ function Sessions({ m, panes, focused }: { m: DemoText; panes: WindowPane[]; foc
       <div class="flex min-h-0 grow flex-col overflow-hidden px-2">
         <Group name="weather-board" count={panes.length + 1}>
           {panes.map((p, i) => (
-            <Session key={p.agent} m={m} agent={p.agent} title={m.title} status={busy(p) ? "working" : "idle"} age={m.now} open={i === focused ? "focused" : "open"} />
+            <Session key={p.agent} m={m} agent={p.agent} title={m.title} status={p.waiting ? "awaiting" : busy(p) ? "working" : "idle"} age={m.now} open={i === focused ? "focused" : "open"} />
           ))}
           <Session m={m} agent="claude" title={m.other[0]!} status="idle" age={fill(m.minutes, { n: 26 })} />
         </Group>
         <Group name="station-app" count={2}>
-          <Session m={m} agent="codex" title={m.stalledTitle} status="awaiting" age={fill(m.minutes, { n: 3 })} />
+          <Session m={m} agent="codex" title={m.stalledTitle} status="asking" age={fill(m.minutes, { n: 3 })} />
           <Session m={m} agent="opencode" title={m.other[1]!} status="idle" age={fill(m.minutes, { n: 48 })} />
         </Group>
       </div>
@@ -171,6 +178,7 @@ function Session({ m, agent, title, status, age, open }: { m: DemoText; agent: R
       <span class="flex min-w-0 items-center gap-2 pl-[22px] text-xs text-muted-foreground">
         {status === "working" && <span class="shrink-0 text-working">{m.working}</span>}
         {status === "awaiting" && <span class="shrink-0 text-permission">{m.waiting}</span>}
+        {status === "asking" && <span class="shrink-0 text-permission">{m.phone.awaitingAnswer}</span>}
         <span class="min-w-0 truncate">{profile[agent]}</span>
         <span class="ml-auto shrink-0 font-mono">{age}</span>
       </span>
@@ -181,14 +189,15 @@ function Session({ m, agent, title, status, age, open }: { m: DemoText; agent: R
 // ---- A pane ----
 
 function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowPane; focused: boolean; numbers: boolean; input: boolean }) {
-  const { agent, part, result = "passed" } = pane;
+  const { agent, part, result = "passed", waiting = false } = pane;
   const run = runs[agent];
   const working = busy(pane);
   const wrote = Math.min(1, Math.max(0, (part - EDIT) / (TEST - EDIT)));
   const lines = typed(raceCode[agent], wrote);
   const count = (mark: string) => lines.filter((line) => line.startsWith(mark)).length;
   const testing = part >= TEST;
-  const failed = !working && result === "failed";
+  const tested = part >= 1;
+  const failed = !working && !waiting && result === "failed";
   return (
     <div class="@container flex min-h-0 min-w-0 grow flex-col">
       <div class={`pane-tab-strip ${focused ? "bg-[color-mix(in_srgb,var(--accent)_45%,var(--card))]" : ""}`}>
@@ -196,6 +205,7 @@ function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowP
           <span class="pane-tab-label max-w-40">
             <RacerLogo agent={agent} size={14} />
             {working && <Spinner size={14} />}
+            {waiting && <StatusIcon status="awaiting" />}
             <span class="truncate">{m.title}</span>
           </span>
           <span class="pane-tab-close">
@@ -234,7 +244,7 @@ function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowP
             <div class="overflow-hidden rounded-[10px] border bg-card">
               <div class="flex items-center gap-2 px-2.5 py-2 text-xs">
                 <Icon name="chevronDown" size={14} class="text-muted-foreground" />
-                <span class={`min-w-0 truncate ${working ? "shimmer [--shimmer-surface:var(--card)]" : "text-muted-foreground"}`}>
+                <span class={`min-w-0 truncate ${!tested && !waiting ? "shimmer [--shimmer-surface:var(--card)]" : "text-muted-foreground"}`}>
                   {fill(m.win.edited, { f: "cache.ts" })}
                   {testing && `, ${m.win.ran}`}
                 </span>
@@ -242,7 +252,7 @@ function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowP
                   <span class="text-working">+{count("+")}</span>
                   <span class="text-error">-{count("-")}</span>
                 </span>
-                {working && <span class="ml-auto shrink-0 text-working">{m.oneRunning}</span>}
+                {!tested && !waiting && <span class="ml-auto shrink-0 text-working">{m.oneRunning}</span>}
                 {failed && <span class="ml-auto shrink-0 text-error">{m.win.oneFailed}</span>}
               </div>
               <div class="border-t">
@@ -256,17 +266,17 @@ function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowP
               {testing && (
                 <div class="border-t">
                   <Tool icon="squareTerminal" title={m.win.runTests} plain>
-                    <ToolStatus m={m} state={working ? "running" : failed ? "failed" : "done"} />
+                    <ToolStatus m={m} state={waiting ? "waiting" : !tested ? "running" : failed ? "failed" : "done"} />
                   </Tool>
                 </div>
               )}
             </div>
           )}
-          {!working && <p class="leading-relaxed">{failed ? m.win.failedSay : m.win.passedSay}</p>}
+          {tested && <p class="leading-relaxed">{typed([failed ? m.win.failedSay : m.win.passedSay], pane.answer ?? 1)[0]}</p>}
           <div class="flex min-h-4 items-center gap-3 text-xs text-muted-foreground">
-            {working && <span class="shimmer">{part < SAY ? m.win.thinking : part < EDIT ? m.win.writing : m.win.runningNow}</span>}
+            {working && <span class="shimmer">{part < SAY ? m.win.thinking : part < EDIT || tested ? m.win.writing : m.win.runningNow}</span>}
             <span class="ml-auto flex shrink-0 items-center gap-2 font-mono">
-              {!working && (
+              {!working && !waiting && (
                 <span class="hidden items-center gap-2 @[24rem]:flex">
                   <Stat icon="gauge">{run.speed} tok/s</Stat>
                   <Stat icon="arrowUp">{run.input}</Stat>
@@ -279,13 +289,38 @@ function Pane({ m, pane, focused, numbers, input }: { m: DemoText; pane: WindowP
         </div>
       </div>
 
-      {input && <Composer m={m} agent={agent} working={working} context={Math.round(6 + (run.context - 6) * part)} />}
+      {waiting && (
+        <div class="shrink-0 px-3 pb-2">
+          <PermissionAsk m={m} agent={agent} />
+        </div>
+      )}
+      {input && <Composer m={m} agent={agent} working={working || waiting} hint={waiting ? m.phone.answerToGo : undefined} context={Math.round(6 + (run.context - 6) * part)} />}
+    </div>
+  );
+}
+
+/** What the agent wants to run, above the message box (pane/PermissionCard.tsx). */
+function PermissionAsk({ m, agent }: { m: DemoText; agent: Racer }) {
+  return (
+    <div class="nested-surface-3 flex flex-col gap-2.5 border border-permission/35 bg-card">
+      <div class="flex items-start gap-2">
+        <Icon name="shield" class="mt-0.5 text-permission" />
+        <span class="min-w-0 font-medium">{m.win.runTests}</span>
+      </div>
+      <code class="rounded-lg bg-background px-2.5 py-1.5 font-mono text-xs leading-relaxed">{testCommand}</code>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="inline-flex h-7 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-xs font-medium text-primary-foreground">
+          {m.allow}
+          <Keys keys={["cornerDownLeft"]} class="border-primary-foreground/30" />
+        </span>
+        <span class="inline-flex h-7 items-center rounded-lg border border-input px-2.5 text-xs font-medium">{agent === "codex" ? m.phone.denyEnd : m.deny}</span>
+      </div>
     </div>
   );
 }
 
 /** The beginning of a patch, as if it were being typed. */
-function typed(lines: readonly string[], part: number): string[] {
+export function typed(lines: readonly string[], part: number): string[] {
   if (part >= 1) return [...lines];
   let left = Math.ceil(lines.join("").length * part);
   const shown: string[] = [];
@@ -297,7 +332,7 @@ function typed(lines: readonly string[], part: number): string[] {
   return shown;
 }
 
-function Stat({ icon, children }: { icon: IconName; children: ComponentChildren }) {
+export function Stat({ icon, children }: { icon: IconName; children: ComponentChildren }) {
   return (
     <span class="flex items-center gap-1 whitespace-nowrap">
       <Icon name={icon} size={12} />
@@ -306,7 +341,7 @@ function Stat({ icon, children }: { icon: IconName; children: ComponentChildren 
   );
 }
 
-function Tool({ icon, title, plain, children }: { icon: IconName; title: string; plain?: boolean; children: ComponentChildren }) {
+export function Tool({ icon, title, plain, children }: { icon: IconName; title: string; plain?: boolean; children: ComponentChildren }) {
   return (
     <div class="flex h-9 items-center gap-3 px-3">
       <Icon name={icon} class="text-muted-foreground" />
@@ -316,7 +351,15 @@ function Tool({ icon, title, plain, children }: { icon: IconName; title: string;
   );
 }
 
-function ToolStatus({ m, state }: { m: DemoText; state: "running" | "done" | "failed" }) {
+export function ToolStatus({ m, state }: { m: DemoText; state: "running" | "waiting" | "done" | "failed" }) {
+  if (state === "waiting") {
+    return (
+      <span class="flex shrink-0 items-center gap-1 text-xs text-permission">
+        <Icon name="shield" size={14} />
+        {m.waiting}
+      </span>
+    );
+  }
   const look = { running: "text-working", done: "text-muted-foreground", failed: "text-error" }[state];
   return (
     <span class={`flex shrink-0 items-center gap-1 text-xs ${look}`}>

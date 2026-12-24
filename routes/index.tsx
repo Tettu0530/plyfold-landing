@@ -4,6 +4,7 @@ import { Hero } from "../components/Hero.tsx";
 import { Compare } from "../components/Compare.tsx";
 import { Ask } from "../components/Ask.tsx";
 import { Inbox } from "../components/Inbox.tsx";
+import { Remote } from "../components/Remote.tsx";
 import { Workflows } from "../components/Workflows.tsx";
 import { Themes } from "../components/Themes.tsx";
 import { Artifacts } from "../components/Artifacts.tsx";
@@ -32,6 +33,7 @@ export default function Home() {
         <Compare locale={locale} />
         <Ask locale={locale} />
         <Inbox locale={locale} />
+        <Remote locale={locale} />
         <Workflows locale={locale} />
         <Themes locale={locale} />
         <Features locale={locale} />

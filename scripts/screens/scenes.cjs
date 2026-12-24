@@ -1,4 +1,3 @@
-const { closeEmptyPane } = require('./base.cjs');
 // Scenes for the feature pages' screenshots (assets/screens/). Each scene: optional prepare(world), extra(world) for
 // more mock data, init(world) for localStorage, size, clip, and run(page), which clicks the UI into place.
 const open = async (page, title) => { await page.getByText(title).first().click(); await page.waitForTimeout(900); };
@@ -8,8 +7,6 @@ module.exports = {
     extra: diffMock,
     init: (w) => `localStorage.setItem('plyfold.diffComments.s-hourly', ${JSON.stringify(JSON.stringify([{ revision: 'rev1', path: 'src/lib/forecast.ts', side: 'new', start: 27, end: 27, excerpt: '  const start = f.hourly.findIndex((p) => p.hour >= from);', id: 'c1', text: 'After 23:00 the next hours are 0, 1, 2 — this skips them. Compare timestamps instead of the hour of the day.', sent: false }]))});`,
     run: async (page) => {
-      await closeEmptyPane(page);
-      await page.waitForTimeout(400);
       await open(page, 'Add an hourly forecast chart');
       await page.keyboard.press('Meta+KeyB');
       await page.waitForTimeout(500);
@@ -100,7 +97,7 @@ module.exports['browser-pane'] = {
   extra: () => ({ fns: browserFns }),
   run: async (page) => {
     await open(page, 'Add an hourly forecast chart');
-    await page.evaluate(async () => { const m = await import('/src/state/store.ts'); const s = m.useStore.getState(); m.useStore.setState({ focusedPane: 1 }); m.useStore.getState().openPreview('http://localhost:3142/'); });
+    await page.evaluate(async () => { const { useStore } = await import('/src/state/store.ts'); const s = useStore.getState(); useStore.setState({ focusedPane: s.splitPane(s.focusedPane, 'right', null) }); useStore.getState().openPreview('http://localhost:3142/', 'app:browser'); });
     await page.waitForTimeout(2000);
   },
 };
@@ -122,11 +119,17 @@ module.exports.panes = {
   },
 };
 module.exports.composer = {
-  clip: { x: 237, y: 360, width: 476, height: 420 },
+  // The message box and what is above it, in the left one of two panes
+  clip: async (page) => {
+    const b = await page.locator('[data-session-composer]').first().boundingBox();
+    return { x: b.x + 1, y: b.y + b.height - 300, width: b.width - 1, height: 300 };
+  },
   run: async (page) => {
     await open(page, 'Add an hourly forecast chart');
+    await page.evaluate(async () => { const { useStore } = await import('/src/state/store.ts'); const s = useStore.getState(); s.splitPane(s.focusedPane, 'right', null); useStore.setState({ focusedPane: s.focusedPane }); });
+    await page.waitForTimeout(500);
     await page.locator('textarea').first().click();
-    await page.keyboard.type('Also show rain as bars under the line');
+    await page.keyboard.type('Also show rain as bars');
     await page.getByText('Opus 5.5').first().click();
     await page.waitForTimeout(800);
   },
@@ -134,7 +137,6 @@ module.exports.composer = {
 module.exports['usage-limits'] = {
   extra: profMock,
   run: async (page) => {
-    await closeEmptyPane(page); await page.waitForTimeout(300);
     await open(page, 'Cache forecast responses for 10 minutes');
     await page.waitForTimeout(800);
     const b = page.locator('button[aria-label^="Usage"], button[title*="%"]').first();

@@ -20,14 +20,14 @@ export type ScreenFile =
   | "usage-limits"
   | "browser-pane";
 
-export type DemoName = "combine" | "inbox" | "git";
+export type DemoName = "combine" | "inbox" | "git" | "pairing" | "phones";
 
 export type Shot = { file: ScreenFile; alt: string; caption?: string };
 
 export type Section =
   | { kind: "steps"; title: string; items: { title: string; body: string }[] }
   | { kind: "list"; title: string; items: string[]; note?: string }
-  | { kind: "table"; title: string; columns: string[]; rows: string[][]; note?: string; keys?: boolean }
+  | { kind: "table"; title: string; columns: string[]; rows: string[][]; note?: string; keys?: boolean; /** Short cells: every column fits on a phone */ fit?: boolean }
   | { kind: "shot"; shot: Shot }
   /** A piece of the app rebuilt in HTML (components/Demo.tsx). */
   | { kind: "demo"; demo: DemoName }
@@ -41,7 +41,7 @@ const alts: Record<Locale, Record<Exclude<ScreenFile, "compare-candidates" | "si
     composer: "The composer close up: model and effort menu, mode, and context usage",
     "git-and-diffs": "A session beside the diff of all its changes, with one comment on a line of forecast.ts",
     profiles: "Profile settings: claude-work uses an API key shown by its last 4 characters, with the connection test result and usage",
-    "usage-limits": "The header's usage limits opened: how much of a subscription's 5-hour and weekly windows is used",
+    "usage-limits": "The status bar's usage limits opened: how much of a subscription's 5-hour and weekly windows is used",
     "browser-pane": "The browser pane next to a session, showing the worktree's dev server on localhost:3142",
   },
   ja: {
@@ -49,7 +49,7 @@ const alts: Record<Locale, Record<Exclude<ScreenFile, "compare-candidates" | "si
     composer: "入力欄のアップ。モデルと effort のメニュー、モード、コンテキストの使用量",
     "git-and-diffs": "セッションの隣に全変更の差分を開いて、forecast.ts の 1 行にコメントを付けている画面",
     profiles: "プロファイルの設定画面。claude-work の API キーは末尾 4 文字だけ表示されていて、接続テストの結果と使用量も出ている",
-    "usage-limits": "ヘッダーの使用量の上限を開いた画面。サブスクリプションの 5 時間と週の枠を、どれだけ使ったかが出ている",
+    "usage-limits": "ステータスバーの使用量の上限を開いた画面。サブスクリプションの 5 時間と週の枠を、どれだけ使ったかが出ている",
     "browser-pane": "セッションの隣のブラウザのペインで、worktree の dev サーバー（localhost:3142）を開いている画面",
   },
   "zh-CN": {
@@ -57,7 +57,7 @@ const alts: Record<Locale, Record<Exclude<ScreenFile, "compare-candidates" | "si
     composer: "输入框特写：模型和 effort 菜单、模式以及上下文用量",
     "git-and-diffs": "会话旁边打开了全部更改的差异，并在 forecast.ts 的一行上添加了评论",
     profiles: "配置文件设置：claude-work 使用 API 密钥，只显示最后 4 个字符，并显示连接测试结果和用量",
-    "usage-limits": "展开标题栏中的用量上限：订阅的 5 小时和每周额度已使用多少",
+    "usage-limits": "展开状态栏中的用量上限：订阅的 5 小时和每周额度已使用多少",
     "browser-pane": "会话旁边的浏览器窗格，显示 worktree 的开发服务器（localhost:3142）",
   },
 };
@@ -134,6 +134,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
         columns: ["Keys", "Action"],
         rows: [
           ["⌘N", "New session"],
+          ["⌘⇧N", "New view"],
           ["⌘K", "Search"],
           ["⌘F", "Find in the page"],
           ["⌘,", "Settings"],
@@ -146,11 +147,46 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
           ["⌘⇧D", "Diff"],
           ["⌘J", "Side chat"],
           ["⌘1–⌘9", "Switch tabs (a number past the last tab opens the last one)"],
+          ["⌃⌘1–⌃⌘9", "Go to a view by its place in the title bar"],
           ["⌘W", "Close the tab"],
           ["⇧⇥", "Cycle modes"],
         ],
-        note: "On Windows, ⌘ is Ctrl. Shortcuts can be changed in Settings.",
+        note: "On Windows, ⌘ is Ctrl and ⌃⌘ is Ctrl+Shift. Shortcuts can be changed in Settings.",
       },
+    ],
+  },
+  remote: {
+    sections: [
+      { kind: "demo", demo: "phones" },
+      {
+        kind: "steps",
+        title: "From off to paired",
+        items: [
+          { title: "Get ready", body: "Plyfold runs on the computer, and the computer stays awake. Install Tailscale on both the computer and the phone, signed in with the same account, with MagicDNS and HTTPS certificates enabled." },
+          { title: "Turn it on", body: "Open Settings → Connections on the computer, turn Remote on, and run the `tailscale serve` command shown there." },
+          { title: "Open it on the phone", body: "Scan the QR code and add the page to the Home Screen. On iPhone and iPad, notifications only work from there." },
+          { title: "Pair and approve", body: "Enter the 6 digits on the phone, then approve it on the computer. A code works once, for 10 minutes." },
+          { title: "Allow operating", body: "To send and answer from the phone, turn on Allow operating for that device." },
+        ],
+      },
+      { kind: "demo", demo: "pairing" },
+      {
+        kind: "table",
+        title: "What a phone can do",
+        fit: true,
+        columns: ["", "View only", "Operating allowed"],
+        rows: [
+          ["Read conversations, photos, changes and workflow progress", "Yes", "Yes"],
+          ["Get notifications", "Yes", "Yes"],
+          ["Start sessions, send messages and photos", "No", "Yes"],
+          ["Switch the mode, model and effort, or stop the agent", "No", "Yes"],
+          ["Answer permissions and questions", "No", "Yes"],
+          ["Allow, refuse, answer and stop workflows", "No", "Yes"],
+        ],
+        note: "A permission or workflow too long to show in full can only be refused from a phone. Allow it on the computer.",
+      },
+      { kind: "callout", body: "Operating is as good as running commands on your computer, because the agent does what it is told. Allow it only for your own devices." },
+      { kind: "list", title: "What stays on the computer", items: ["Terminals", "Editing files directly", "Settings, profiles and keys", "Installing plugins", "Merging and pushing from the Git pane", "Deleting sessions"] },
     ],
   },
   "git-and-diffs": {
@@ -186,7 +222,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "Key fallback only moves to profiles that use an API key or a custom provider. Profiles with a CLI sign-in or a subscription are never a fallback, since moving between subscriptions may break the provider's terms.",
       },
-      { kind: "shot", shot: shot("en", "usage-limits", "Usage limits in the header: how much of a subscription's windows is used, and when they reset.") },
+      { kind: "shot", shot: shot("en", "usage-limits", "Usage limits in the status bar: how much of a subscription's windows is used, and when they reset.") },
     ],
   },
   "built-in-tools": {
@@ -301,6 +337,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         columns: ["キー", "操作"],
         rows: [
           ["⌘N", "新しいセッション"],
+          ["⌘⇧N", "新しいビュー"],
           ["⌘K", "検索"],
           ["⌘F", "ページ内を検索"],
           ["⌘,", "設定"],
@@ -313,11 +350,46 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
           ["⌘⇧D", "差分"],
           ["⌘J", "サイドチャット"],
           ["⌘1–⌘9", "タブを切り替え（タブの数を超える数字は最後のタブ）"],
+          ["⌃⌘1–⌃⌘9", "タイトルバーの並び順でビューに移る"],
           ["⌘W", "タブを閉じる"],
           ["⇧⇥", "モードを順に切り替え"],
         ],
-        note: "Windows では ⌘ の代わりに Ctrl を使います。ショートカットは設定で変えられます。",
+        note: "Windows では ⌘ の代わりに Ctrl、⌃⌘ の代わりに Ctrl+Shift を使います。ショートカットは設定で変えられます。",
       },
+    ],
+  },
+  remote: {
+    sections: [
+      { kind: "demo", demo: "phones" },
+      {
+        kind: "steps",
+        title: "オンにしてから、登録が済むまで",
+        items: [
+          { title: "準備する", body: "パソコンでは Plyfold を起動したまま、スリープしないようにしておきます。Tailscale をパソコンとスマホの両方に入れて、同じアカウントでログインします。MagicDNS と HTTPS 証明書も有効にしておきます。" },
+          { title: "オンにする", body: "パソコンで「設定 → 連携」を開いて、リモートをオンにします。表示された `tailscale serve` のコマンドをターミナルで実行します。" },
+          { title: "スマホで開く", body: "QR コードを読み取って、ページをホーム画面に追加します。iPhone と iPad の通知は、ホーム画面から開いたときだけ使えます。" },
+          { title: "登録して承認する", body: "6 桁のコードをスマホに入力してから、パソコンで承認します。コードは 10 分間有効で、使えるのは 1 回だけです。" },
+          { title: "操作を許可する", body: "スマホから送信や返答をするには、その端末の「操作を許可」をオンにします。" },
+        ],
+      },
+      { kind: "demo", demo: "pairing" },
+      {
+        kind: "table",
+        title: "スマホでできること",
+        fit: true,
+        columns: ["", "閲覧のみ", "操作を許可"],
+        rows: [
+          ["会話、写真、変更、ワークフローの進み具合を見る", "できる", "できる"],
+          ["通知を受け取る", "できる", "できる"],
+          ["セッションを始める。メッセージと写真を送る", "できない", "できる"],
+          ["モード、モデル、effort を切り替える。エージェントを止める", "できない", "できる"],
+          ["許可の確認と質問に答える", "できない", "できる"],
+          ["ワークフローを許可、拒否、停止する。質問に答える", "できない", "できる"],
+        ],
+        note: "長くて全体を表示できない確認やワークフローは、スマホでは拒否だけができます。許可はパソコンで行います。",
+      },
+      { kind: "callout", body: "操作を許可した端末は、エージェントを通じてパソコンでコマンドを実行できるのと同じです。許可するのは自分の端末だけにしてください。" },
+      { kind: "list", title: "パソコンでしかできないこと", items: ["ターミナル", "ファイルの直接編集", "設定、プロファイル、キーの変更", "プラグインのインストール", "Git のペインからのマージと push", "セッションの削除"] },
     ],
   },
   "git-and-diffs": {
@@ -353,7 +425,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "キーのフォールバック先にできるのは、API キーかカスタムプロバイダーのプロファイルだけです。CLI のログインやサブスクリプションのプロファイルは、フォールバック先になりません。サブスクリプション間の切り替えは、提供元の規約に反するおそれがあるためです。",
       },
-      { kind: "shot", shot: shot("ja", "usage-limits", "ヘッダーの使用量の上限。サブスクリプションの各期間でどれだけ使ったかと、リセットまでの時間。") },
+      { kind: "shot", shot: shot("ja", "usage-limits", "ステータスバーの使用量の上限。サブスクリプションの各期間でどれだけ使ったかと、リセットまでの時間。") },
     ],
   },
   "built-in-tools": {
@@ -468,6 +540,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
         columns: ["按键", "操作"],
         rows: [
           ["⌘N", "新建会话"],
+          ["⌘⇧N", "新建视图"],
           ["⌘K", "搜索"],
           ["⌘F", "在页面中查找"],
           ["⌘,", "设置"],
@@ -480,11 +553,46 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
           ["⌘⇧D", "差异"],
           ["⌘J", "侧边对话"],
           ["⌘1–⌘9", "切换标签页（超过标签页数量的数字打开最后一个）"],
+          ["⌃⌘1–⌃⌘9", "按标题栏中的位置切换视图"],
           ["⌘W", "关闭标签页"],
           ["⇧⇥", "依次切换模式"],
         ],
-        note: "在 Windows 上，⌘ 换成 Ctrl。快捷键可以在设置中更改。",
+        note: "在 Windows 上，⌘ 换成 Ctrl，⌃⌘ 换成 Ctrl+Shift。快捷键可以在设置中更改。",
       },
+    ],
+  },
+  remote: {
+    sections: [
+      { kind: "demo", demo: "phones" },
+      {
+        kind: "steps",
+        title: "从开启到配对",
+        items: [
+          { title: "准备", body: "在电脑上运行 Plyfold，并让电脑保持唤醒。在电脑和手机上都安装 Tailscale，用同一账号登录，并启用 MagicDNS 和 HTTPS 证书。" },
+          { title: "开启", body: "在电脑上打开“设置 → 连接”，开启远程，并在终端中运行显示的 `tailscale serve` 命令。" },
+          { title: "在手机上打开", body: "扫描二维码，把页面添加到主屏幕。在 iPhone 和 iPad 上，只有从主屏幕打开才能收到通知。" },
+          { title: "配对并批准", body: "在手机上输入 6 位代码，然后在电脑上批准。代码 10 分钟内有效，只能使用一次。" },
+          { title: "允许操作", body: "要从手机发送和回答，请为该设备开启“允许操作”。" },
+        ],
+      },
+      { kind: "demo", demo: "pairing" },
+      {
+        kind: "table",
+        title: "手机能做什么",
+        fit: true,
+        columns: ["", "仅查看", "允许操作"],
+        rows: [
+          ["查看对话、照片、更改和工作流进度", "可以", "可以"],
+          ["接收通知", "可以", "可以"],
+          ["新建会话，发送消息和照片", "不可以", "可以"],
+          ["切换模式、模型和 effort，停止智能体", "不可以", "可以"],
+          ["回答授权请求和提问", "不可以", "可以"],
+          ["允许、拒绝、回答和停止工作流", "不可以", "可以"],
+        ],
+        note: "内容过长、无法完整显示的授权请求或工作流，在手机上只能拒绝。请在电脑上允许。",
+      },
+      { kind: "callout", body: "允许操作就相当于允许在你的电脑上运行命令，因为智能体会照做。请只允许自己的设备。" },
+      { kind: "list", title: "只能在电脑上做的事", items: ["终端", "直接编辑文件", "更改设置、配置文件和密钥", "安装插件", "在 Git 窗格中合并和推送", "删除会话"] },
     ],
   },
   "git-and-diffs": {
@@ -520,7 +628,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
         ],
         note: "密钥回退只会切换到使用 API 密钥或自定义提供商的配置文件。使用 CLI 登录或订阅的配置文件不会作为回退目标，因为在订阅之间切换可能违反提供商的条款。",
       },
-      { kind: "shot", shot: shot("zh-CN", "usage-limits", "标题栏中的用量上限：订阅各时段已使用的额度和重置时间。") },
+      { kind: "shot", shot: shot("zh-CN", "usage-limits", "状态栏中的用量上限：订阅各时段已使用的额度和重置时间。") },
     ],
   },
   "built-in-tools": {
@@ -584,6 +692,7 @@ export const faqs: Record<Locale, Faq> = {
       { q: "Do I still need the CLIs?", a: "Yes. Plyfold is the window that runs each agent over ACP; it does not include the agents. Claude Code and Codex run through an ACP adapter, fetched by `npx`." },
       { q: "Does my own checkout change?", a: "No. Each session works in a worktree of its own, and changes reach your branch only when you merge them." },
       { q: "Which systems does it run on?", a: "macOS and Windows 10/11. The Linux build is a preview." },
+      { q: "Can I use it from my phone?", a: "Yes, with Plyfold Remote. It opens in the phone's browser and connects to your own computer over Tailscale, which both need. It is not a store app, and the computer has to be awake." },
       { q: "Does it work without a git repository?", a: "Yes. The agent works in the folder itself, without comparisons or the Git pane." },
       { q: "Does Compare split one task across models?", a: "No. Each candidate runs the same prompt on its own, and you pick one of the results." },
     ],
@@ -598,6 +707,7 @@ export const faqs: Record<Locale, Faq> = {
       { q: "CLI は別に必要ですか？", a: "必要です。Plyfold は ACP で各エージェントを動かす画面で、エージェント自体は含みません。Claude Code と Codex は、`npx` で取得する ACP アダプター経由で動きます。" },
       { q: "手元のチェックアウトは変わりますか？", a: "変わりません。各セッションは専用の worktree で作業します。変更がブランチに入るのはマージしたときだけです。" },
       { q: "対応 OS は？", a: "macOS と Windows 10/11 です。Linux 版はプレビュー版です。" },
+      { q: "スマホからも使えますか？", a: "Plyfold Remote で使えます。スマホのブラウザで開いて、Tailscale で自分のパソコンにつなぎます。Tailscale は両方に必要です。ストアで配布するアプリではありません。使うあいだは、パソコンを起動したままにしておきます。" },
       { q: "Git リポジトリでなくても使えますか？", a: "使えます。エージェントはそのフォルダで直接作業します。ただし、比較と Git のペインは使えません。" },
       { q: "比較は 1 つの作業を複数のモデルで分担するものですか？", a: "いいえ。各候補が同じ指示を別々に実行します。その結果から 1 つを選びます。" },
     ],
@@ -612,6 +722,7 @@ export const faqs: Record<Locale, Faq> = {
       { q: "还需要安装 CLI 吗？", a: "需要。Plyfold 是通过 ACP 运行各智能体的界面，不包含智能体本身。Claude Code 和 Codex 通过由 `npx` 获取的 ACP 适配器运行。" },
       { q: "我自己的检出会改变吗？", a: "不会。每个会话都在自己的 worktree 中工作，只有在你合并时更改才会进入你的分支。" },
       { q: "支持哪些系统？", a: "macOS 和 Windows 10/11。Linux 版本为预览版。" },
+      { q: "可以用手机吗？", a: "可以，使用 Plyfold Remote。在手机浏览器中打开，通过 Tailscale 连接到你自己的电脑，两边都需要 Tailscale。它不是应用商店里的应用，使用时电脑需要保持唤醒。" },
       { q: "不是 git 仓库也能用吗？", a: "可以。智能体直接在该文件夹中工作，但没有比较和 Git 窗格。" },
       { q: "比较是把一个任务分给多个模型吗？", a: "不是。每个候选分别运行同一指令，你从结果中选择一个。" },
     ],

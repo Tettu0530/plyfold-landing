@@ -29,7 +29,7 @@ async function shoot(name) {
   await s.run(page, w);
   await page.waitForTimeout(800);
   const out = path.join(assets, home.has(name) ? '' : 'screens', `${name}.png`);
-  await page.screenshot({ path: out, clip: s.clip });
+  await page.screenshot({ path: out, clip: typeof s.clip === 'function' ? await s.clip(page) : s.clip });
   await browser.close();
   console.log(path.relative(process.cwd(), out));
 }

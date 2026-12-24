@@ -202,7 +202,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
           "Transforms, reports, hooks and sources are JavaScript in a QuickJS sandbox, with no files, timers or keys, and no network beyond the hosts the plugin declares.",
           "Permissions are declared in `plugin.json` and shown in plain words before you install. A call the plugin did not declare fails.",
           "A plugin kept in a repository's `.plyfold/plugins` loads only after you approve it, and any change to its files asks again.",
-          "A plugin's hooks can be turned off in Settings → Plugins.",
+          "A plugin's hooks can be turned off on the Plugins screen.",
         ],
       },
       {
@@ -210,7 +210,7 @@ const en: Partial<Record<FeatureSlug, FeatureExtra>> = {
         title: "Install a plugin",
         items: [
           { title: "A `.plyfold-plugin` file", body: "A plugin is shared as one file: a zip of the plugin folder." },
-          { title: "Open it", body: "Install it from Settings → Plugins → Install from file, drop it on the window, or open it from Finder or Explorer." },
+          { title: "Open it", body: "Choose Manual install on the Plugins screen, drop it on the window, or open it from Finder or Explorer." },
           { title: "Read what it may do", body: "Plyfold shows the name, the version, the commands, the hooks and permissions in plain words, and every host the plugin can reach. Nothing is added until you confirm." },
           { title: "Official plugins", body: "Official plugins, such as the OpenKodo provider, are released from their own repository, plyfold-plugins, apart from the app." },
         ],
@@ -369,7 +369,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
           "JavaScript で書いた変換、レポート、フック、ソースは、QuickJS のサンドボックスで動きます。スクリプトはファイル、タイマー、キーに触れられません。宣言したホスト以外との通信もできません。",
           "権限は `plugin.json` で宣言します。Plyfold はインストールの前に、その権限を平易な言葉で表示します。宣言していない呼び出しは失敗します。",
           "リポジトリの `.plyfold/plugins` に置いたプラグインは、利用者が承認するまで読み込まれません。ファイルが変わるたびに、承認を求め直します。",
-          "プラグインのフックは、設定 → プラグイン で止められます。",
+          "プラグインのフックは、「プラグイン」の画面で止められます。",
         ],
       },
       {
@@ -377,7 +377,7 @@ const ja: Partial<Record<FeatureSlug, FeatureExtra>> = {
         title: "プラグインを入れる",
         items: [
           { title: "`.plyfold-plugin` ファイル", body: "プラグインは、フォルダを zip にした 1 つのファイルで配ります。" },
-          { title: "開く", body: "設定 → プラグイン → ファイルから追加 で選ぶか、ウィンドウにドロップするか、Finder やエクスプローラーから開きます。" },
+          { title: "開く", body: "「プラグイン」の画面で「手動インストール」を選ぶか、ウィンドウにドロップするか、Finder やエクスプローラーから開きます。" },
           { title: "できることを確かめる", body: "Plyfold は、名前、バージョン、コマンド、フックと権限を平易な言葉で示します。プラグインが通信できるホストもすべて表示します。利用者が確かめて追加を選ぶまで、何も入りません。" },
           { title: "公式プラグイン", body: "OpenKodo プロバイダーなどの公式プラグインは、アプリとは別のリポジトリ plyfold-plugins から出しています。" },
         ],
@@ -536,7 +536,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
           "转换、报告、钩子和来源是在 QuickJS 沙箱中运行的 JavaScript，无法访问文件、定时器和密钥，也只能连接插件声明的主机。",
           "权限在 `plugin.json` 中声明，安装前以易懂的文字显示。调用未声明的功能会失败。",
           "放在仓库 `.plyfold/plugins` 中的插件，在你批准之前不会加载；其文件一有变化，就会再次请求批准。",
-          "可以在 设置 → 插件 中关闭某个插件的钩子。",
+          "可以在“插件”界面中关闭某个插件的钩子。",
         ],
       },
       {
@@ -544,7 +544,7 @@ const zhCN: Partial<Record<FeatureSlug, FeatureExtra>> = {
         title: "安装插件",
         items: [
           { title: "`.plyfold-plugin` 文件", body: "插件以一个文件分发：插件文件夹的 zip。" },
-          { title: "打开它", body: "在 设置 → 插件 → 从文件安装 中选择，拖放到窗口上，或在访达或资源管理器中打开。" },
+          { title: "打开它", body: "在“插件”界面中选择“手动安装”，拖放到窗口上，或在访达或资源管理器中打开。" },
           { title: "确认它能做什么", body: "Plyfold 会以易懂的文字显示名称、版本、命令、钩子和权限，以及插件能连接的每个主机。你确认之前，什么都不会添加。" },
           { title: "官方插件", body: "OpenKodo 提供商等官方插件，从独立于应用的仓库 plyfold-plugins 发布。" },
         ],

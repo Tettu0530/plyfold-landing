@@ -2,8 +2,10 @@ import { getLocale } from "@nowaki-dev/runtime/navigation";
 import { Header } from "../components/Header.tsx";
 import { Hero } from "../components/Hero.tsx";
 import { Compare } from "../components/Compare.tsx";
+import { Ask } from "../components/Ask.tsx";
 import { Inbox } from "../components/Inbox.tsx";
 import { Workflows } from "../components/Workflows.tsx";
+import { Themes } from "../components/Themes.tsx";
 import { Artifacts } from "../components/Artifacts.tsx";
 import { Plugins } from "../components/Plugins.tsx";
 import { Agents } from "../components/Agents.tsx";
@@ -28,8 +30,10 @@ export default function Home() {
       <main id="top">
         <Hero locale={locale} />
         <Compare locale={locale} />
+        <Ask locale={locale} />
         <Inbox locale={locale} />
         <Workflows locale={locale} />
+        <Themes locale={locale} />
         <Features locale={locale} />
         <Artifacts locale={locale} />
         <Plugins locale={locale} />

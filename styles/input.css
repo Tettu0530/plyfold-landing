@@ -1,5 +1,6 @@
 /* Tailwind v4 entry. Built to styles/tailwind.css (generated, not committed) by `pnpm css:build`. */
 @import "tailwindcss" source(none);
+@import "./app-themes.css";
 
 @source "../routes";
 @source "../components";
@@ -201,6 +202,11 @@
     animation: demo-in 240ms ease-out;
   }
 
+  /* Two versions of one file don't fit: the piece is pushed back */
+  .clash {
+    animation: clash 420ms ease-out;
+  }
+
   /* Folds without measuring: the row goes between 0fr and 1fr */
   .collapsible {
     display: grid;
@@ -244,6 +250,17 @@
 @keyframes demo-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes clash {
+  20% {
+    transform: translateX(-9px) rotate(-2deg);
+  }
+  45% {
+    transform: translateX(7px) rotate(1.5deg);
+  }
+  70% {
+    transform: translateX(-4px);
   }
 }
 @keyframes reveal {

@@ -53,7 +53,7 @@ function lines(locale: Locale, text: string, size: number, max: number) {
   const out: string[] = [];
   let line = "";
   // Like Title on the site: a clause that doesn't fit after the last one starts a line of its own
-  for (const clause of locale === "en" ? [text] : text.split(/(?<=[、。，])/)) {
+  for (const clause of locale === "en" ? [text] : text.split(/(?<=[、。，？！])/)) {
     if (line && width(line + clause) > max) {
       out.push(line);
       line = "";
@@ -88,7 +88,11 @@ function frame(locale: Locale, eyebrow: string, title: string, right: El) {
       h(
         "div",
         { flexDirection: "column", gap: 20 },
-        h("div", { width: 496, fontSize: 24, color: c.muted, lineHeight: 1.4 }, eyebrow),
+        h(
+          "div",
+          { flexDirection: "column", width: 496, fontSize: 24, color: c.muted, lineHeight: 1.4 },
+          ...lines(locale, eyebrow, 24, 496).map((line) => h("div", { whiteSpace: "pre" }, line)),
+        ),
         h(
           "div",
           { flexDirection: "column", width: 496, fontSize: size, fontWeight: 600, lineHeight: 1.18, letterSpacing: cjk ? "0" : "-0.025em" },

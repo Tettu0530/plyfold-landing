@@ -32,8 +32,11 @@ routes/faq.tsx       short answers (/faq)
 routes/_layout.tsx   global CSS, favicon, Open Graph defaults
 components/          server components (zero client JS): sections, icons, ui recipes
 islands/             the code that ships JS: InstallCommand, NavMenu (mega menu), MobileMenu, and the live
-                     demos: AppDemo (hero), CombineDemo, InboxDemo, WorkflowDemo
+                     demos: RaceDemo (hero), FuseDemo, AskDemo, ThemeDemo, CombineDemo, InboxDemo, WorkflowDemo
 components/app.tsx   pieces of Plyfold's own UI in HTML, shared by the demos
+components/window.tsx  the whole app window, as a picture; mention.tsx: asking another agent with @
+lib/play.ts          the words of the home page's toys; their code is in lib/playCode.ts
+lib/motion.ts        dragging, throwing and FLIP for the toys
 lib/demo.ts          the demos' text and example data, per locale
 lib/jaSpacing.ts     no-break spaces for the Japanese copy
 lib/phrases.ts       where headlines may break in Japanese and Chinese (also used by pnpm og)

@@ -4,7 +4,7 @@
 // itself stays plain.
 
 const NBSP = "\u00a0";
-const particle = /(?<=[A-Za-z0-9)}`%\\⌘⇧⇥]) (?=(?:は|が|を|に|で|と|の|も|へ|や|から|まで|より|だけ|版))/g;
+const particle = /(?<=[A-Za-z0-9)}`%\\⌘⇧⇥@]) (?=(?:は|が|を|に|で|と|の|も|へ|や|から|まで|より|だけ|版))/g;
 const counter = /(?<=\d) (?=[^\x00-\x7f])/g;
 const names = ["Claude Code", "Gemini CLI", "ACP Registry", "Secret Service", "JSON Pointer", "git worktree", "Open Artifact"];
 

@@ -170,6 +170,35 @@ const en = {
   preview: "Preview",
   edit: "Edit",
   sourceView: "Source",
+  // the whole window (components/window.tsx)
+  win: {
+    sessions: "Sessions",
+    used: "Used",
+    week: "wk",
+    thinking: "Thinking",
+    writing: "Writing",
+    edited: "Edited {f}",
+    ran: "Ran 1 command",
+    exitCode: "Exit code",
+    runTests: "Run the cache tests",
+    oneFailed: "1 failed",
+    passedSay: "All 14 tests pass.",
+    failedSay: "1 of 14 tests fails: another city's forecast was cleared too.",
+    say: ["I'll keep an index from each tag to its keys, so only those are cleared.", "I'll give each tag a version and check it on every read.", "I'll keep the tag on each entry and clear the ones that match.", "I'll keep a separate store per tag and drop the whole store."],
+    runningNow: "Running",
+  },
+  // asking another profile with @ (components/mention.tsx)
+  ask: {
+    files: "Files",
+    sessions: "Sessions",
+    profiles: "Profiles",
+    reply: "Reply received",
+    typed: "Check that expired entries leave the tag index too.",
+    task: "Check the index after expiry",
+    say: "I'll ask Codex to check that while I finish the tests.",
+    answer: "They don't. An expired entry leaves the cache, but its key stays in the tag index. Remove it in evict() too.",
+    then: "Codex found a leftover key. I'll clear the index in evict() as well.",
+  },
 };
 
 export type DemoText = typeof en;
@@ -332,6 +361,35 @@ const ja: DemoText = {
   preview: "プレビュー",
   edit: "編集",
   sourceView: "ソース",
+  // the whole window (components/window.tsx)
+  win: {
+    sessions: "セッション",
+    used: "使用",
+    week: "週",
+    thinking: "思考中",
+    writing: "生成中",
+    edited: "編集 {f}",
+    ran: "コマンド 1 回",
+    exitCode: "終了コード",
+    runTests: "キャッシュのテストを実行",
+    oneFailed: "失敗 1",
+    passedSay: "14 件のテストがすべて通りました。",
+    failedSay: "14 件中 1 件のテストが失敗しました。別の都市の予報まで消えています。",
+    say: ["タグからキーを引ける索引を持たせ、該当するものだけを消します。", "タグごとにバージョンを持たせ、読み取りのたびに照合します。", "各エントリにタグを持たせ、一致するものを消します。", "タグごとに保存先を分け、まとめて消します。"],
+    runningNow: "実行中",
+  },
+  // asking another profile with @ (components/mention.tsx)
+  ask: {
+    files: "ファイル",
+    sessions: "セッション",
+    profiles: "プロファイル",
+    reply: "返信受信",
+    typed: "期限切れのエントリが、タグの索引からも消えるか確認して。",
+    task: "期限切れ後の索引を確認",
+    say: "確認は Codex に頼み、その間にテストを仕上げます。",
+    answer: "消えていません。期限切れのエントリはキャッシュから消えますが、キーがタグの索引に残ります。evict() で索引からも消してください。",
+    then: "Codex が消し残しのキーを見つけました。evict() で索引からも消すようにします。",
+  },
 };
 
 const zhCN: DemoText = {
@@ -492,6 +550,35 @@ const zhCN: DemoText = {
   preview: "预览",
   edit: "编辑",
   sourceView: "源码",
+  // the whole window (components/window.tsx)
+  win: {
+    sessions: "会话",
+    used: "已用",
+    week: "周",
+    thinking: "思考中",
+    writing: "输出中",
+    edited: "编辑 {f}",
+    ran: "执行了 1 条命令",
+    exitCode: "退出码",
+    runTests: "运行缓存测试",
+    oneFailed: "失败 1",
+    passedSay: "14 项测试全部通过。",
+    failedSay: "14 项测试中有 1 项失败：另一个城市的预报也被清除了。",
+    say: ["我会建立从标签到键的索引，只清除对应的条目。", "我会为每个标签维护版本号，并在每次读取时核对。", "我会在每个条目上保存标签，清除匹配的条目。", "我会按标签分开存储，整体清除。"],
+    runningNow: "运行中",
+  },
+  // asking another profile with @ (components/mention.tsx)
+  ask: {
+    files: "文件",
+    sessions: "会话",
+    profiles: "配置文件",
+    reply: "收到回复",
+    typed: "请确认过期条目也会从标签索引中移除。",
+    task: "检查过期后的索引",
+    say: "我请 Codex 检查这一点，同时完成测试。",
+    answer: "没有移除。过期条目会离开缓存，但键仍留在标签索引中。请在 evict() 中一并清除。",
+    then: "Codex 发现了残留的键。我会在 evict() 中一并清除索引。",
+  },
 };
 
 export const demoText: Record<Locale, DemoText> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };

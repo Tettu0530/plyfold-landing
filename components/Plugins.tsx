@@ -1,5 +1,5 @@
 import { Icon } from "./icons.tsx";
-import { Band, CheckList, Lead, MoreLink, SectionTitle } from "./ui.tsx";
+import { Band, Lead, MoreLink, SectionTitle } from "./ui.tsx";
 import { pathFor, t, type Locale } from "../lib/i18n.ts";
 
 // What a plugin can add, from Plyfold's docs/plugin-guide.md ("What a plugin is").
@@ -10,7 +10,6 @@ export function Plugins({ locale }: { locale: Locale }) {
       <div class="min-w-0 lg:order-2">
         <SectionTitle>{m.title}</SectionTitle>
         <Lead>{m.body}</Lead>
-        <CheckList items={m.points} />
         <MoreLink href={pathFor("/features/plugins", locale)} label={t(locale).nav.more} />
       </div>
       <div class="min-w-0 overflow-hidden rounded-xl border bg-card text-sm lg:order-1">

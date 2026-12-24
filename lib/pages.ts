@@ -173,17 +173,17 @@ const en: Record<FeatureSlug, FeaturePage> = {
     name: "Open Artifact",
     short: "Slide decks and whiteboards in a pane",
     title: "Decks and boards, beside the code.",
-    lead: "Plyfold includes Open Artifact. Ask an agent that supports stdio MCP to make a slide deck or a whiteboard, then browse and edit it in the Artifacts pane.",
+    lead: "Plyfold includes Open Artifact. Ask an agent that supports stdio MCP to make a slide deck or a whiteboard, then browse and edit it next to the conversation.",
     points: [
       { title: "Ask in the session", body: "Ask for it in the session you are already working in. The agent makes it there." },
-      { title: "Browse and edit", body: "Open the session's artifacts in the Artifacts pane, next to the session that made them." },
+      { title: "Browse and edit", body: "Open the session's artifacts in the Browser pane, next to the session that made them." },
       { title: "Apart from the worktree", body: "Artifacts are kept per session, apart from the worktree, so your code changes stay as they are." },
     ],
     sources: [
       { label: "README: Built-in tools", href: `${readme.en}built-in-tools` },
       { label: "openartifact.net", href: "https://openartifact.net/" },
     ],
-    shotAlt: "A slide deck artifact open in the Artifacts pane next to the session that made it",
+    shotAlt: "A slide deck artifact open next to the session that made it",
   },
   plugins: {
     icon: "puzzle",
@@ -197,7 +197,7 @@ const en: Record<FeatureSlug, FeaturePage> = {
       { title: "Transforms", body: "A small function that turns a provider's response into its models or usage, for responses that need more than JSON Pointers." },
       { title: "Reports", body: "Read a check's output, such as tests or lint, into passed, failed and skipped counts and the failing tests, shown beside the command in Compare." },
       { title: "Hooks", body: "Run when a turn ends, a session is created, a merge starts, a comparison ends, a pull request is opened, an agent asks for permission, or the Git pane reads the branch's status. A hook before a merge can stop it with a reason." },
-      { title: "Integrations", body: "Hooks reach only the hosts the plugin declares, over HTTPS. You enter keys in Settings → Plugins and Plyfold keeps them in the OS credential store (the macOS Keychain, the Windows Credential Manager or the Secret Service on Linux); a request names a key as `{{secret:name}}`, so the script never sees it." },
+      { title: "Integrations", body: "Hooks reach only the hosts the plugin declares, over HTTPS. You enter keys on the Plugins screen and Plyfold keeps them in the OS credential store (the macOS Keychain, the Windows Credential Manager or the Secret Service on Linux); a request names a key as `{{secret:name}}`, so the script never sees it." },
       { title: "Sources", body: "List items from a service, such as a repository's open issues. Pick one on the new session screen to start a session or a comparison from its title, text and link." },
     ],
     sources: [
@@ -328,8 +328,8 @@ const ja: Record<FeatureSlug, FeaturePage> = {
     icon: "presentation",
     name: "Open Artifact",
     short: "スライドとホワイトボードをペインで",
-    title: "スライドもボードも、コードの隣で。",
-    lead: "Plyfold は Open Artifact を内蔵しています。stdio の MCP に対応したエージェントにスライドやホワイトボードを作らせて、アーティファクトのペインで一覧表示や編集ができます。",
+    title: "スライドもボードも、会話の隣で。",
+    lead: "Plyfold は Open Artifact を内蔵しています。stdio の MCP に対応したエージェントにスライドやホワイトボードを作らせて、会話の隣で見たり編集したりできます。",
     points: [
       { title: "セッションの中で頼む", body: "作業中のセッションでそのまま頼めます。エージェントがその場で作ります。" },
       { title: "一覧と編集", body: "セッションのアーティファクトを、作ったセッションの隣のペインで開けます。" },
@@ -353,7 +353,7 @@ const ja: Record<FeatureSlug, FeaturePage> = {
       { title: "変換", body: "プロバイダーの応答を計算して、モデルの一覧や使用量に整える小さな関数です。JSON Pointer だけでは読み取れない応答に使います。" },
       { title: "レポート", body: "テストや lint などのチェックの出力から、成功、失敗、スキップの件数と、失敗したテストを読み取ります。読み取った結果は、比較の画面でコマンドの横に表示されます。" },
       { title: "フック", body: "フックが動くのは、ターンの終了、セッションの作成、マージの直前、比較の終了、プルリクエストの作成、エージェントの許可待ち、Git のペインがブランチの状態を読むときです。マージの直前に動くフックは、理由を添えてマージを止められます。" },
-      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけです。通信は HTTPS に限られます。キーは 設定 → プラグイン で入力すると、Plyfold が OS の認証情報ストア（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に保存します。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
+      { title: "外部連携", body: "フックが通信できる相手は、プラグインが宣言したホストだけです。通信は HTTPS に限られます。キーは「プラグイン」の画面で入力すると、Plyfold が OS の認証情報ストア（macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service）に保存します。リクエストではキーを `{{secret:name}}` と書くので、スクリプトがキーを読むことはありません。" },
       { title: "ソース", body: "リポジトリの未解決の issue など、サービスの項目を一覧にします。新しいセッションの画面で 1 件を選ぶと、そのタイトル、本文、リンクを使ってセッションや比較を始められます。" },
     ],
     sources: [
@@ -485,17 +485,17 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
     name: "Open Artifact",
     short: "在窗格中查看幻灯片和白板",
     title: "幻灯片和白板，就在代码旁边。",
-    lead: "Plyfold 内置 Open Artifact。让支持 stdio MCP 的智能体制作幻灯片或白板，然后在 Artifacts 窗格中浏览和编辑。",
+    lead: "Plyfold 内置 Open Artifact。让支持 stdio MCP 的智能体制作幻灯片或白板，然后在对话旁边浏览和编辑。",
     points: [
       { title: "在会话中提出", body: "直接在正在工作的会话中提出，智能体就在那里制作。" },
-      { title: "浏览与编辑", body: "在制作它的会话旁边的 Artifacts 窗格中打开该会话的制品。" },
+      { title: "浏览与编辑", body: "在制作它的会话旁边的浏览器窗格中打开该会话的制品。" },
       { title: "与 worktree 分开", body: "制品按会话保存，与 worktree 分开，不会与代码更改混在一起。" },
     ],
     sources: [
       { label: "README：内置工具", href: `${readme["zh-CN"]}内置工具` },
       { label: "openartifact.net", href: "https://openartifact.net/" },
     ],
-    shotAlt: "在会话旁边的 Artifacts 窗格中打开的幻灯片制品",
+    shotAlt: "在会话旁边打开的幻灯片制品",
   },
   plugins: {
     icon: "puzzle",
@@ -509,7 +509,7 @@ const zhCN: Record<FeatureSlug, FeaturePage> = {
       { title: "转换", body: "一个小函数，把提供商的响应整理成模型列表或用量，用于仅靠 JSON Pointer 无法读取的响应。" },
       { title: "报告", body: "从测试或 lint 等检查的输出中读取通过、失败和跳过的数量以及失败的测试，显示在“比较”中对应命令的旁边。" },
       { title: "钩子", body: "在回合结束、会话创建、合并开始前、比较结束、创建拉取请求、智能体请求授权，或 Git 窗格读取分支状态时运行。合并前的钩子可以附上理由阻止合并。" },
-      { title: "外部集成", body: "钩子只能通过 HTTPS 访问插件声明的主机。密钥在 设置 → 插件 中输入，由 Plyfold 保存在系统的凭据存储中（macOS 钥匙串、Windows 凭据管理器或 Linux 的 Secret Service）；请求中以 `{{secret:name}}` 引用密钥，脚本永远读不到它。" },
+      { title: "外部集成", body: "钩子只能通过 HTTPS 访问插件声明的主机。密钥在“插件”界面中输入，由 Plyfold 保存在系统的凭据存储中（macOS 钥匙串、Windows 凭据管理器或 Linux 的 Secret Service）；请求中以 `{{secret:name}}` 引用密钥，脚本永远读不到它。" },
       { title: "来源", body: "列出服务中的条目，例如仓库中未关闭的 issue。在新会话界面中选择一项，即可用它的标题、正文和链接开始会话或比较。" },
     ],
     sources: [

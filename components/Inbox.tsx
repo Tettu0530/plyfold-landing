@@ -1,5 +1,5 @@
 import InboxDemo from "../islands/InboxDemo.tsx";
-import { Band, CheckList, Lead, MoreLink, SectionTitle } from "./ui.tsx";
+import { Band, Lead, MoreLink, SectionTitle } from "./ui.tsx";
 import { demoText } from "../lib/demo.ts";
 import { pathFor, t, type Locale } from "../lib/i18n.ts";
 
@@ -10,7 +10,6 @@ export function Inbox({ locale }: { locale: Locale }) {
       <div class="min-w-0 lg:order-2">
         <SectionTitle>{m.title}</SectionTitle>
         <Lead>{m.body}</Lead>
-        <CheckList items={m.points} />
         <MoreLink href={pathFor("/features/sessions", locale)} label={t(locale).nav.more} />
       </div>
       <div class="reveal min-w-0 lg:order-1">

@@ -29,9 +29,11 @@ export function Spinner({ class: className = "text-working", size = 14 }: { clas
   );
 }
 
-export type Status = "working" | "awaiting" | "stalled" | "idle";
+/** `awaiting` is a permission, `asking` a question. */
+export type Status = "working" | "awaiting" | "asking" | "stalled" | "idle";
 const statusIcon: Record<Exclude<Status, "working">, [IconName, string]> = {
   awaiting: ["shield", "text-permission"],
+  asking: ["circleQuestion", "text-permission"],
   stalled: ["hourglass", "text-stalled"],
   idle: ["statusCircle", "text-muted-foreground"],
 };
@@ -106,6 +108,9 @@ export function TitleBar({ children }: { children: ComponentChildren }) {
         </div>
         <div class="flex h-full min-w-0 items-center gap-1 overflow-hidden pl-2 @[40rem]:pr-10">
           {children}
+          <span class="flex size-6 shrink-0 items-center justify-center text-muted-foreground">
+            <Icon name="plus" size={14} />
+          </span>
           <span class="flex size-6 shrink-0 items-center justify-center text-muted-foreground">
             <Icon name="chevronDown" size={14} />
           </span>
@@ -213,8 +218,8 @@ export interface SidebarSession {
 }
 
 export function Sidebar({ m, groups }: { m: DemoText; groups: { name: string; sessions: SidebarSession[] }[] }) {
-  const word: Record<Status, string> = { working: m.working, awaiting: m.waiting, stalled: m.stalled, idle: "" };
-  const color: Record<Status, string> = { working: "text-working", awaiting: "text-permission", stalled: "text-stalled", idle: "" };
+  const word: Record<Status, string> = { working: m.working, awaiting: m.waiting, asking: m.phone.awaitingAnswer, stalled: m.stalled, idle: "" };
+  const color: Record<Status, string> = { working: "text-working", awaiting: "text-permission", asking: "text-permission", stalled: "text-stalled", idle: "" };
   return (
     <div class="hidden min-h-0 flex-col border-r bg-card lg:flex">
       <div class="flex h-9 shrink-0 items-center gap-1 pr-2 pl-4 text-xs text-muted-foreground">
@@ -291,11 +296,11 @@ export function PaneAction({ icon, size = 14, on, children }: { icon: IconName; 
 }
 
 /** The message box, with the mode, context and model inside its frame. Its pane needs `@container`. `children` replace the hint. */
-export function Composer({ m, agent, working = false, context, children }: { m: DemoText; agent: AgentKey | "antigravity"; working?: boolean; context: number; children?: ComponentChildren }) {
+export function Composer({ m, agent, working = false, context, hint, children }: { m: DemoText; agent: AgentKey | "antigravity"; working?: boolean; context: number; hint?: string; children?: ComponentChildren }) {
   return (
     <div class="shrink-0 px-3 pb-1.5">
       <div class="nested-surface-1.5 flex flex-col gap-1 border border-input bg-card">
-        {children ? <span class="px-1.5 pt-0.5 text-sm leading-7">{children}</span> : <span class="truncate px-1.5 pt-0.5 text-sm leading-7 text-muted-foreground">{working ? m.followUp : m.message}</span>}
+        {children ? <span class="px-1.5 pt-0.5 text-sm leading-7">{children}</span> : <span class="truncate px-1.5 pt-0.5 text-sm leading-7 text-muted-foreground">{hint ?? (working ? m.followUp : m.message)}</span>}
         <div class="flex min-w-0 items-center gap-1 text-xs">
           <span class="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
             <Icon name="plus" />

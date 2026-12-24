@@ -31,6 +31,10 @@ export interface PlayText {
   /** The app's themes, by its own names */
   themes: Record<AppTheme, string>;
   themesLabel: string;
+  /** The phone's screens on /features/remote, and the computer's side of pairing */
+  phonesLabel: string;
+  phones: string[];
+  pairing: string;
 }
 
 const en: PlayText = {
@@ -56,6 +60,9 @@ const en: PlayText = {
   askSteps: ["Call one with @", "It works in its own session", "The answer comes back", "Carry on"],
   themes: {"dark": "Dark", "black": "Black", "midnight": "Midnight", "espresso": "Espresso", "neon": "Neon", "retro": "Retro", "lagoon": "Lagoon", "light": "Light", "paper": "Paper", "bubblegum": "Bubblegum", "citrus": "Citrus"},
   themesLabel: "Theme",
+  phonesLabel: "Screens on the phone",
+  phones: ["Every session", "The conversation", "The changes"],
+  pairing: "Settings on the computer while a phone is being paired: the QR code, the 6-digit code and the paired devices",
 };
 
 const ja: PlayText = {
@@ -81,6 +88,9 @@ const ja: PlayText = {
   askSteps: ["@ で呼ぶ", "別のセッションで動く", "答えが戻ってくる", "続きを進める"],
   themes: {"dark": "ダーク", "black": "ブラック", "midnight": "ミッドナイト", "espresso": "エスプレッソ", "neon": "ネオン", "retro": "レトロ", "lagoon": "ラグーン", "light": "ライト", "paper": "ペーパー", "bubblegum": "バブルガム", "citrus": "シトラス"},
   themesLabel: "テーマ",
+  phonesLabel: "スマホの画面",
+  phones: ["セッションの一覧", "会話", "変更と差分"],
+  pairing: "スマホを登録しているときの、パソコンの設定画面。QR コード、6 桁のコード、登録した端末の一覧",
 };
 
 const zhCN: PlayText = {
@@ -106,6 +116,9 @@ const zhCN: PlayText = {
   askSteps: ["用 @ 叫它", "它在自己的会话里工作", "答案回来了", "继续干活"],
   themes: {"dark": "深色", "black": "纯黑", "midnight": "午夜", "espresso": "浓缩咖啡", "neon": "霓虹", "retro": "复古", "lagoon": "潟湖", "light": "浅色", "paper": "纸张", "bubblegum": "泡泡糖", "citrus": "柑橘"},
   themesLabel: "主题",
+  phonesLabel: "手机上的画面",
+  phones: ["所有会话", "对话", "更改和差异"],
+  pairing: "配对手机时电脑上的设置画面：二维码、6 位代码和已配对的设备",
 };
 
 export const playText: Record<Locale, PlayText> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };

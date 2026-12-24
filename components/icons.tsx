@@ -657,6 +657,26 @@ const paths = {
       <path d="M12 12v3" />
     </>
   ),
+  smartphone: (
+    <>
+      <rect width="12" height="20" x="6" y="2" rx="2" ry="2" />
+      <path d="M12 18h.01" />
+    </>
+  ),
+  circleQuestion: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  chevronLeft: <path d="m15 18-6-6 6-6" />,
+  rotateCw: (
+    <>
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+    </>
+  ),
 } satisfies Record<string, JSX.Element>;
 
 export type IconName = keyof typeof paths;

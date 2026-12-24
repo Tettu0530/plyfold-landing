@@ -41,8 +41,3 @@ exports.launch = async function (mockSource, { width = 1200, height = 780 } = {}
   });` });
   return { browser, page };
 };
-
-/** The app opens with two panes; this closes the empty one on the right (its × sits at the window's right edge). */
-exports.closeEmptyPane = async (page) => {
-  await page.mouse.click(page.viewportSize().width - 29, 93);
-};

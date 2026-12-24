@@ -1,4 +1,5 @@
 import { getLocale } from "@nowaki-dev/runtime/navigation";
+import RemoteDemo from "../../islands/RemoteDemo.tsx";
 import WorkflowDemo from "../../islands/WorkflowDemo.tsx";
 import { Header } from "../../components/Header.tsx";
 import { Footer } from "../../components/Footer.tsx";
@@ -63,6 +64,13 @@ export default function FeatureRoute({ params }: Props) {
           <Container class="pb-16">
             <div class="max-w-[820px]">
               <WorkflowDemo client:load m={demoText[locale]} label={t(locale).workflows.kinds} />
+            </div>
+          </Container>
+        )}
+        {slug === "remote" && (
+          <Container class="pb-16">
+            <div class="border-b">
+              <RemoteDemo client:load m={demoText[locale]} r={t(locale).remote} />
             </div>
           </Container>
         )}

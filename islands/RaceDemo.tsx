@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { buttonPrimary, pressable } from "../components/app.tsx";
 import { Icon } from "../components/icons.tsx";
 import { racerName, RacerLogo, type Racer } from "../components/play.tsx";
-import { PlyfoldWindow, type WindowLayout } from "../components/window.tsx";
+import { PlyfoldWindow } from "../components/window.tsx";
 import { fill, type DemoText } from "../lib/demo.ts";
 import { reduced, startDrag, useFlip } from "../lib/motion.ts";
 import type { PlayText } from "../lib/play.ts";
-import { useFit, views } from "../lib/useFit.ts";
+import { paneBox, useFit, views } from "../lib/useFit.ts";
 import { usePlayback } from "../lib/usePlayback.ts";
 
 const END = 600;
@@ -32,15 +32,6 @@ const opening: Lane[] = [{ agent: "claude", at: 0 }];
 interface Lane {
   agent: Racer;
   at: number;
-}
-
-/** Where pane `i` of `n` is in the window: 44 + 240 of rail and sidebar, a 40px title bar, a 28px status bar. */
-function paneBox(i: number, n: number, layout: WindowLayout, width: number, height: number) {
-  const left = layout === "full" ? 285 : 1;
-  const columns = layout === "rows" ? 1 : n === 4 ? 2 : Math.max(1, n);
-  const w = (width - 1 - left) / columns;
-  const h = (height - 70) / Math.ceil(Math.max(1, n) / columns);
-  return { left: `${left + (i % columns) * w}px`, top: `${41 + Math.floor(i / columns) * h}px`, width: `${w}px`, height: `${h}px` };
 }
 
 /** The hero: the app's window, tilted beside the headline. Throw agents at it and they work side by side

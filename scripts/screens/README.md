@@ -24,7 +24,7 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
 
    ```sh
    mkdir -p /tmp/plyfold-shots && cd /tmp/plyfold-shots
-   git -C ~/projects/plyfold archive v0.28.1 apps/desktop | tar -x
+   git -C ~/projects/plyfold archive v0.30.0 apps/desktop | tar -x
    cd apps/desktop && npm ci && npx vite --port 1430 --strictPort
    ```
 

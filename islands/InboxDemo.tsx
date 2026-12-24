@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { BarIcons, pressable, StatusIcon, type Status } from "../components/app.tsx";
+import { pressable, StatusBar, StatusIcon, type Status } from "../components/app.tsx";
 import { Icon, type IconName } from "../components/icons.tsx";
 import { fill, type DemoText } from "../lib/demo.ts";
 
@@ -16,7 +16,7 @@ interface Item {
   choices: string[];
 }
 
-/** The Needs you popover under the title bar, with one request of each kind. Answering one removes it, as in the app. */
+/** The Needs you popover over the status bar, with one request of each kind. Answering one removes it, as in the app. */
 export default function InboxDemo({ m }: { m: DemoText }) {
   const ago = (n: number) => fill(m.minutes, { n });
   const items: Item[] = [
@@ -37,11 +37,8 @@ export default function InboxDemo({ m }: { m: DemoText }) {
 
   return (
     <div class="overflow-hidden rounded-xl border bg-background text-left text-[13px]">
-      <div class="flex h-11 items-center justify-end border-b" aria-hidden="true">
-        <BarIcons waiting={left} inboxOpen />
-      </div>
-      <div class="relative grid min-h-[440px] grid-cols-1 justify-items-end p-2 sm:pr-11">
-        <div ref={list} class="nested-surface-1.5 flex w-96 max-w-full flex-col self-start border bg-popover shadow-md">
+      <div class="relative grid min-h-[440px] grid-cols-1 justify-items-end p-2 pb-1.5 sm:pr-11">
+        <div ref={list} class="nested-surface-1.5 flex w-96 max-w-full flex-col self-end border bg-popover shadow-md">
           <p class="flex px-2 pt-1 pb-1.5 text-xs font-medium text-muted-foreground">
             {m.needsYou}
             <span class="sr-only" aria-live="polite">
@@ -94,6 +91,9 @@ export default function InboxDemo({ m }: { m: DemoText }) {
             </div>
           )}
         </div>
+      </div>
+      <div aria-hidden="true">
+        <StatusBar m={m} agents={["claude", "codex"]} waiting={left} inboxOpen />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { AntigravityMark } from "./icons.tsx";
-import { Band, CheckList, Lead, MoreLink, SectionTitle } from "./ui.tsx";
+import { Band, Lead, MoreLink, SectionTitle } from "./ui.tsx";
 import { pathFor, t, type Locale } from "../lib/i18n.ts";
 import claudeLogo from "../assets/agents/claude.svg";
 import codexLogo from "../assets/agents/codex.svg";
@@ -29,9 +29,6 @@ export function Agents({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
-      <div class="mt-6 border-t pt-6">
-        <CheckList items={m.points} inline />
-      </div>
       <MoreLink href={pathFor("/agents", locale)} label={t(locale).nav.more} />
     </Band>
   );

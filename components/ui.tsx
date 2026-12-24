@@ -41,14 +41,25 @@ export function Band({ id, class: className = "", flush = false, children }: { i
   );
 }
 
-/** A headline's text. Japanese and Chinese wrap after 、 and 。 first, then between phrases, in every
+/** A headline's text. English wraps between sentences first; Japanese and Chinese after 、 and 。, then between phrases, in every
  * browser (CSS alone does this only in Chromium). */
 export function Title({ text }: { text: string }) {
   const locale = /[ぁ-ヶ]/.test(text) ? "ja" : /[一-鿿]/.test(text) ? "zh-CN" : "en";
-  if (locale === "en") return <>{text}</>;
+  if (locale === "en") {
+    return (
+      <>
+        {text.split(/(?<=[.?!]) /).map((sentence, i) => (
+          <>
+            {i > 0 && " "}
+            <span class="inline-block">{sentence}</span>
+          </>
+        ))}
+      </>
+    );
+  }
   return (
     <>
-      {text.split(/(?<=[、。，])/).map((clause) => (
+      {text.split(/(?<=[、。，？！])/).map((clause) => (
         <span class="inline-block wrap-anywhere break-keep">
           {pieces(locale, clause).map((piece, i) => (
             <>
@@ -64,7 +75,7 @@ export function Title({ text }: { text: string }) {
 
 export function SectionTitle({ children, class: className = "" }: { children: string; class?: string }) {
   return (
-    <h2 class={`text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-5xl sm:leading-[1.05] ${className}`}>
+    <h2 class={`text-[min(34px,9.4vw)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-5xl sm:leading-[1.05] ${className}`}>
       <Title text={children} />
     </h2>
   );

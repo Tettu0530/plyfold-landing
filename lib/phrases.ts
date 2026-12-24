@@ -4,7 +4,7 @@ import type { Locale } from "./i18n.ts";
 const budoux = { ja: loadDefaultJapaneseParser(), "zh-CN": loadDefaultSimplifiedChineseParser() };
 
 /** Phrases BudouX splits that read as one. */
-const whole = ["テストに通った", "目の前にして", "良いところ", "見えるところに", "要るものを"];
+const whole = ["@\u00a0で聞こう", "いいとこ取り", "テストに通った", "良いところ", "見えるところに", "要るものを", "装不下的"];
 
 /** Splits a title into pieces that may not be broken: words in English, BudouX phrases in Japanese
  * and Chinese. A phrase of one character (plus punctuation) stays with the one before it. */

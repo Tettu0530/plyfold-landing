@@ -1,0 +1,224 @@
+/* The app's eleven themes (apps/desktop/src/themes.css in the Plyfold repo, v0.29), for one element: put
+   data-app-theme="paper" on a window from components/window.tsx or components/app.tsx. The site keeps its own colors. */
+[data-app-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --popover: #171717;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --accent: #262626;
+  --ring: #737373;
+  --state-working: #34d399;
+  --state-permission: #fbbf24;
+  --state-stalled: #fb923c;
+  --state-error: #f87171;
+}
+[data-app-theme="black"] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0c0c0c;
+  --popover: #121212;
+  --muted: #202020;
+  --muted-foreground: #b3b3b3;
+  --border: rgb(255 255 255 / 0.16);
+  --input: rgb(255 255 255 / 0.24);
+  --primary: #f5f5f5;
+  --primary-foreground: #0c0c0c;
+  --accent: #202020;
+  --ring: #8c8c8c;
+  --state-working: #34d399;
+  --state-permission: #fbbf24;
+  --state-stalled: #fb923c;
+  --state-error: #f87171;
+}
+[data-app-theme="midnight"] {
+  color-scheme: dark;
+  --background: #0d1117;
+  --foreground: #eef2f7;
+  --card: #151b23;
+  --popover: #1a212b;
+  --muted: #242c37;
+  --muted-foreground: #9ba6b4;
+  --border: rgb(160 185 220 / 0.14);
+  --input: rgb(160 185 220 / 0.22);
+  --primary: #dbe4ef;
+  --primary-foreground: #151b23;
+  --accent: #242c37;
+  --ring: #6f7d90;
+  --state-working: #34d399;
+  --state-permission: #fbbf24;
+  --state-stalled: #fb923c;
+  --state-error: #f87171;
+}
+[data-app-theme="espresso"] {
+  color-scheme: dark;
+  --background: #181412;
+  --foreground: #f5efe8;
+  --card: #211c19;
+  --popover: #27211d;
+  --muted: #342c27;
+  --muted-foreground: #b5a89b;
+  --border: rgb(240 215 190 / 0.12);
+  --input: rgb(240 215 190 / 0.2);
+  --primary: #eadfd3;
+  --primary-foreground: #211c19;
+  --accent: #342c27;
+  --ring: #8d7e71;
+  --state-working: #34d399;
+  --state-permission: #fbbf24;
+  --state-stalled: #fb923c;
+  --state-error: #f87171;
+}
+[data-app-theme="neon"] {
+  color-scheme: dark;
+  --background: #12061f;
+  --foreground: #fdeaff;
+  --card: #1d0b30;
+  --popover: #240f3b;
+  --muted: #35175a;
+  --muted-foreground: #cfa9ec;
+  --border: rgb(255 90 220 / 0.24);
+  --input: rgb(255 90 220 / 0.4);
+  --primary: #ff3fb4;
+  --primary-foreground: #1a0420;
+  --accent: #35175a;
+  --ring: #ff3fb4;
+  --state-working: #2ef2b0;
+  --state-permission: #ffd23f;
+  --state-stalled: #ff9f45;
+  --state-error: #ff8296;
+}
+[data-app-theme="retro"] {
+  color-scheme: dark;
+  --background: #020a04;
+  --foreground: #7dff9b;
+  --card: #06140a;
+  --popover: #08190d;
+  --muted: #0f2c18;
+  --muted-foreground: #53c873;
+  --border: rgb(57 255 106 / 0.2);
+  --input: rgb(57 255 106 / 0.34);
+  --primary: #39ff6a;
+  --primary-foreground: #021006;
+  --accent: #0f2c18;
+  --ring: #39ff6a;
+  --state-working: #3dffc0;
+  --state-permission: #ffe14a;
+  --state-stalled: #ffa23e;
+  --state-error: #ff7b6b;
+}
+[data-app-theme="lagoon"] {
+  color-scheme: dark;
+  --background: #00222e;
+  --foreground: #e6fcff;
+  --card: #003040;
+  --popover: #00394c;
+  --muted: #00495f;
+  --muted-foreground: #9ad8e4;
+  --border: rgb(80 230 240 / 0.22);
+  --input: rgb(80 230 240 / 0.38);
+  --primary: #19e3d2;
+  --primary-foreground: #00222e;
+  --accent: #00495f;
+  --ring: #19e3d2;
+  --state-working: #3ff0a8;
+  --state-permission: #ffd54a;
+  --state-stalled: #ffb066;
+  --state-error: #ffa3a3;
+}
+[data-app-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #f6f6f6;
+  --popover: #ffffff;
+  --muted: #ebebeb;
+  --muted-foreground: #5c5c5c;
+  --border: rgb(0 0 0 / 0.12);
+  --input: rgb(0 0 0 / 0.2);
+  --primary: #262626;
+  --primary-foreground: #fafafa;
+  --accent: #ebebeb;
+  --ring: #8a8a8a;
+  --state-working: #046b4c;
+  --state-permission: #7d5200;
+  --state-stalled: #a83a08;
+  --state-error: #b91c1c;
+}
+[data-app-theme="paper"] {
+  color-scheme: light;
+  --background: #fbf8f1;
+  --foreground: #2a2520;
+  --card: #f3eee3;
+  --popover: #fdfbf6;
+  --muted: #e8e1d2;
+  --muted-foreground: #625849;
+  --border: rgb(80 60 30 / 0.16);
+  --input: rgb(80 60 30 / 0.26);
+  --primary: #3b342c;
+  --primary-foreground: #fbf8f1;
+  --accent: #e8e1d2;
+  --ring: #94866f;
+  --state-working: #046b4c;
+  --state-permission: #7d5200;
+  --state-stalled: #a83a08;
+  --state-error: #b91c1c;
+}
+[data-app-theme="bubblegum"] {
+  color-scheme: light;
+  --background: #fff0f8;
+  --foreground: #3d0a2b;
+  --card: #ffe0f1;
+  --popover: #fff7fb;
+  --muted: #ffcbe7;
+  --muted-foreground: #7d2059;
+  --border: rgb(200 20 120 / 0.22);
+  --input: rgb(200 20 120 / 0.36);
+  --primary: #cf0f7a;
+  --primary-foreground: #ffffff;
+  --accent: #ffcbe7;
+  --ring: #cf0f7a;
+  --state-working: #03583f;
+  --state-permission: #6b4500;
+  --state-stalled: #8f3008;
+  --state-error: #a50f36;
+}
+[data-app-theme="citrus"] {
+  color-scheme: light;
+  --background: #fff7c2;
+  --foreground: #2b2400;
+  --card: #ffec85;
+  --popover: #fffbe0;
+  --muted: #ffdf4d;
+  --muted-foreground: #5c4c00;
+  --border: rgb(120 90 0 / 0.26);
+  --input: rgb(120 90 0 / 0.42);
+  --primary: #c24100;
+  --primary-foreground: #ffffff;
+  --accent: #ffdf4d;
+  --ring: #c24100;
+  --state-working: #035238;
+  --state-permission: #664200;
+  --state-stalled: #8a2e06;
+  --state-error: #a01010;
+}
+[data-app-theme] {
+  --card-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+}
+/* A logo drawn for dark surfaces (OpenCode's light grey frame), as in the app */
+[data-app-theme="light"] .logo-for-dark,
+[data-app-theme="paper"] .logo-for-dark,
+[data-app-theme="bubblegum"] .logo-for-dark,
+[data-app-theme="citrus"] .logo-for-dark {
+  filter: invert(1);
+}

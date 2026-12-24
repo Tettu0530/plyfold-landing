@@ -5,7 +5,7 @@ export function Closing({ locale }: { locale: Locale }) {
   const m = t(locale).closing;
   return (
     <Band class="py-28 sm:py-36">
-      <h2 class="max-w-[820px] text-[40px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance sm:text-[64px] sm:leading-[1.04]">
+      <h2 class="max-w-[820px] text-[min(40px,10.2vw)] leading-[1.06] font-semibold tracking-[-0.035em] text-balance sm:text-[64px] sm:leading-[1.04]">
         <Title text={m.title} />
       </h2>
       <div class="mt-10 flex flex-wrap items-center gap-3">

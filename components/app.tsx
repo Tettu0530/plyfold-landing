@@ -1,5 +1,5 @@
 // Plyfold's own window, rebuilt from its source for the live demos. Structure, classes and icons follow
-// apps/desktop/src/components in the Plyfold repo (Header, Sidebar, pane/*); React and Radix parts became plain HTML.
+// apps/desktop/src/components in the Plyfold repo (v0.29: Rail, Sidebar, ViewTabs, StatusBar, pane/*); React and Radix parts became plain HTML.
 import type { ComponentChildren } from "preact";
 import { Icon, PlyfoldMark, type IconName } from "./icons.tsx";
 import { fill, type DemoText } from "../lib/demo.ts";
@@ -8,12 +8,14 @@ import codexLogo from "../assets/agents/codex.svg";
 import opencodeLogo from "../assets/agents/opencode.svg";
 
 export type AgentKey = "claude" | "codex" | "opencode";
+/** The app's built-in themes (styles/app-themes.css). */
+export type AppTheme = "dark" | "black" | "midnight" | "espresso" | "neon" | "retro" | "lagoon" | "light" | "paper" | "bubblegum" | "citrus";
 const logos: Record<AgentKey, string> = { claude: claudeLogo, codex: codexLogo, opencode: opencodeLogo };
 /** The profile each agent runs under in the examples. An agent's own profile goes by the agent's name. */
 export const profileOf: Record<AgentKey, string> = { claude: "claude-work", codex: "Codex", opencode: "OpenCode" };
 
 export function Logo({ agent, size = 14 }: { agent: AgentKey; size?: number }) {
-  return <img src={logos[agent]} alt="" width={size} height={size} class="shrink-0 object-contain" style={{ width: size, height: size }} />;
+  return <img src={logos[agent]} alt="" width={size} height={size} class={`shrink-0 object-contain ${agent === "opencode" ? "logo-for-dark" : ""}`} style={{ width: size, height: size }} />;
 }
 
 /** The app's twelve-bar spinner. */
@@ -78,57 +80,122 @@ export function Segmented({ options, value, label, onPick }: { options: string[]
   );
 }
 
-/** A square icon button of the title bar. */
-function BarIcon({ name, on, children }: { name: IconName; on?: boolean; children?: ComponentChildren }) {
-  return (
-    <span class={`relative flex h-7 min-w-7 items-center justify-center gap-1 rounded-md ${on ? "bg-accent px-1.5 text-foreground" : "text-muted-foreground"}`}>
+// ---- The window's frame. Its parts follow the window's own width, not the screen's ----
+
+/** The title bar: the window's buttons, the view tabs, a terminal and a browser. */
+export function TitleBar({ children }: { children: ComponentChildren }) {
+  const icon = (name: IconName) => (
+    <span class="flex size-7 items-center justify-center">
       <Icon name={name} />
-      {children}
     </span>
   );
-}
-
-/** The title bar's right side. `waiting` is the count on the inbox. */
-export function BarIcons({ waiting = 0, inboxOpen = false }: { waiting?: number; inboxOpen?: boolean }) {
   return (
-    <div class="flex items-center gap-2 justify-self-end pr-2">
-      <span class="hidden gap-2 sm:flex">
-        <BarIcon name="gauge" />
-        <BarIcon name="appWindow" />
-        <BarIcon name="squareTerminal" />
-        <BarIcon name="globe" />
-      </span>
-      <BarIcon name="inbox" on={inboxOpen}>
-        {waiting > 0 && <span class="font-mono text-xs text-permission">{waiting}</span>}
-      </BarIcon>
-      <BarIcon name="bell">
-        <i class="absolute top-1 right-1 size-[7px] rounded-full border-2 border-background bg-permission" />
-      </BarIcon>
-    </div>
-  );
-}
-
-/** The window: title bar and body. */
-export function AppWindow({ title, waiting, children, class: className = "" }: { title: string; waiting?: number; children: ComponentChildren; class?: string }) {
-  return (
-    <div class={`overflow-hidden rounded-xl border bg-background text-left text-[13px] ${className}`}>
-      <div class="grid h-11 grid-cols-[minmax(max-content,1fr)_minmax(0,40%)_minmax(max-content,1fr)] items-center gap-2 border-b">
+    <div class="@container shrink-0 border-b">
+      <div class="grid h-10 grid-cols-[max-content_minmax(0,1fr)_max-content] items-center gap-2">
         <div class="relative flex items-center gap-2 pl-[84px]">
           <span class="absolute left-[13px] flex gap-2">
             <i class="size-3 rounded-full bg-[#ff5f57]" />
             <i class="size-3 rounded-full bg-[#febc2e]" />
             <i class="size-3 rounded-full bg-[#28c840]" />
           </span>
-          <BarIcon name="panelLeft" />
-          <span class="hidden items-center gap-2 font-medium sm:flex">
+          <span class="flex text-muted-foreground">{icon("panelLeft")}</span>
+          <span class="hidden items-center gap-1.5 font-medium whitespace-nowrap @[40rem]:flex">
             <PlyfoldMark />
             Plyfold
           </span>
         </div>
-        <span class="max-w-full truncate justify-self-center font-medium">{title}</span>
-        <BarIcons waiting={waiting} />
+        <div class="flex h-full min-w-0 items-center gap-1 overflow-hidden pl-2 @[40rem]:pr-10">
+          {children}
+          <span class="flex size-6 shrink-0 items-center justify-center text-muted-foreground">
+            <Icon name="chevronDown" size={14} />
+          </span>
+        </div>
+        <div class="flex items-center gap-1 pr-2 text-muted-foreground">
+          {icon("squareTerminal")}
+          {icon("globe")}
+        </div>
       </div>
-      {children}
+    </div>
+  );
+}
+
+/** A view's tab in the title bar: a set of panes shown together. */
+export function ViewTab({ current, class: className = "", children }: { current?: boolean; class?: string; children: ComponentChildren }) {
+  return (
+    <div class={`h-7 max-w-72 min-w-28 shrink items-center rounded-md border text-xs ${className || "flex"} ${current ? "bg-accent text-foreground" : "border-transparent text-muted-foreground"}`}>
+      <span class="flex h-full min-w-0 grow items-center gap-1.5 pl-2">{children}</span>
+      <span class={`mx-0.5 flex size-6 shrink-0 items-center justify-center ${current ? "" : "opacity-0"}`}>
+        <Icon name="x" size={12} />
+      </span>
+    </div>
+  );
+}
+
+/** The icons down the left edge. */
+export function Rail({ class: className = "" }: { class?: string }) {
+  const item = (name: IconName) => (
+    <span class="flex size-8 shrink-0 items-center justify-center text-muted-foreground">
+      <Icon name={name} />
+    </span>
+  );
+  return (
+    <div class={`w-11 shrink-0 flex-col items-center gap-1 border-r bg-card py-1.5 ${className || "flex"}`}>
+      {item("search")}
+      {item("history")}
+      {item("puzzle")}
+      <span class="grow" />
+      {item("trash")}
+      {item("keyRound")}
+      {item("settings")}
+    </div>
+  );
+}
+
+/** The bar along the bottom: how much of each plan is used (example numbers), the inbox and the notifications. */
+export function StatusBar({ m, agents = [], waiting = 0, inboxOpen }: { m: DemoText; agents?: string[]; waiting?: number; inboxOpen?: boolean }) {
+  // Only plans whose CLI reports its limits
+  const plans = [
+    { agent: "claude" as const, hours: 42, week: 18 },
+    { agent: "codex" as const, hours: 27, week: 11 },
+  ].filter((plan) => agents.includes(plan.agent));
+  return (
+    <div class="@container flex h-7 shrink-0 items-center gap-1 border-t bg-card px-4 text-xs text-muted-foreground">
+      <span class="flex h-5 min-w-0 items-center gap-2.5 overflow-hidden px-1.5 whitespace-nowrap">
+        {plans.length === 0 ? <Icon name="gauge" size={14} /> : <span>{m.win.used}</span>}
+        {plans.map((plan) => (
+          <span key={plan.agent} class="flex items-center gap-1">
+            <Logo agent={plan.agent} size={12} />
+            <span>
+              5h <span class="font-mono text-foreground">{plan.hours}%</span>
+            </span>
+            <span class="hidden @[26rem]:inline">
+              {m.win.week} <span class="font-mono text-foreground">{plan.week}%</span>
+            </span>
+          </span>
+        ))}
+      </span>
+      <span class="grow" />
+      <span class={`flex h-5 min-w-6 shrink-0 items-center justify-center gap-1 rounded-md px-1.5 ${inboxOpen ? "bg-accent text-foreground" : ""}`}>
+        <Icon name="inbox" size={14} />
+        {waiting > 0 && <span class="font-mono text-permission">{waiting}</span>}
+      </span>
+      <span class="flex h-5 w-6 shrink-0 items-center justify-center">
+        <Icon name="bell" size={14} />
+      </span>
+    </div>
+  );
+}
+
+/** The window: title bar with its view tabs, icon rail, body and status bar. */
+export function AppWindow({ m, tabs, agents, waiting, theme, children, class: className = "" }: { m: DemoText; tabs: ComponentChildren; agents?: AgentKey[]; waiting?: number; theme?: AppTheme; children: ComponentChildren; class?: string }) {
+  return (
+    <div data-app-theme={theme} class={`overflow-hidden rounded-xl border bg-background text-left text-[13px] text-foreground ${className}`}>
+      <TitleBar>{tabs}</TitleBar>
+      <div class="flex">
+        <Rail class="hidden sm:flex" />
+        <div class="min-w-0 grow">{children}</div>
+      </div>
+      <StatusBar m={m} agents={agents} waiting={waiting} />
     </div>
   );
 }
@@ -148,20 +215,13 @@ export interface SidebarSession {
 export function Sidebar({ m, groups }: { m: DemoText; groups: { name: string; sessions: SidebarSession[] }[] }) {
   const word: Record<Status, string> = { working: m.working, awaiting: m.waiting, stalled: m.stalled, idle: "" };
   const color: Record<Status, string> = { working: "text-working", awaiting: "text-permission", stalled: "text-stalled", idle: "" };
-  const item = "flex h-7 items-center gap-2 rounded-lg px-2 text-muted-foreground";
   return (
     <div class="hidden min-h-0 flex-col border-r bg-card lg:flex">
-      <div class="flex flex-col p-2">
-        <div class={item}>
-          <Icon name="search" />
-          <span class="grow">{m.search}</span>
-          <Keys keys={["command", { text: "K" }]} />
-        </div>
-        <div class={item}>
-          <Icon name="history" />
-          <span class="grow truncate">{m.history}</span>
+      <div class="flex h-9 shrink-0 items-center gap-1 pr-2 pl-4 text-xs text-muted-foreground">
+        <span class="grow">{m.win.sessions}</span>
+        <span class="flex size-7 items-center justify-center">
           <Icon name="listFilter" />
-        </div>
+        </span>
       </div>
       <div class="flex min-h-0 grow flex-col overflow-hidden px-2">
         {groups.map((g) => (
@@ -189,17 +249,6 @@ export function Sidebar({ m, groups }: { m: DemoText; groups: { name: string; se
             ))}
           </>
         ))}
-      </div>
-      <div class="flex flex-col border-t p-2">
-        <div class={item}>
-          <Icon name="keyRound" />
-          {m.profiles}
-        </div>
-        <div class={item}>
-          <Icon name="settings" />
-          <span class="grow">{m.settings}</span>
-          <Keys keys={["command", { text: "," }]} />
-        </div>
       </div>
     </div>
   );
@@ -241,41 +290,44 @@ export function PaneAction({ icon, size = 14, on, children }: { icon: IconName; 
   );
 }
 
-/** The row over the input (model, mode, context) and the input. */
-export function Composer({ m, agent, working, context }: { m: DemoText; agent: AgentKey; working: boolean; context: number }) {
+/** The message box, with the mode, context and model inside its frame. Its pane needs `@container`. `children` replace the hint. */
+export function Composer({ m, agent, working = false, context, children }: { m: DemoText; agent: AgentKey | "antigravity"; working?: boolean; context: number; children?: ComponentChildren }) {
   return (
-    <div class="flex shrink-0 flex-col gap-1 px-3 pb-3">
-      <div class="flex min-w-0 items-center gap-0.5 text-xs">
-        <span class="flex h-6 min-w-0 items-center gap-1.5 rounded-md px-1.5">
-          {agent === "claude" && (
-            <>
-              <Logo agent={agent} size={12} />
-              <span class="truncate font-semibold">Opus 5.5</span>
-            </>
-          )}
-          <span class="text-muted-foreground">High</span>
-          <Icon name="chevronsUpDown" size={12} class="text-muted-foreground" />
-        </span>
-        <span class="flex h-6 shrink-0 items-center gap-1.5 rounded-md border px-1.5">
-          <Icon name={agent === "claude" ? "hand" : "repeat"} size={12} class="text-muted-foreground" />
-          {agent === "claude" ? m.modeDefault : m.modeAuto}
-        </span>
-        <span class="ml-auto flex h-6 shrink-0 items-center gap-1.5 px-1.5 font-mono text-muted-foreground">
-          <span class="h-1 w-10 overflow-hidden rounded-sm bg-muted">
-            <i class="block h-full bg-foreground" style={{ width: `${context}%` }} />
+    <div class="shrink-0 px-3 pb-1.5">
+      <div class="nested-surface-1.5 flex flex-col gap-1 border border-input bg-card">
+        {children ? <span class="px-1.5 pt-0.5 text-sm leading-7">{children}</span> : <span class="truncate px-1.5 pt-0.5 text-sm leading-7 text-muted-foreground">{working ? m.followUp : m.message}</span>}
+        <div class="flex min-w-0 items-center gap-1 text-xs">
+          <span class="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
+            <Icon name="plus" />
           </span>
-          <span class="font-sans">{m.context}</span>
-          {context}%
-        </span>
-      </div>
-      <div class="nested-surface-1.5 flex items-center gap-1.5 border border-input bg-card">
-        <span class="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
-          <Icon name="plus" />
-        </span>
-        <span class="min-w-0 grow truncate leading-5 text-muted-foreground">{working ? m.followUp : m.message}</span>
-        <span class={`flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground ${working ? "" : "opacity-40"}`}>
-          {working ? <i class="size-2.5 rounded-[2px] bg-primary-foreground" /> : <Icon name="arrowUp" size={14} />}
-        </span>
+          <span class="flex h-7 min-w-0 items-center gap-1 px-1.5 text-muted-foreground">
+            <Icon name={agent === "codex" ? "repeat" : "hand"} size={14} />
+            <span class="truncate">{agent === "codex" ? m.modeAuto : m.modeDefault}</span>
+          </span>
+          <span class="grow" />
+          <span class="flex h-7 shrink-0 items-center gap-1.5 px-1.5 font-mono text-muted-foreground">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke-width="2.5" class="shrink-0 -rotate-90">
+              <circle cx="8" cy="8" r="6" class="stroke-foreground/20" />
+              <circle cx="8" cy="8" r="6" class="stroke-foreground" pathLength={100} stroke-dasharray={`${context} 100`} />
+            </svg>
+            <span class="hidden @[22rem]:inline">{context}%</span>
+          </span>
+          {(agent === "claude" || agent === "codex") && (
+            <span class="flex h-7 shrink-0 items-center gap-1.5 px-1.5">
+              {agent === "claude" && (
+                <span class="flex items-center gap-1">
+                  <Logo agent={agent} size={12} />
+                  <span class="font-semibold">Opus 5.5</span>
+                </span>
+              )}
+              <span class={`text-muted-foreground ${agent === "claude" ? "hidden @[26rem]:inline" : ""}`}>High</span>
+              <Icon name="chevronsUpDown" size={12} class="text-muted-foreground" />
+            </span>
+          )}
+          <span class={`flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground ${working || children ? "" : "opacity-40"}`}>
+            {working ? <i class="size-3 rounded-[2px] bg-primary-foreground" /> : <Icon name="arrowUp" size={14} />}
+          </span>
+        </div>
       </div>
     </div>
   );

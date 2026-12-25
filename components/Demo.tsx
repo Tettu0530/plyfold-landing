@@ -18,9 +18,9 @@ function Phones({ locale }: { locale: Locale }) {
       <ul class="flex w-max gap-6 lg:w-full lg:justify-between lg:gap-0">
         {phoneScreens.map((screen, i) => (
           <li>
-            {/* 416 x 870, at 0.8 */}
+            {/* PHONE, 434 x 906, at 0.768 */}
             <div role="img" aria-label={names[i]} class="h-[696px] w-[333px]">
-              <PhoneFrame class="origin-top-left scale-80">
+              <PhoneFrame class="origin-top-left scale-[0.768]">
                 <PlyfoldPhone m={m} screen={screen} part={1} />
               </PhoneFrame>
             </div>

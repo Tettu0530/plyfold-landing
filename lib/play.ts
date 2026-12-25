@@ -28,6 +28,9 @@ export interface PlayText {
   created: string;
   /** Asking another agent */
   askSteps: string[];
+  /** The big job: the tasks of the Ultra Workflow, and where a workflow's result goes */
+  flowTasks: string[];
+  flowBack: string;
   /** The app's themes, by its own names */
   themes: Record<AppTheme, string>;
   themesLabel: string;
@@ -58,6 +61,8 @@ const en: PlayText = {
   create: "Create candidate 3",
   created: "Candidate 3 is ready to test",
   askSteps: ["Call one with @", "It works in its own session", "The answer comes back", "Carry on"],
+  flowTasks: ["Survey every screen", "Fix keyboard access", "Fix labels and contrast", "Fix the focus order", "Merge into one branch"],
+  flowBack: "The result goes back to the session that asked.",
   themes: {"dark": "Dark", "black": "Black", "midnight": "Midnight", "espresso": "Espresso", "neon": "Neon", "retro": "Retro", "lagoon": "Lagoon", "light": "Light", "paper": "Paper", "bubblegum": "Bubblegum", "citrus": "Citrus"},
   themesLabel: "Theme",
   phonesLabel: "Screens on the phone",
@@ -86,6 +91,8 @@ const ja: PlayText = {
   create: "候補 3 を作成",
   created: "候補 3 ができました。次はテストです",
   askSteps: ["@ で呼ぶ", "別のセッションで動く", "答えが戻ってくる", "続きを進める"],
+  flowTasks: ["全画面を調べる", "キーボード操作を直す", "ラベルとコントラストを直す", "フォーカスの順番を直す", "1 つのブランチにまとめる"],
+  flowBack: "結果は、頼んだセッションに届きます。",
   themes: {"dark": "ダーク", "black": "ブラック", "midnight": "ミッドナイト", "espresso": "エスプレッソ", "neon": "ネオン", "retro": "レトロ", "lagoon": "ラグーン", "light": "ライト", "paper": "ペーパー", "bubblegum": "バブルガム", "citrus": "シトラス"},
   themesLabel: "テーマ",
   phonesLabel: "スマホの画面",
@@ -114,6 +121,8 @@ const zhCN: PlayText = {
   create: "创建候选 3",
   created: "候选 3 已就绪，接下来运行测试",
   askSteps: ["用 @ 叫它", "它在自己的会话里工作", "答案回来了", "继续干活"],
+  flowTasks: ["检查所有界面", "修复键盘操作", "修复标签和对比度", "修复焦点顺序", "汇总到一个分支"],
+  flowBack: "结果会送回发起请求的会话。",
   themes: {"dark": "深色", "black": "纯黑", "midnight": "午夜", "espresso": "浓缩咖啡", "neon": "霓虹", "retro": "复古", "lagoon": "潟湖", "light": "浅色", "paper": "纸张", "bubblegum": "泡泡糖", "citrus": "柑橘"},
   themesLabel: "主题",
   phonesLabel: "手机上的画面",

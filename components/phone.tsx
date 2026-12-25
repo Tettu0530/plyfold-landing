@@ -1,7 +1,7 @@
 // Plyfold on a phone (v0.30), as pictures without state, and the computer's side of pairing. Structure, classes and
 // icons follow apps/desktop/src/remote and components/RemoteSettings.tsx in the Plyfold repo. The phone is always laid
-// out at `width`: scale it with a transform. The hardware around it, and the clock the phone itself draws in the space
-// kept at the top, are left to the page.
+// out at `width`: scale it with a transform. PhoneFrame draws the hardware around it, and the clock in the space kept at
+// the top.
 import type { ComponentChildren } from "preact";
 import { Logo, pressable, StatusIcon, type AppTheme, type Status } from "./app.tsx";
 import { Icon, type IconName } from "./icons.tsx";
@@ -11,6 +11,11 @@ import { fill, type DemoText } from "../lib/demo.ts";
 import { raceCode } from "../lib/playCode.ts";
 
 export type PhoneScreen = "waiting" | "talk" | "sessions" | "changes";
+
+/** The screen of a current 6.3-inch phone, in points, with the space it keeps free above the app. */
+const SCREEN = { width: 402, height: 874, top: 62 };
+/** The whole phone with its edge, for laying it out: scale it with a transform. */
+export const PHONE = { width: 434, height: 906 };
 
 const FILE = "src/cache.ts";
 /** The agent that asks, and whose conversation is shown. */
@@ -25,9 +30,9 @@ export function PlyfoldPhone({
   screen,
   part = 0,
   theme,
-  width = 390,
-  height = 844,
-  top = 47,
+  width = SCREEN.width,
+  height = SCREEN.height,
+  top = SCREEN.top,
   bottom = 34,
   onAllow,
   onRefuse,
@@ -66,22 +71,61 @@ export function PlyfoldPhone({
   );
 }
 
-/** A plain phone around a screen, with the clock the phone itself draws. Laid out at 416 x 870: scale it with a transform. */
+/** A phone around a screen, with what the phone itself draws: the clock, the levels and the home indicator. Drawn here, to
+ * the proportions of a real one: a 402 x 874 screen with corners of 62, a 16 edge (6 of metal, 10 of black), and the
+ * clock and the levels level with the middle of the island. */
 export function PhoneFrame({ children, class: className = "" }: { children: ComponentChildren; class?: string }) {
+  const key = "absolute w-[3px] bg-secondary";
+  const line = "absolute h-[5px] w-[6px] bg-background/45";
   return (
-    <div class={`relative w-[416px] shrink-0 rounded-[62px] border border-input bg-black p-3 ${className}`}>
-      <i aria-hidden="true" class="absolute top-44 -right-[4px] h-24 w-[3px] rounded-r-sm bg-secondary" />
-      <i aria-hidden="true" class="absolute top-36 -left-[4px] h-14 w-[3px] rounded-l-sm bg-secondary" />
-      <i aria-hidden="true" class="absolute top-54 -left-[4px] h-14 w-[3px] rounded-l-sm bg-secondary" />
-      <div class="relative overflow-hidden rounded-[49px]">
-        <span aria-hidden="true" class="absolute top-4 left-10 z-10 text-base leading-none font-semibold">
-          9:41
-        </span>
-        <i aria-hidden="true" class="absolute top-3 left-1/2 z-10 h-7 w-24 -translate-x-1/2 rounded-full bg-black" />
+    <div class={`relative shrink-0 rounded-[78px] bg-secondary p-4 ring-1 ring-foreground/25 ring-inset ${className}`} style={{ width: `${PHONE.width}px`, height: `${PHONE.height}px` }}>
+      {/* The keys: action, volume, side */}
+      <i aria-hidden="true" class={`${key} top-[158px] -left-[3px] h-[34px] rounded-l-[2px]`} />
+      <i aria-hidden="true" class={`${key} top-[219px] -left-[3px] h-16 rounded-l-[2px]`} />
+      <i aria-hidden="true" class={`${key} top-[298px] -left-[3px] h-16 rounded-l-[2px]`} />
+      <i aria-hidden="true" class={`${key} top-[260px] -right-[3px] h-[101px] rounded-r-[2px]`} />
+      {/* The breaks in the metal for the antennas */}
+      <i aria-hidden="true" class={`${line} top-[92px] left-0`} />
+      <i aria-hidden="true" class={`${line} top-[92px] right-0`} />
+      <i aria-hidden="true" class={`${line} bottom-[92px] left-0`} />
+      <i aria-hidden="true" class={`${line} right-0 bottom-[92px]`} />
+      <i aria-hidden="true" class="absolute inset-[6px] rounded-[72px] bg-black" />
+      <div class="relative overflow-hidden rounded-[62px]">
+        <div aria-hidden="true" class="absolute inset-x-0 top-[14px] z-10 flex h-[37px] items-center">
+          <span class="flex grow basis-0 justify-center pr-1 pl-3.5 text-[17px] leading-none font-semibold">9:41</span>
+          <i class="h-full w-[125px] shrink-0 rounded-full bg-black" />
+          <span class="flex grow basis-0 items-center justify-center gap-[7px] pr-3.5 pl-1">
+            <Levels />
+          </span>
+        </div>
         {children}
-        <i aria-hidden="true" class="absolute bottom-2 left-1/2 z-10 h-[5px] w-32 -translate-x-1/2 rounded-full bg-foreground/80" />
+        <i aria-hidden="true" class="absolute bottom-2 left-1/2 z-10 h-[5px] w-[139px] -translate-x-1/2 rounded-full bg-foreground/80" />
       </div>
     </div>
+  );
+}
+
+/** Signal, Wi-Fi and battery, all full. */
+function Levels() {
+  return (
+    <>
+      <svg viewBox="0 0 19 12" width="19" height="12" fill="currentColor">
+        <rect x="0" y="8" width="3.2" height="4" rx="1" />
+        <rect x="5.2" y="5.6" width="3.2" height="6.4" rx="1" />
+        <rect x="10.4" y="3" width="3.2" height="9" rx="1" />
+        <rect x="15.6" y="0" width="3.2" height="12" rx="1" />
+      </svg>
+      <svg viewBox="0 0 17 12" width="17" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M1.1 4.4a10.6 10.6 0 0 1 14.8 0" />
+        <path d="M3.9 7.3a6.6 6.6 0 0 1 9.2 0" />
+        <path d="M8.5 12 6.2 9.6a3.3 3.3 0 0 1 4.6 0Z" fill="currentColor" stroke="none" />
+      </svg>
+      <svg viewBox="0 0 27 13" width="27" height="13" fill="none">
+        <rect x="0.5" y="0.5" width="24" height="12" rx="3.8" stroke="currentColor" stroke-opacity="0.4" />
+        <rect x="2" y="2" width="21" height="9" rx="2.5" fill="currentColor" />
+        <path d="M26 4.5v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity="0.45" />
+      </svg>
+    </>
   );
 }
 

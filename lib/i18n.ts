@@ -103,7 +103,10 @@ const en = {
   },
   workflows: {
     title: "Work too large for one conversation.",
-    body: "When the steps are known, an agent writes a script that runs many sessions in parallel. When only the goal is known, an Ultra Workflow gives it to an orchestrator that plans, starts and checks the tasks.",
+    kindsText: [
+      "When you know the steps. An agent writes a script that runs many sessions in parallel.",
+      "When you only know the goal. An orchestrator plans the work, starts the tasks and checks the results.",
+    ],
     kinds: "Kind of workflow",
   },
   artifacts: {
@@ -250,7 +253,10 @@ const ja: Messages = {
   },
   workflows: {
     title: "大仕事は、手分けで。",
-    body: "手順が決まっているなら、エージェントがスクリプトを書いて、多数のセッションを並列に動かします。目標だけなら、Ultra ワークフローへ。計画、タスクの開始、結果の確認まで、オーケストレーターが受け持ちます。",
+    kindsText: [
+      "手順が決まっているなら、こちら。エージェントがスクリプトを書いて、多数のセッションを並列に動かします。",
+      "目標だけなら、こちら。計画、タスクの開始、結果の確認まで、オーケストレーターが受け持ちます。",
+    ],
     kinds: "ワークフローの種類",
   },
   artifacts: {
@@ -395,7 +401,10 @@ const zhCN: Messages = {
   },
   workflows: {
     title: "一次对话装不下的工作。",
-    body: "步骤明确时，智能体会编写脚本，并行运行许多会话。只有目标时，可以用 Ultra 工作流交给编排者，由它制定计划、启动任务并检查结果。",
+    kindsText: [
+      "步骤明确时用它。智能体会编写脚本，并行运行许多会话。",
+      "只有目标时用它。编排者会制定计划、启动任务并检查结果。",
+    ],
     kinds: "工作流类型",
   },
   artifacts: {

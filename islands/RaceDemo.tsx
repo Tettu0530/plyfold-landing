@@ -14,7 +14,8 @@ const END = 600;
 const length: Record<Racer, number> = { claude: 9, codex: 7.5, opencode: 10, antigravity: 8 };
 
 /** The logos, and where they lie scattered beside the headline: across the free space there (0 to 1),
- * up from their tray, turned and enlarged. They gather in the tray as the window straightens. */
+ * up from their tray, turned and enlarged. They gather in the tray as the window straightens: down first (--fall),
+ * then across, so they pass under the text and not over it. */
 const logos: { agent: Racer; x: number; y: number; turn: number; size: number }[] = [
   { agent: "claude", x: 0.18, y: -512, turn: -13, size: 2.35 },
   { agent: "codex", x: 0.6, y: -392, turn: 9, size: 1.85 },
@@ -56,10 +57,11 @@ export default function RaceDemo({ m, p }: { m: DemoText; p: PlayText }) {
 
   useLayoutEffect(() => {
     const box = stage.current!;
-    // --p goes from 0, tilted, to 1, flat with the tray in view under the header.
+    // --p goes from 0, tilted, to 1, flat. It is flat a little before the tray reaches the header,
+    // so the straight window stays in view for a moment.
     const scroll = () => {
       const rest = box.getBoundingClientRect().top + window.scrollY;
-      const flat = Math.max(1, rest - 84 - tray.current!.offsetHeight);
+      const flat = Math.max(1, rest - 84 - tray.current!.offsetHeight - window.innerHeight * 0.18);
       root.current!.style.setProperty("--p", reduced() ? "1" : String(Math.min(1, Math.max(0, window.scrollY / flat))));
     };
     scroll();
@@ -140,7 +142,7 @@ export default function RaceDemo({ m, p }: { m: DemoText; p: PlayText }) {
       ref={root}
       role="group"
       aria-label={p.race}
-      class="relative mx-auto max-w-[1248px] px-6 [--free:min(520px,calc(100vw-var(--edge)-var(--title)-70px))] [--edge:max(32px,calc((100vw-1136px)/2))] [--title:680px] [--zoom:0.72] xl:[--title:810px] xl:[--zoom:1]"
+      class="relative mx-auto max-w-[1248px] px-6 [--fall:calc((1-var(--p,0))*(1-var(--p,0)*0.5))] [--free:min(520px,calc(100vw-var(--edge)-var(--title)-70px))] [--edge:max(32px,calc((100vw-1136px)/2))] [--title:680px] [--zoom:0.72] xl:[--title:810px] xl:[--zoom:1]"
     >
       <div ref={tray} class="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-3 sm:px-2">
         <div class="flex gap-3 sm:gap-4">
@@ -148,7 +150,7 @@ export default function RaceDemo({ m, p }: { m: DemoText; p: PlayText }) {
             const on = !merged && lanes.some((l) => l.agent === agent);
             return (
               <span
-                class="block lg:translate-x-[calc((1-var(--p,0))*(var(--title)+var(--x)*var(--free)-var(--i)*72px))] lg:translate-y-[calc((1-var(--p,0))*var(--y))]"
+                class="block lg:translate-x-[calc((1-var(--p,0)*var(--p,0)*var(--p,0))*(var(--title)+var(--x)*var(--free)-var(--i)*72px))] lg:translate-y-[calc(var(--fall)*var(--y))]"
                 style={{ "--x": x, "--y": `${y}px`, "--i": i, "--size": size, "--turn": `${turn}deg` }}
               >
                 <button
@@ -177,13 +179,13 @@ export default function RaceDemo({ m, p }: { m: DemoText; p: PlayText }) {
             );
           })}
         </div>
-        <p class="text-sm text-muted-foreground lg:translate-x-[calc((1-var(--p,0))*(var(--title)-290px))] lg:translate-y-[calc((1-var(--p,0))*-330px)]">{p.hint}</p>
+        <p class="text-sm text-muted-foreground lg:translate-x-[calc((1-var(--p,0))*(var(--title)-290px))] lg:translate-y-[calc(var(--fall)*-330px)] lg:opacity-[max(1-var(--p,0)*5,var(--p,0)*16-15)]">{p.hint}</p>
       </div>
 
       <div ref={stage} class="mt-4" style={{ height: `${height * (view?.scale ?? 1)}px` }}>
         <div
           ref={tilt}
-          class={`relative size-full origin-top-left transform-[translate(calc((1-var(--p,0))*6%),0)_rotate(calc((1-var(--p,0))*-3deg))] lg:transform-[translate(calc((1-var(--p,0)*var(--p,0))*45%),calc((1-var(--p,0))*-300px))_rotate(calc((1-var(--p,0))*-5deg))_scale(calc(0.88+var(--p,0)*0.12))] ${
+          class={`relative size-full origin-top-left transform-[translate(calc((1-var(--p,0))*6%),0)_rotate(calc((1-var(--p,0))*-3deg))] lg:transform-[translate(calc((1-var(--p,0)*var(--p,0))*45%),calc(var(--fall)*-300px))_rotate(calc((1-var(--p,0))*-5deg))_scale(calc(0.88+var(--p,0)*0.12))] ${
             view ? "" : "max-lg:opacity-0"
           }`}
         >

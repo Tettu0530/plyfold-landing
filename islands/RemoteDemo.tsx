@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { pressable } from "../components/app.tsx";
 import { Icon } from "../components/icons.tsx";
-import { PhoneFrame, PlyfoldPhone } from "../components/phone.tsx";
+import { PHONE, PhoneFrame, PlyfoldPhone } from "../components/phone.tsx";
 import { PlyfoldWindow, type WindowLayout } from "../components/window.tsx";
 import type { DemoText } from "../lib/demo.ts";
 import type { Messages } from "../lib/i18n.ts";
@@ -157,7 +157,7 @@ export default function RemoteDemo({ m, r }: { m: DemoText; r: Messages["remote"
   const done = allowed && at >= 1;
   const near = (width / v.width) * v.near;
   const far = (width / v.width) * v.far;
-  const held = (width / 416) * v.phone;
+  const held = (width / PHONE.width) * v.phone;
   const box = paneBox(panes.length - 1, panes.length, layout, v.width, v.height);
 
   return (

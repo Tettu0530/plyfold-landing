@@ -63,8 +63,8 @@ const en = {
       { icon: "map", title: "Roadmap", desc: "What comes next", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "Latest release",
-    latestTitle: "0.30.0",
-    latestDesc: "Plyfold Remote: follow and operate your sessions from your phone. Downloads for macOS, Windows and Linux.",
+    latestTitle: "0.31.0",
+    latestDesc: "One phone for several computers, and /clear and /handoff to reset an agent's context. Downloads for macOS, Windows and Linux.",
   },
   hero: {
     badge: "Now on your phone, too",
@@ -94,7 +94,7 @@ const en = {
   remote: {
     title: "Step away. Your sessions come along.",
     body: "An agent asks, your phone answers. Plyfold Remote opens in the phone's browser and reaches your own computer, over your own Tailscale network.",
-    note: "Off until you turn it on. Needs Tailscale on both, and the computer awake.",
+    note: "In beta, and off until you turn it on. Needs Tailscale on both, and the computer awake.",
     tryIt: "Go on, press Allow on the phone.",
     going: "The agent on the computer goes on with its tests.",
     done: "Tests passed. The answer is on the phone, too.",
@@ -213,13 +213,13 @@ const ja: Messages = {
       { icon: "map", title: "ロードマップ", desc: "次に予定しているもの", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新リリース",
-    latestTitle: "0.30.0",
-    latestDesc: "スマホからセッションを見て操作できる、Plyfold Remote が入りました。macOS、Windows、Linux 版をダウンロードできます。",
+    latestTitle: "0.31.0",
+    latestDesc: "1 台のスマホから、複数のパソコンにつなげます。/clear と /handoff で、コンテキストのリセットもできます。macOS、Windows、Linux 版をダウンロードできます。",
   },
   hero: {
     badge: "スマホからも、使えます",
     title: "エージェントは、競わせるほど強い。",
-    lead: "同じ課題を、複数のコーディングエージェントに同時に解かせるデスクトップアプリです。テストに通ったものから、良いものを選んでマージできます。",
+    lead: "同じ課題を、複数のコーディングエージェントに同時に解かせるデスクトップアプリです。テストに通った候補から、良いものを選んでマージできます。",
     download: "macOS 版をダウンロード",
     source: "GitHub でソースを見る",
     note: "MIT ライセンス。Linux はプレビュー版です。",
@@ -239,15 +239,15 @@ const ja: Messages = {
   },
   inbox: {
     title: "どれだけ動かしても、見るのは 1 か所。",
-    body: "許可の確認、質問、エラー、失敗したチェックなど、全セッションの用件が 1 つの受信箱に届きます。いまの画面のまま答えられます。",
+    body: "許可の確認、質問、エラー、失敗したチェックなど、全セッションの用件が「対応待ち」に集まります。いまの画面のまま対応できます。",
   },
   remote: {
     title: "席を立っても、スマホで続きを。",
-    body: "エージェントの確認に、スマホのブラウザから答えられます。つながるのは、自分の Tailscale ネットワークにある自分のパソコンだけです。",
-    note: "既定はオフです。Tailscale がパソコンとスマホの両方に必要です。使うあいだは、パソコンを起動したままにしておきます。",
+    body: "エージェントからの確認に、スマホのブラウザで答えられます。つながるのは、自分の Tailscale ネットワークにあるパソコンだけです。",
+    note: "ベータ版で、最初はオフになっています。パソコンとスマホの両方に Tailscale が必要です。使うあいだは、パソコンを起動したままにしておきます。",
     tryIt: "スマホの「許可」を押してみよう",
     going: "パソコンのエージェントが、テストを始めました",
-    done: "テストに通りました。答えはスマホにも届いています",
+    done: "テストに通りました。返答はスマホにも届いています",
     refused: "断ると、ターンはここで終わります。今回は「許可」を押してみよう",
     scene: "スマホからエージェントに答える",
   },
@@ -255,14 +255,14 @@ const ja: Messages = {
     title: "大仕事は、手分けで。",
     kindsText: [
       "手順が決まっているなら、こちら。エージェントがスクリプトを書いて、多数のセッションを並列に動かします。",
-      "目標だけなら、こちら。計画、タスクの開始、結果の確認まで、オーケストレーターが受け持ちます。",
+      "目標だけ決まっているなら、こちら。計画、タスクの開始、結果の確認まで、オーケストレーターが受け持ちます。",
     ],
     kinds: "ワークフローの種類",
   },
   artifacts: {
     title: "スライドもボードも、会話の隣で。",
     before: "エージェントが",
-    after: "で、スライドやホワイトボードを作ります。できたものは、会話の隣で見て編集できます。保存先は worktree とは別で、セッションごとです。",
+    after: "で、スライドやホワイトボードを作ります。できたものは、会話の隣で見たり編集したりできます。worktree とは別の場所に、セッションごとに保存されます。",
     alt: "スライドのアーティファクトを、それを作ったセッションの隣のペインで開いている",
   },
   plugins: {
@@ -288,7 +288,7 @@ const ja: Messages = {
   features: {
     title: "あれもこれも、同じウィンドウで。",
     items: [
-      { title: "Git の次の一手", body: "コミット、push と PR の作成、競合の解決、失敗したチェックの修正。次の 1 つを、Git のペインが教えます。" },
+      { title: "Git の次の一手", body: "コミット、push と PR の作成、競合の解決、失敗したチェックの修正。次にやることを、Git のペインが 1 つだけ教えます。" },
       { title: "巻き戻しと分岐", body: "過去のメッセージまで、ファイルも一緒に戻せます。返答の直後から分岐もできます。どちらも、元のセッションはそのまま残ります。" },
       { title: "行を選んで頼む", body: "気になる行を、作業フォルダ全体から選べます。まとめて 1 通の依頼にして、エージェントへ。" },
       { title: "Markdown の編集", body: "スラッシュコマンドも、ブロックの並べ替えも使えます。エージェントが同じファイルを変えても、行単位で統合されます。" },
@@ -301,7 +301,7 @@ const ja: Messages = {
     copied: "コピーしました",
     notes: {
       macos: "アプリケーションフォルダに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
-      linux: "プレビュー版です。.deb を入れます。apt がない環境では、代わりに AppImage を入れます。",
+      linux: "プレビュー版です。.deb を入れます（apt がない環境では AppImage）。",
       windows: "PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
     },
     unsignedBefore: "ビルドにはまだ署名がありません。スクリプトで入れれば警告は出ません。",
@@ -361,8 +361,8 @@ const zhCN: Messages = {
       { icon: "map", title: "路线图", desc: "接下来的计划", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新版本",
-    latestTitle: "0.30.0",
-    latestDesc: "新增 Plyfold Remote：用手机查看和操作会话。提供 macOS、Windows 和 Linux 版下载。",
+    latestTitle: "0.31.0",
+    latestDesc: "一部手机可以使用多台电脑，还可以用 /clear 和 /handoff 重置上下文。提供 macOS、Windows 和 Linux 版下载。",
   },
   hero: {
     badge: "现在，手机上也能用",
@@ -392,7 +392,7 @@ const zhCN: Messages = {
   remote: {
     title: "离开座位，用手机接着来。",
     body: "智能体来问，手机就能答。Plyfold Remote 在手机浏览器中打开，只通过你自己的 Tailscale 网络连接到你自己的电脑。",
-    note: "默认关闭。电脑和手机都需要 Tailscale，电脑需要保持唤醒。",
+    note: "测试版，默认关闭。电脑和手机都需要 Tailscale，电脑需要保持唤醒。",
     tryIt: "按一下手机上的“允许”试试",
     going: "电脑上的智能体开始运行测试了",
     done: "测试通过，回答也到了手机上",

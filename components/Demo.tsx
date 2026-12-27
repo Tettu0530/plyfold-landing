@@ -14,12 +14,13 @@ function Phones({ locale }: { locale: Locale }) {
   const m = demoText[locale];
   const names = playText[locale].phones;
   return (
-    <div role="group" aria-label={playText[locale].phonesLabel} tabIndex={0} class="-mx-6 overflow-x-auto px-6 focus-visible:outline-2 sm:-mx-8 sm:px-8">
-      <ul class="flex w-max gap-6 lg:w-full lg:justify-between lg:gap-0">
+    <div role="group" aria-label={playText[locale].phonesLabel} tabIndex={0} class="-mx-6 overflow-x-auto overflow-y-hidden px-6 focus-visible:outline-2 sm:-mx-8 sm:px-8 min-[1100px]:overflow-x-hidden">
+      <ul class="flex w-max gap-6 min-[1100px]:w-full min-[1100px]:justify-between min-[1100px]:gap-0">
         {phoneScreens.map((screen, i) => (
           <li>
-            {/* PHONE, 434 x 906, at 0.768 */}
-            <div role="img" aria-label={names[i]} class="h-[696px] w-[333px]">
+            {/* PHONE, 434 x 906, at 0.768. Cut to that size, with room for the keys at the sides, so
+                that the size before scaling is never something to scroll to */}
+            <div role="img" aria-label={names[i]} class="-mx-[3px] h-[696px] w-[339px] overflow-hidden px-[3px]">
               <PhoneFrame class="origin-top-left scale-[0.768]">
                 <PlyfoldPhone m={m} screen={screen} part={1} />
               </PhoneFrame>

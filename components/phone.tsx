@@ -1,4 +1,4 @@
-// Plyfold on a phone (v0.30), as pictures without state, and the computer's side of pairing. Structure, classes and
+// Plyfold on a phone (v0.30), as pictures without state, and the computer's side of pairing (v0.31). Structure, classes and
 // icons follow apps/desktop/src/remote and components/RemoteSettings.tsx in the Plyfold repo. The phone is always laid
 // out at `width`: scale it with a transform. PhoneFrame draws the hardware around it, and the clock in the space kept at
 // the top.
@@ -485,10 +485,9 @@ export function RemotePairing({ m, theme, class: className = "" }: { m: DemoText
       <div class="flex flex-col gap-5">
         <p class="text-base font-medium">{p.connections}</p>
         <div class="flex items-start gap-6">
-          <div class="flex min-w-0 grow flex-col gap-1">
+          <div class="flex min-w-0 grow items-center gap-2">
             <p class="font-medium">{p.enable}</p>
-            <p class={hint}>{p.enableHint}</p>
-            <p class={hint}>{p.viewOnly}</p>
+            <span class="rounded-sm border px-1.5 text-xs text-muted-foreground">{p.beta}</span>
           </div>
           {toggle(true)}
         </div>

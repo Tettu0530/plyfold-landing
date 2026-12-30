@@ -6,6 +6,8 @@ type Link = { icon: string; title: string; desc: string; href: string };
 
 export interface NavMenuProps {
   label: string;
+  /** The docs: a plain link after the menus */
+  docs: { label: string; desc: string; href: string };
   features: { label: string; items: Link[] };
   agents: {
     label: string;
@@ -119,7 +121,7 @@ export default function NavMenu(props: NavMenuProps) {
               if (!skipFocusOpen.current) open(i);
             }}
             onClick={() => (active === i ? close() : open(i))}
-            class="flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:text-foreground aria-expanded:bg-secondary aria-expanded:text-foreground"
+            class="flex h-8 cursor-pointer items-center gap-1 rounded-full px-2.5 text-sm text-muted-foreground lg:px-3 transition-colors hover:text-foreground aria-expanded:bg-secondary aria-expanded:text-foreground"
           >
             {s.label}
             <span class={`transition-transform duration-200 ${active === i ? "rotate-180" : ""}`}>
@@ -127,6 +129,14 @@ export default function NavMenu(props: NavMenuProps) {
             </span>
           </button>
         ))}
+        <a
+          href={props.docs.href}
+          onMouseEnter={scheduleClose}
+          onFocus={close}
+          class="flex h-8 items-center rounded-full px-2.5 text-sm whitespace-nowrap lg:px-3 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {props.docs.label}
+        </a>
       </nav>
 
       {/* The card. pt-2 is a hover bridge between the triggers and the card. */}

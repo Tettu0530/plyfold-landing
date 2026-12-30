@@ -8,8 +8,9 @@
   "scripts": {
     "css:build": "tailwindcss -i styles/input.css -o styles/tailwind.css --minify",
     "css:watch": "tailwindcss -i styles/input.css -o styles/tailwind.css --watch",
-    "dev": "pnpm css:build && concurrently -k -n css,nowaki -c gray,cyan \"pnpm css:watch\" \"nowaki dev\"",
-    "build": "pnpm css:build && nowaki build --adapter static",
+    "docs:index": "node scripts/docs-index.mts",
+    "dev": "pnpm docs:index && pnpm css:build && concurrently -k -n css,nowaki -c gray,cyan \"pnpm css:watch\" \"nowaki dev\"",
+    "build": "pnpm docs:index --strict && pnpm css:build && nowaki build --adapter static",
     "typecheck": "nowaki typegen && tsc --noEmit",
     "deploy:cf": "pnpm build && cf deploy dist/static",
     "og": "node scripts/og.mts"

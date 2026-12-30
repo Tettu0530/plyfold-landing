@@ -27,6 +27,10 @@ Landing page for Plyfold, built with Nowaki + Tailwind CSS v4, exported as a sta
   the copy of the feature pages and the agents page is in `lib/pages.ts`, and their flows,
   tables, screenshots and the FAQ in `lib/sections.ts`.
   Read the locale with `getLocale()`; link with `<Link>` from `@nowaki-dev/runtime/navigation`.
+- **Docs.** `/docs` comes from `content/docs/<locale>/<slug>.md`: the same slugs, headings and tables in all three
+  locales, in the order set in `lib/docs.ts`. Check facts against the released app's code, since its documents can be
+  behind, and quote on-screen words exactly as in `apps/desktop/src/i18n/`. Links are `/docs/<slug>#<heading>` without
+  a locale; `pnpm docs:index --strict` finds broken ones. Japanese pages go through yomiyasu as doc type `manual`.
 - **Japanese line breaks.** Write the copy with plain spaces: `lib/jaSpacing.ts` keeps particles, counters
   and names from starting a line or splitting. Render headlines with `Title` (or `SectionTitle`), which
   breaks at 、 and 。 first and then between BudouX phrases; add a phrase it splits wrongly to `whole` in

@@ -269,3 +269,120 @@
     transform: translateY(24px);
   }
 }
+
+/* The docs' Markdown (components/Docs.tsx): plain elements, so they are styled here */
+@layer components {
+  .doc {
+    @apply text-[15px] leading-[1.8] wrap-anywhere;
+    color: color-mix(in oklab, var(--foreground) 84%, transparent);
+  }
+  .doc:lang(en) {
+    @apply leading-[1.7];
+  }
+  .doc > * + * {
+    @apply mt-5;
+  }
+  .doc h2 {
+    @apply mt-12 scroll-mt-20 text-[22px] leading-snug font-semibold tracking-[-0.015em] text-foreground;
+  }
+  .doc h3 {
+    @apply mt-9 scroll-mt-20 text-[17px] leading-snug font-semibold text-foreground;
+  }
+  .doc h4 {
+    @apply mt-7 scroll-mt-20 text-[15px] font-semibold text-foreground;
+  }
+  .doc :is(h2, h3, h4) + * {
+    @apply mt-3.5;
+  }
+  .doc :is(h2, h3, h4) .anchor {
+    @apply ml-2 text-muted-foreground opacity-0 transition-opacity focus-visible:opacity-100;
+  }
+  .doc :is(h2, h3, h4) .anchor::after {
+    content: "#";
+  }
+  .doc :is(h2, h3, h4):hover .anchor {
+    @apply opacity-100;
+  }
+  .doc a:not(.anchor) {
+    @apply text-foreground underline decoration-foreground/40 underline-offset-3 transition-colors hover:decoration-foreground;
+  }
+  .doc strong {
+    @apply font-semibold text-foreground;
+  }
+  .doc ul {
+    @apply list-disc pl-5;
+  }
+  .doc ol {
+    @apply list-decimal pl-5;
+  }
+  .doc li + li {
+    @apply mt-1.5;
+  }
+  .doc li > :is(ul, ol, p + p, .code, pre, .doc-table, .callout) {
+    @apply mt-2.5;
+  }
+  .doc li::marker {
+    @apply text-muted-foreground;
+  }
+  .doc :not(pre) > code {
+    @apply rounded-sm bg-secondary px-1 py-px font-mono text-[0.88em] text-foreground;
+  }
+  .doc kbd {
+    @apply rounded-sm border px-1.5 py-px font-sans text-[0.86em] text-foreground;
+  }
+  .doc kbd + kbd {
+    @apply ml-0.5;
+  }
+  .doc .code {
+    @apply relative;
+  }
+  .doc pre {
+    @apply overflow-x-auto rounded-lg border px-4 py-3.5 font-mono text-[13px] leading-relaxed;
+    background: var(--card) !important;
+    overflow-wrap: normal;
+  }
+  .doc .copy {
+    @apply absolute top-2 right-2 cursor-pointer rounded-md border bg-card px-2 py-1 text-xs leading-none text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100;
+  }
+  .doc .code:hover .copy {
+    @apply opacity-100;
+  }
+  @media (hover: none) {
+    .doc .copy {
+      @apply opacity-100;
+    }
+  }
+  .doc .doc-table {
+    @apply block overflow-x-auto rounded-lg border;
+  }
+  .doc table {
+    @apply w-full text-left text-[13.5px] leading-relaxed;
+  }
+  .doc :is(th, td) {
+    @apply min-w-28 px-3.5 py-2.5 align-top;
+  }
+  .doc th {
+    @apply font-medium text-foreground;
+  }
+  .doc tbody tr {
+    @apply border-t;
+  }
+  .doc .callout {
+    @apply rounded-lg border bg-card px-4 py-3.5 text-[14px];
+  }
+  .doc .callout-title {
+    @apply mb-1 text-[13px] font-medium text-foreground;
+  }
+  .doc .callout[data-kind="warning"] .callout-title {
+    @apply text-permission;
+  }
+  .doc .callout > * + :is(p, ul, ol, .code, pre) {
+    @apply mt-2;
+  }
+  .doc img {
+    @apply rounded-lg border;
+  }
+  .doc hr {
+    @apply my-10;
+  }
+}

@@ -94,3 +94,9 @@ export function shareMeta(locale: Locale, key: PageKey, alt: string) {
     twitter: { card: "summary_large_image" as const },
   };
 }
+
+/** The docs share one image: the home page's. */
+export function docMeta(locale: Locale, doc: { title: string; description: string }) {
+  const { openGraph, ...rest } = shareMeta(locale, "home", "Plyfold");
+  return { title: `${doc.title}: Plyfold`, description: doc.description, ...rest, openGraph };
+}

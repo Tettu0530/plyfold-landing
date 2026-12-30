@@ -96,6 +96,7 @@ export default function MobileMenu(props: MobileMenuProps) {
           </Group>
 
           <Group label={props.resources.label}>
+            <Row href={props.docs.href} icon="book" title={props.docs.label} />
             {props.resources.items.map((item) => (
               <Row href={item.href} icon={item.icon as IconName} title={item.title} />
             ))}

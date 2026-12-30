@@ -56,9 +56,9 @@ const en = {
     agentsGuide: "All supported agents",
     resourceItems: [
       { icon: "book", title: "README", desc: "Overview, install and where data lives", href: "https://github.com/Tettu0530/plyfold#readme" },
-      { icon: "fileText", title: "Agents and profiles", desc: "Built-in agents, keys and logins", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "Workflows", desc: "How a workflow runs, and its script API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
-      { icon: "puzzle", title: "Plugin guide", desc: "Write a plugin, with a reference", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
+      { icon: "fileText", title: "Agents and profiles", desc: "Built-in agents, keys and logins", href: "/docs/agents/overview" },
+      { icon: "workflow", title: "Workflows", desc: "How a workflow runs, and its script API", href: "/docs/workflows/overview" },
+      { icon: "puzzle", title: "Plugin guide", desc: "Write a plugin, with a reference", href: "/docs/plugins/first" },
       { icon: "history", title: "Changelog", desc: "What shipped in each release", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "Roadmap", desc: "What comes next", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
@@ -208,9 +208,9 @@ const ja: Messages = {
     agentsGuide: "対応エージェントの一覧",
     resourceItems: [
       { icon: "book", title: "README", desc: "概要、インストール、データの保存場所", href: "https://github.com/Tettu0530/plyfold/blob/main/README.ja.md" },
-      { icon: "fileText", title: "エージェントとプロファイル", desc: "組み込みのエージェント、キーとログイン", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "ワークフロー", desc: "ワークフローの動き方とスクリプト API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
-      { icon: "puzzle", title: "プラグインの作り方", desc: "書き方とリファレンス（英語）", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
+      { icon: "fileText", title: "エージェントとプロファイル", desc: "組み込みのエージェント、キーとログイン", href: "/ja/docs/agents/overview" },
+      { icon: "workflow", title: "ワークフロー", desc: "ワークフローの動き方とスクリプト API", href: "/ja/docs/workflows/overview" },
+      { icon: "puzzle", title: "プラグインの作り方", desc: "書き方とリファレンス", href: "/ja/docs/plugins/first" },
       { icon: "history", title: "変更履歴", desc: "各リリースで入ったもの", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "ロードマップ", desc: "次に予定しているもの", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
@@ -358,9 +358,9 @@ const zhCN: Messages = {
     agentsGuide: "全部支持的智能体",
     resourceItems: [
       { icon: "book", title: "README", desc: "概览、安装和数据存放位置", href: "https://github.com/Tettu0530/plyfold/blob/main/README.zh-CN.md" },
-      { icon: "fileText", title: "智能体和配置文件", desc: "内置智能体、密钥和登录", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/agents.md" },
-      { icon: "workflow", title: "工作流", desc: "工作流的运行方式和脚本 API", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/workflows.md" },
-      { icon: "puzzle", title: "插件编写指南", desc: "写法与参考（英文）", href: "https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md" },
+      { icon: "fileText", title: "智能体和配置文件", desc: "内置智能体、密钥和登录", href: "/zh-CN/docs/agents/overview" },
+      { icon: "workflow", title: "工作流", desc: "工作流的运行方式和脚本 API", href: "/zh-CN/docs/workflows/overview" },
+      { icon: "puzzle", title: "插件编写指南", desc: "写法与参考", href: "/zh-CN/docs/plugins/first" },
       { icon: "history", title: "更新日志", desc: "每个版本带来的内容", href: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md" },
       { icon: "map", title: "路线图", desc: "接下来的计划", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
@@ -489,6 +489,7 @@ export function t(locale: string | undefined | null): Messages {
 
 export const links = {
   repo: "https://github.com/Tettu0530/plyfold",
+  site: "https://github.com/Tettu0530/plyfold-landing",
   releases: "https://github.com/Tettu0530/plyfold/releases",
   changelog: "https://github.com/Tettu0530/plyfold/blob/main/CHANGELOG.md",
   roadmap: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md",

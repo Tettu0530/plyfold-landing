@@ -18,6 +18,7 @@ pnpm build       # static export → dist/static
 pnpm deploy:cf   # build, then upload dist/static to the plyfold-landing Worker (Ungrange account)
 pnpm og          # remake the Open Graph images in public/og/ (commit them)
 pnpm typecheck   # route types + tsc
+pnpm docs:index  # rebuild the docs index and check its links (dev and build run it too; build stops on a problem)
 ```
 
 `pnpm dev` and `pnpm build` compile `styles/input.css` to `styles/tailwind.css` first. That file is generated and not committed.
@@ -29,6 +30,7 @@ routes/index.tsx     the home page: header, hero, then one section component per
 routes/features/     one page per feature (/features/<slug>), from lib/pages.ts
 routes/agents.tsx    the supported agents, one section each (/agents#<agent>)
 routes/faq.tsx       short answers (/faq)
+routes/docs/         the documentation (/docs/<slug>), from the Markdown in content/docs/
 routes/_layout.tsx   global CSS, favicon, Open Graph defaults
 components/          server components (zero client JS): sections, icons, ui recipes
 islands/             the code that ships JS: InstallCommand, NavMenu (mega menu), MobileMenu, and the live
@@ -44,6 +46,9 @@ lib/usePlayback.ts   the demos' clock: plays on screen only, and not with Reduce
 lib/i18n.ts          locales, copy for en / ja / zh-CN, links, install commands
 lib/pages.ts         copy for the feature pages and the agents page
 lib/sections.ts      flows, tables and screenshots on the feature pages, and the FAQ
+content/docs/<locale>/  the documentation, one Markdown file per page, the same slugs in en, ja and zh-CN
+lib/docs.ts          the order and groups of the docs pages; docsLoad.ts reads them
+scripts/docs-index.mts  makes the docs index and search data, and checks links (pnpm docs:index)
 lib/seo.ts           meta descriptions and Open Graph settings per page
 scripts/og.mts       makes the Open Graph images (pnpm og)
 public/og/           the Open Graph images, one per page and locale
@@ -56,7 +61,7 @@ nowaki.config.mjs    site URL, i18n, fonts (Geist, Geist Mono)
 
 ## Locales
 
-`en` is served at `/`, `ja` at `/ja`, and `zh-CN` at `/zh-CN`. Strings live in `lib/i18n.ts`, `lib/pages.ts` and `lib/sections.ts`.
+`en` is served at `/`, `ja` at `/ja`, and `zh-CN` at `/zh-CN`. Strings live in `lib/i18n.ts`, `lib/pages.ts` and `lib/sections.ts`; the documentation is in `content/docs/<locale>/`.
 
 ## Content and design
 

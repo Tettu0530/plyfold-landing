@@ -5,6 +5,7 @@ import MobileMenu from "../islands/MobileMenu.tsx";
 import { links, localeLabels, locales, pathFor, t, type Locale } from "../lib/i18n.ts";
 import { featurePages, featureSlugs } from "../lib/pages.ts";
 import { faqs } from "../lib/sections.ts";
+import { docsText } from "../lib/docs.ts";
 
 /** `path` is the current page's route path ("/", "/agents"), for the language links. */
 export function Header({ locale, path = "/" }: { locale: Locale; path?: string }) {
@@ -16,6 +17,7 @@ export function Header({ locale, path = "/" }: { locale: Locale; path?: string }
   });
   const nav: NavMenuProps = {
     label: m.sections,
+    docs: { label: docsText[locale].name, desc: docsText[locale].lead, href: pathFor("/docs", locale) },
     features: { label: menu.features, items: features },
     agents: {
       label: menu.agents,
@@ -71,7 +73,7 @@ function LanguageMenu({ locale, label, path }: { locale: Locale; label: string; 
         class="flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground group-open:bg-secondary group-open:text-foreground [&::-webkit-details-marker]:hidden"
       >
         <Icon name="globe" />
-        <span class="hidden sm:inline">{localeLabels[locale]}</span>
+        <span class="hidden sm:inline md:hidden lg:inline">{localeLabels[locale]}</span>
       </summary>
       <ul class="absolute right-0 mt-1 min-w-36 rounded-lg border bg-card p-1 text-[13px] shadow-lg">
         {locales.map((code) => (

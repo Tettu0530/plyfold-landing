@@ -83,7 +83,6 @@ function heroWorld(w) {
   w.infos['s-hb'].live = { started_at_ms: T(8), elapsed_ms: 8 * MIN, ttft_ms: 2300, streamed_chars: 3100, est_tokens_per_sec: 54 };
 }
 const pair = { kind: 'split', axis: 'row', sizes: [0.5, 0.5], children: [{ kind: 'leaf', slot: 0 }, { kind: 'leaf', slot: 1 }] };
-const restore = () => ({ mock: { get_settings: { settings: { ...require('./data.cjs').settings, restore_panes: true }, config_path: '', state_dir: '' } } });
 
 function sideWorld(w) {
   const T = (m) => now - m * MIN;
@@ -115,7 +114,7 @@ module.exports = {
     run: async (page) => {
       if (!OA_VIEW) throw new Error('open-artifact needs OA_VIEW, the deck URL that deck.cjs prints');
       await page.getByText('Slides for the forecast cache rollout').first().click(); await page.waitForTimeout(900);
-      await page.evaluate(async (url) => { const m = await import('/src/state/store.ts'); const s = m.useStore.getState(); const slot = s.splitPane(s.focusedPane, 'right', null); s.openArtifact(url + '#slide-~problem', 'app:artifacts', slot); const L = m.useStore.getState().layout; if (L && L.kind === 'split') m.useStore.setState({ layout: { ...L, sizes: [0.36, 0.64] } }); }, OA_VIEW);
+      await page.evaluate(async (url) => { const m = await import('/src/state/store.ts'); const s = m.useStore.getState(); const slot = s.splitPane(s.focusedPane, 'right', null); s.openArtifact(url + '#slide-~problem', 'app:artifacts', slot); const L = m.useStore.getState().layout; if (L && L.kind === 'split') m.useStore.setState({ layout: { ...L, sizes: [0.345, 0.655] } }); }, OA_VIEW);
       await page.waitForTimeout(4500);
       // The deck opens with its properties beside it: close them, for a larger slide
       await page.frames().find((f) => f.url().includes('/slides/')).getByLabel('Properties').first().click();
@@ -126,7 +125,6 @@ module.exports = {
     size: { width: 1280, height: 676 },
     prepare: heroWorld,
     init: () => `localStorage.setItem('plyfold.layout', ${JSON.stringify(JSON.stringify({ layout: pair, panes: ['s-ha', 's-hb'], paneTabs: {}, focusedPane: 0, sidebarOpen: true, sidebarWidth: 240 }))});`,
-    extra: restore,
     run: async (page) => { await page.waitForTimeout(1500); },
   },
   'side-chat': {
@@ -141,7 +139,7 @@ module.exports = {
   },
   'compare-candidates': {
     prepare: world,
-    extra: () => ({ mock: { get_settings: { settings: { ...require('./data.cjs').settings, restore_panes: true }, config_path: '', state_dir: '' } }, fns: { candidate_evidence: `({ id }) => (${JSON.stringify({ 's-tag1': evidence('s-tag1'), 's-tag2': evidence('s-tag2') })})[id]`, comparison_revision: `({ id }) => 'rev-' + id` } }),
+    extra: () => ({ fns: { candidate_evidence: `({ id }) => (${JSON.stringify({ 's-tag1': evidence('s-tag1'), 's-tag2': evidence('s-tag2') })})[id]`, comparison_revision: `({ id }) => 'rev-' + id` } }),
     size: { width: 1280, height: 871 },
     init: () => `localStorage.setItem('plyfold.verdicts', JSON.stringify({ 'g-tags': 's-verdict' })); localStorage.setItem('plyfold.comparisonSummaries', JSON.stringify({ 'g-tags': { session_id: 's-summary', candidates: [
       { session_id: 's-tag1', profile: 'claude-work', branch: 'plyfold/s-tag1', diff: 'full', failed: false, has_checks: true },

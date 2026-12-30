@@ -1,18 +1,18 @@
 import type { ComponentChildren } from "preact";
-import { Changes, Keys, Segmented } from "./app.tsx";
+import { Changes, Composer, Keys, Segmented } from "./app.tsx";
 import { Icon, type IconName } from "./icons.tsx";
 import { Band, SectionTitle } from "./ui.tsx";
 import { demoText, fill, type DemoText } from "../lib/demo.ts";
 import { pathFor, t, type Locale } from "../lib/i18n.ts";
 
 // The page each item links to, in the order of the items in lib/i18n.ts.
-const pages = ["git-and-diffs", "sessions", "built-in-tools", "built-in-tools"];
+const pages = ["git-and-diffs", "sessions", "built-in-tools", "built-in-tools", "sessions", "sessions"];
 
-/** Four features in hairline cells, each with a small piece of the app. No client JS. */
+/** Features in hairline cells, each with a small piece of the app. No client JS. */
 export function Features({ locale }: { locale: Locale }) {
   const m = t(locale).features;
   const d = demoText[locale];
-  const pictures = [<Git m={d} />, <Rewind m={d} />, <Lines m={d} />, <Editor m={d} />];
+  const pictures = [<Git m={d} />, <Rewind m={d} />, <Lines m={d} />, <Editor m={d} />, <GithubPicker m={d} />, <QuoteReply m={d} />];
   return (
     <Band id="features" flush>
       <SectionTitle class="max-w-[720px] px-6 pt-24 pb-14 sm:px-8 sm:pt-30">{m.title}</SectionTitle>
@@ -148,8 +148,9 @@ function Rewind({ m }: { m: DemoText }) {
         <p class="rounded-[10px] bg-muted px-3 py-1.5 leading-relaxed">{m.prTitleText}</p>
         <div class="mt-1 flex">
           <MessageButton icon="copy" />
+          <MessageButton icon="reply" />
           <MessageButton icon="history" on />
-          <MessageButton icon="penLine" />
+          <MessageButton icon="pencil" />
           <MessageButton icon="rotate" />
         </div>
         <div class="nested-surface-1.5 mt-1 flex w-64 flex-col gap-1 border bg-popover shadow-md">
@@ -167,6 +168,8 @@ function Rewind({ m }: { m: DemoText }) {
       <p class="mt-3 line-clamp-2 leading-[1.7]">{m.claudeSay}</p>
       <div class="mt-1 flex">
         <MessageButton icon="copy" />
+        <MessageButton icon="reply" />
+        <MessageButton icon="questionMessage" />
         <MessageButton icon="gitFork" />
       </div>
     </div>
@@ -251,6 +254,66 @@ function Editor({ m }: { m: DemoText }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Starting from GitHub: a repository's issues, with one about to be chosen (pane/GithubPicker.tsx). */
+function GithubPicker({ m }: { m: DemoText }) {
+  const kinds: [IconName, string][] = [
+    ["circleDot", m.issues],
+    ["pullRequest", m.pulls],
+    ["gitBranch", m.branches],
+  ];
+  return (
+    <div class="nested-surface-1.5 flex flex-col gap-1.5 border bg-popover text-xs shadow-md">
+      <div class="flex min-h-7 items-center gap-1">
+        <span class="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
+          <Icon name="chevronLeft" size={14} />
+        </span>
+        <span class="min-w-0 truncate px-1 font-mono">octo/weather-board</span>
+      </div>
+      <div class="flex flex-wrap gap-1">
+        {kinds.map(([icon, label], i) => (
+          <span class={`flex h-7 items-center gap-1.5 rounded-md px-2 whitespace-nowrap ${i === 0 ? "bg-accent" : "text-muted-foreground"}`}>
+            <Icon name={icon} size={14} />
+            {label}
+          </span>
+        ))}
+      </div>
+      <span class="flex h-8 items-center gap-2 rounded-md border border-ring px-2 text-muted-foreground">
+        <Icon name="search" size={14} />
+        {m.searchIssues}
+      </span>
+      <ul>
+        {m.issueTitles.map((title, i) => (
+          <li class={`flex h-8 min-w-0 items-center gap-2 rounded-md px-2 ${i === 0 ? "bg-accent" : ""}`}>
+            <Icon name="circleDot" size={14} class="text-muted-foreground" />
+            <span class="shrink-0 font-mono text-muted-foreground">#{[482, 479, 471][i]}</span>
+            <span class="min-w-0 truncate">{title}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** A sentence picked in the conversation, and the message box replying to it (pane/Transcript.tsx, pane/QuoteCard.tsx). */
+function QuoteReply({ m }: { m: DemoText }) {
+  const [, picked, rest] = m.codexSay.match(/^([^.。]+[.。])(.*)$/)!;
+  return (
+    <div class="@container flex flex-col gap-5">
+      <div class="px-3">
+        <span class="mb-1.5 ml-20 flex h-7 w-fit items-center gap-1.5 rounded-md border bg-popover px-2 text-xs shadow-md">
+          <Icon name="reply" size={14} />
+          {m.reply}
+        </span>
+        <p class="leading-[1.7]">
+          <span class="bg-foreground/20 box-decoration-clone py-0.5">{picked}</span>
+          {rest}
+        </p>
+      </div>
+      <Composer m={m} agent="codex" context={19} quote={picked} />
     </div>
   );
 }

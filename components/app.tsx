@@ -1,5 +1,5 @@
 // Plyfold's own window, rebuilt from its source for the live demos. Structure, classes and icons follow
-// apps/desktop/src/components in the Plyfold repo (v0.29: Rail, Sidebar, ViewTabs, StatusBar, pane/*); React and Radix parts became plain HTML.
+// apps/desktop/src/components in the Plyfold repo (v0.33: Rail, Sidebar, ViewTabs, StatusBar, pane/*); React and Radix parts became plain HTML.
 import type { ComponentChildren } from "preact";
 import { Icon, PlyfoldMark, type IconName } from "./icons.tsx";
 import { fill, type DemoText } from "../lib/demo.ts";
@@ -68,7 +68,7 @@ export function Keys({ keys, class: className = "" }: { keys: (IconName | { text
 export function Segmented({ options, value, label, onPick }: { options: string[]; value: number; label?: string; onPick?: (i: number) => void }) {
   const item = (on: boolean) => `flex h-[22px] min-w-[26px] items-center justify-center rounded-md px-1.5 text-xs whitespace-nowrap sm:px-2 ${on ? "bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,.4)]" : "text-muted-foreground"}`;
   return (
-    <div role={onPick && "group"} aria-label={label} class="flex w-fit max-w-full rounded-[10px] bg-muted p-0.5">
+    <div role={onPick && "group"} aria-label={label} class="flex w-fit max-w-full flex-wrap rounded-[10px] bg-muted p-0.5">
       {options.map((name, i) =>
         onPick ? (
           <button type="button" aria-pressed={i === value} onClick={() => onPick(i)} class={`${item(i === value)} hover:text-foreground ${pressable}`}>
@@ -136,17 +136,20 @@ export function ViewTab({ current, class: className = "", children }: { current?
   );
 }
 
-/** The icons down the left edge. */
+/** The icons down the left edge: Home, search, history, repositories, Plyfold Remote, extensions. Home is where the panes are. */
 export function Rail({ class: className = "" }: { class?: string }) {
-  const item = (name: IconName) => (
-    <span class="flex size-8 shrink-0 items-center justify-center text-muted-foreground">
+  const item = (name: IconName, on = false) => (
+    <span class={`flex size-8 shrink-0 items-center justify-center rounded-lg ${on ? "bg-accent text-foreground" : "text-muted-foreground"}`}>
       <Icon name={name} />
     </span>
   );
   return (
     <div class={`w-11 shrink-0 flex-col items-center gap-1 border-r bg-card py-1.5 ${className || "flex"}`}>
+      {item("house", true)}
       {item("search")}
       {item("history")}
+      {item("folderGit2")}
+      {item("monitorSmartphone")}
       {item("puzzle")}
       <span class="grow" />
       {item("trash")}
@@ -261,13 +264,14 @@ export function Sidebar({ m, groups }: { m: DemoText; groups: { name: string; se
 
 // ---- Panes ----
 
-/** A pane's tab strip with one open tab. `actions` are a session's: diff, comparison, side panel, menu. */
-export function PaneTabs({ title, agent, status, focused, actions }: { title: string; agent?: AgentKey; status?: Status; focused?: boolean; actions?: ComponentChildren }) {
+/** A pane's tab strip with one open tab. `icon` stands for what is no session. `actions` are a session's: diff, comparison, side panel, menu. */
+export function PaneTabs({ title, agent, icon, status, focused, actions }: { title: string; agent?: AgentKey; icon?: IconName; status?: Status; focused?: boolean; actions?: ComponentChildren }) {
   return (
     <div class={`pane-tab-strip ${focused ? "bg-[color-mix(in_srgb,var(--accent)_45%,var(--card))]" : ""}`}>
       <div class="pane-tab">
         <span class="pane-tab-label max-w-40">
           {agent && <Logo agent={agent} />}
+          {icon && <Icon name={icon} size={14} class="text-muted-foreground" />}
           {status && <StatusIcon status={status} />}
           <span class="truncate">{title}</span>
         </span>
@@ -295,11 +299,20 @@ export function PaneAction({ icon, size = 14, on, children }: { icon: IconName; 
   );
 }
 
-/** The message box, with the mode, context and model inside its frame. Its pane needs `@container`. `children` replace the hint. */
-export function Composer({ m, agent, working = false, context, hint, children }: { m: DemoText; agent: AgentKey | "antigravity"; working?: boolean; context: number; hint?: string; children?: ComponentChildren }) {
+/** The message box, with the mode, context and model inside its frame. Its pane needs `@container`. `quote` is what is being replied to; `children` replace the hint. */
+export function Composer({ m, agent, working = false, context, hint, quote, children }: { m: DemoText; agent: AgentKey | "antigravity"; working?: boolean; context: number; hint?: string; quote?: string; children?: ComponentChildren }) {
   return (
     <div class="shrink-0 px-3 pb-1.5">
       <div class="nested-surface-1.5 flex flex-col gap-1 border border-input bg-card">
+        {quote && (
+          <span class="m-0.5 flex items-start gap-2 rounded-md bg-muted px-2.5 py-1.5">
+            <Icon name="reply" size={14} class="mt-0.5 text-muted-foreground" />
+            <span class="line-clamp-3 grow text-xs leading-relaxed text-muted-foreground">{quote}</span>
+            <span class="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
+              <Icon name="x" size={12} />
+            </span>
+          </span>
+        )}
         {children ? <span class="px-1.5 pt-0.5 text-sm leading-7">{children}</span> : <span class="truncate px-1.5 pt-0.5 text-sm leading-7 text-muted-foreground">{hint ?? (working ? m.followUp : m.message)}</span>}
         <div class="flex min-w-0 items-center gap-1 text-xs">
           <span class="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
@@ -350,8 +363,16 @@ export function ToolGroup({ summary, running, added, aside }: { summary: string;
   );
 }
 
-/** A profile's chip on a workflow's rows; narrow cards keep the logo only. */
-export function ProfileChip({ agent }: { agent: AgentKey }) {
+/** A profile's chip on a workflow's rows; narrow cards keep the logo only. `bare`, on the map of a plan, is the logo and the name. */
+export function ProfileChip({ agent, bare }: { agent: AgentKey; bare?: boolean }) {
+  if (bare) {
+    return (
+      <span class="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+        <Logo agent={agent} size={12} />
+        <span class="max-w-28 truncate">{profileOf[agent]}</span>
+      </span>
+    );
+  }
   return (
     <span class="flex shrink-0 items-center gap-1.5 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
       <Logo agent={agent} size={12} />

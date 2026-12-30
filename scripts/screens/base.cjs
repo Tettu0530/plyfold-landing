@@ -1,13 +1,17 @@
 // Opens Plyfold's frontend in Chromium at 2x with the Tauri IPC replaced by window.__MOCK__ (see mock.cjs), and draws
 // the macOS window buttons in.
 const { chromium } = require('playwright');
-exports.launch = async function (mockSource, { width = 1200, height = 780 } = {}) {
+exports.launch = () =>
   // PLAYWRIGHT_CHANNEL=chrome uses the installed Chrome when Playwright's own Chromium is missing
   // Without site isolation off, Chrome draws a cross-origin iframe (the artifact) at 1x in a 2x screenshot
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL, args: ['--disable-site-isolation-trials', '--disable-features=IsolateOrigins,site-per-process'] });
+  chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL, args: ['--disable-site-isolation-trials', '--disable-features=IsolateOrigins,site-per-process'] });
+// Each scene gets a page (and so a localStorage) of its own in the one browser
+exports.open = async function (browser, name, mockSource, { width = 1200, height = 780 } = {}) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
-  page.on('console', m => { if (['error','warning'].includes(m.type())) console.log('[console]', m.type(), m.text().slice(0, 300)); });
-  page.on('pageerror', e => console.log('[pageerror]', e.message, (e.stack||'').split('\n').slice(1,4).join(' | ')));
+  // A scene that no longer fits the UI fails soon
+  page.setDefaultTimeout(5000);
+  page.on('console', m => { if (['error','warning'].includes(m.type())) console.log(`[${name}] console`, m.type(), m.text().slice(0, 300)); });
+  page.on('pageerror', e => console.log(`[${name}] page error`, e.message, (e.stack||'').split('\n').slice(1,4).join(' | ')));
   await page.addInitScript({ content: `
     (() => {
       const callbacks = new Map(); let next = 1;
@@ -22,7 +26,7 @@ exports.launch = async function (mockSource, { width = 1200, height = 780 } = {}
           if (cmd === 'plugin:event|listen') { (listeners[args.event] ||= []).push(args.handler); return args.handler; }
           if (cmd === 'plugin:event|unlisten') return null;
           const h = window.__MOCK__ && window.__MOCK__[cmd];
-          window.__MOCK_LOG__.push(cmd + (h ? '' : ' (unhandled)'));
+          window.__MOCK_LOG__.push(cmd + (h !== undefined ? '' : ' (unhandled)'));
           if (typeof h === 'function') return h(args || {});
           if (h !== undefined) return JSON.parse(JSON.stringify(h));
           return null;
@@ -39,5 +43,5 @@ exports.launch = async function (mockSource, { width = 1200, height = 780 } = {}
     for (const c of ['#ff5f57', '#febc2e', '#28c840']) { const d = document.createElement('span'); d.style.cssText = 'width:12px;height:12px;border-radius:50%;background:' + c + ';box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.25)'; box.appendChild(d); }
     document.body.appendChild(box);
   });` });
-  return { browser, page };
+  return page;
 };

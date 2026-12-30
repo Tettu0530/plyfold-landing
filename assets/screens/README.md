@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken from Plyfold 0.30.0's real frontend by `scripts/screens/` (see its README), with the Tauri IPC replaced by mock
+Taken from Plyfold 0.33.0's real frontend by `scripts/screens/` (see its README), with the Tauri IPC replaced by mock
 data. The repositories (weather-board, forecast-api), sessions and keys are made up. The browser pane's content is an
 iframe standing in for the native webview, and the window buttons are drawn in.
 

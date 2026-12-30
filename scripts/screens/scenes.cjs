@@ -41,8 +41,8 @@ const gitMock = {
     branches: [{ name: 'plyfold/cache-forecast', sha: sha(0), remote: false }, { name: 'origin/plyfold/cache-forecast', sha: sha(0), remote: true }, { name: 'main', sha: sha(3), remote: false }, { name: 'origin/main', sha: sha(3), remote: true }],
     tags: [{ name: 'v0.4.0', sha: sha(4) }],
     commits: commits.map(([subject, author, h], i) => ({ sha: sha(i), short_sha: sha(i).slice(0, 7), parents: i < commits.length - 1 ? [sha(i + 1)] : [], author, time: Math.round((now - h * H) / 1000), subject })) },
-  pull_request: { number: 42, url: 'https://github.com/demo/weather-board/pull/42', title: 'Cache forecast responses for 10 minutes', state: 'OPEN', draft: false, review: 'APPROVED', checks: { passed: 5, failed: 0, pending: 1 } },
-  worktree_status: { dirty: false, commits: 3, target: 'main', merged: false, on_session_branch: true },
+  pull_request: { number: 42, url: 'https://github.com/demo/weather-board/pull/42', title: 'Cache forecast responses for 10 minutes', state: 'OPEN', draft: false, review: 'APPROVED', checks: { passed: 5, failed: 0, pending: 1 }, failing: [] },
+  worktree_status: { dirty: false, commits: 3, target: 'main', checked_out: 'main', merged: false, on_session_branch: true },
   branch_status: [{ plugin: 'ci-status', state: 'pass', label: 'CI: 6 checks passed', url: 'https://github.com/demo/weather-board/actions' }],
   diff_branches: ['main', [{ name: 'main', sha: sha(3), remote: false }]],
 };
@@ -69,7 +69,7 @@ const profMock = () => ({
   mock: { usage_summary: usage },
   fns: {
     profile_detail: `({ name }) => (${JSON.stringify(details)})[name]`,
-    check_profile: `({ name }) => ({ ok: true, first_text_ms: 1840, total_ms: 3120, reply: 'OK', reported_model: 'claude-opus-5-5', configured_model: 'claude-opus-5-5', error: null, at: Date.now() - 20000 })`,
+    check_profile: `({ name }) => ({ ok: true, first_text_ms: 1840, total_ms: 3120, reply: 'OK', reported_model: 'claude-opus-5-5', configured_model: 'claude-opus-5-5', error: null, at: Math.round(Date.now() / 1000) - 20 })`,
     profile_quota: `({ profile }) => (${JSON.stringify(quota)})[profile] || { status: 'unsupported', plan: null, windows: [] }`,
   },
 });
@@ -78,7 +78,7 @@ module.exports.profiles = {
   run: async (page) => {
     await page.evaluate(async () => { const m = await import('/src/state/store.ts'); m.useStore.getState().openProfiles(); });
     await page.waitForTimeout(1200);
-    await page.locator('[data-profiles-view]').getByText('claude-work', { exact: true }).first().click();
+    await page.getByRole('listbox').getByText('claude-work', { exact: true }).click();
     await page.waitForTimeout(1000);
     await page.getByRole('button', { name: 'Test', exact: true }).click();
     await page.waitForTimeout(800);
@@ -89,6 +89,8 @@ module.exports.profiles = {
 };
 
 const browserFns = {
+  browser_close: `({ label }) => { document.getElementById('bv-' + label)?.remove(); return null; }`,
+  browser_reload: `() => null`,
   browser_open: `({ label, url, rect }) => { let f = document.getElementById('bv-' + label); if (!f) { f = document.createElement('iframe'); f.id = 'bv-' + label; f.style.cssText = 'position:fixed;border:0;z-index:50;background:#fff'; document.body.appendChild(f); } f.src = url; Object.assign(f.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: rect.height + 'px' }); setTimeout(() => { window.__emit('browser', { label, kind: 'loaded', url, title: null }); window.__emit('browser', { label, kind: 'title', url, title: 'Weather board' }); }, 300); return null; }`,
   browser_bounds: `({ label, rect }) => { const f = document.getElementById('bv-' + label); if (f) Object.assign(f.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: rect.height + 'px' }); return null; }`,
   browser_show: `({ label, visible }) => { const f = document.getElementById('bv-' + label); if (f) f.style.display = visible ? '' : 'none'; return null; }`,
@@ -111,7 +113,6 @@ const permEvent = { type: 'permission_requested', session_id: 's-units', permiss
 module.exports.panes = {
   size: { width: 1280, height: 820 },
   init: () => `localStorage.setItem('plyfold.layout', ${JSON.stringify(JSON.stringify({ layout: quad, panes: ['s-hourly', 's-units', 's-cache', 's-vite'], paneTabs: {}, focusedPane: 0, sidebarOpen: true, sidebarWidth: 240 }))});`,
-  extra: () => ({ mock: { get_settings: { settings: { ...require('./data.cjs').settings, restore_panes: true }, config_path: '', state_dir: '' } } }),
   run: async (page) => {
     await page.waitForTimeout(1500);
     await page.evaluate((e) => window.__emit('engine', e), permEvent);

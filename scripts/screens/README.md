@@ -24,7 +24,7 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
 
    ```sh
    mkdir -p /tmp/plyfold-shots && cd /tmp/plyfold-shots
-   git -C ~/projects/plyfold archive v0.30.0 apps/desktop | tar -x
+   git -C ~/projects/plyfold archive v0.33.0 apps/desktop | tar -x
    cd apps/desktop && npm ci && npx vite --port 1430 --strictPort
    ```
 
@@ -45,9 +45,13 @@ The frontend runs in Chromium at 2x, with the Tauri IPC replaced by mock data (`
    node scripts/screens/shoot.cjs panes composer
    ```
 
-   `PLYFOLD_URL` points at another frontend address (default `http://localhost:1430`).
+   `PLYFOLD_URL` points at another frontend address (default `http://localhost:1430`). `SCREENS_OUT=<folder>` writes
+   the images there instead of over the present ones, to look at them first. Three scenes are taken at a time, as pages
+   of one browser.
 
-4. Look at each image, then run `pnpm og`: the share images use these screenshots.
+4. Look at each image, copy it to `assets/` if it went elsewhere, then run `pnpm og`: the share images use these
+   screenshots.
 
 When a release changes the UI, a scene may click the wrong place or a command may need a new answer. `base.cjs`
-prints page errors, and commands the mock does not answer return null.
+prints page errors. Commands the mock does not answer return null, and `shoot.cjs` lists them as "unanswered": give them
+an answer of the shape in Plyfold's `apps/desktop/src/lib/api.ts` and `types.ts`.

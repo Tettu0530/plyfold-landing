@@ -23,7 +23,7 @@ export default function InboxDemo({ m }: { m: DemoText }) {
     { id: "permission", session: m.other[1]!, status: "awaiting", icon: "shield", color: "text-permission", text: "npm install date-fns", age: m.now, choices: [m.allowOnce, m.allowAlways, m.deny] },
     { id: "question", session: m.other[0]!, status: "awaiting", icon: "question", color: "text-permission", text: m.question, age: ago(3), choices: m.answers },
     { id: "workflow", group: { icon: "network", title: m.wfTitle }, session: m.other[0]!, status: "working", icon: "network", color: "text-permission", text: fill(m.wfAsk, { t: m.wfTitle }), age: ago(4), choices: [m.allow, m.deny] },
-    { id: "check", group: { icon: "columns3", title: m.title }, session: m.title, status: "idle", icon: "circleX", color: "text-error", text: m.checksFailed, age: ago(9), choices: [m.markRead] },
+    { id: "check", group: { icon: "columns", title: m.title }, session: m.title, status: "idle", icon: "circleX", color: "text-error", text: m.checksFailed, age: ago(9), choices: [m.markRead] },
   ];
   const [gone, setGone] = useState<string[]>([]);
   const list = useRef<HTMLDivElement>(null);
@@ -66,7 +66,7 @@ export default function InboxDemo({ m }: { m: DemoText }) {
                     <div class="flex flex-col rounded-md focus-within:bg-accent/60 hover:bg-accent/60">
                       <div class="flex min-w-0 items-start gap-2 px-2 py-1">
                         <Icon name={item.icon} size={14} class={`mt-0.5 ${item.color}`} />
-                        <span class="min-w-0 grow">{item.text}</span>
+                        <span class="min-w-0 grow truncate">{item.text}</span>
                         <span class="shrink-0 font-mono text-xs leading-5 text-muted-foreground">{item.age}</span>
                       </div>
                       <div class="flex flex-wrap gap-1 pb-1 pl-7.5">

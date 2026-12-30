@@ -18,15 +18,15 @@ module.exports = function mockSource(w, extra = {}) {
       list_profiles: D.d.profiles,
       list_sessions: D.sessions,
       list_repos: repos.map(path => ({ path, settings: repoSettings(path) })),
-      list_tasks: [], waiting_mail: [], mail_asks: [], set_ui_lang: null, set_attention_badge: null, 'plugin:webview|set_webview_zoom': null, branch_status: [], scheduled_resumes: [], take_opened_packages: [], list_plugins: [], list_providers: [], shared_mcp: [],
+      list_tasks: [], waiting_mail: [], mail_asks: [], set_ui_lang: null, set_attention_badge: null, 'plugin:webview|set_webview_zoom': null, branch_status: [], scheduled_resumes: [], take_opened_packages: [], list_plugins: [], list_providers: [], ultra_runs: [], link_list: [], link_found: [], link_follow: null, remote_waiting: [], comparison_history: { records: [], repositories: [], profiles: [], has_more: false }, untrusted_repo: null, registry_agents: [], registry_plugins: [], diff_branches: ['main', []], list_artifacts: [], notify: null, shared_mcp: [],
       'plugin:window|scale_factor': 2, 'plugin:window|is_fullscreen': false,
-      app_info: { version: '0.30.0', license: 'MIT', repository: 'https://github.com/Tettu0530/plyfold', tauri: '2.9', os_name: 'macOS', os: '15.4', arch: 'aarch64', agents: [] },
-      session_history: ({ id }) => { const ev = D.history[id] || []; return { events: ev, upto: ev.length ? ev[ev.length - 1].id : 0 }; },
+      app_info: { version: '0.33.0', license: 'MIT', repository: 'https://github.com/Tettu0530/plyfold', tauri: '2.9', os_name: 'macOS', os: '15.4', arch: 'aarch64' },
+      session_history: ({ id }) => { const ev = D.history[id] || []; return { events: ev, upto: ev.length ? ev[ev.length - 1].id : 0, next: null }; },
       transcript_pages: () => null, save_transcript_pages: true,
       session_info: ({ id }) => D.infos[id] || null,
       session_diff: ({ id }) => D.diffs[id] ? { files: D.files[id], patch: D.diffs[id].patch } : empty,
       session_diff_stats: ({ id }) => { const f = D.files[id] || []; return { files: f.length, added: f.reduce((a, x) => a + x.added, 0), removed: f.reduce((a, x) => a + x.removed, 0) }; },
-      worktree_status: { dirty: true, commits: 0, target: 'main', merged: false, on_session_branch: true },
+      worktree_status: { dirty: true, commits: 0, target: 'main', checked_out: 'main', merged: false, on_session_branch: true },
       get_approval_mode: 'ask', workflows: [], workflow_activity: {}, usage_summary: [],
       profile_quota: { status: 'unsupported', plan: null, windows: [] },
       search_files: [], plugin_commands: [], folder_is_git: true,
@@ -35,6 +35,8 @@ module.exports = function mockSource(w, extra = {}) {
       start_branches: { default: 'main', current: 'main', local: ['main'], remote: [], fetched: true },
       repo_file_config: { setup: [], start_branch: null, checks: [], error: null },
     }, D.extra.mock || {});
+    // Plyfold after 0.33.1 sends most commands through this one
+    window.__MOCK__.host = ({ cmd, args }) => { const h = window.__MOCK__[cmd]; return typeof h === 'function' ? h(args || {}) : h === undefined ? null : JSON.parse(JSON.stringify(h)); };
     for (const [k, v] of Object.entries(D.extra.fns || {})) window.__MOCK__[k] = eval(v);
   })();`;
 };

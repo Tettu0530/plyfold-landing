@@ -59,7 +59,7 @@ export function PointGrid({ points }: { points: Point[] }) {
   return (
     <ul class="grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-3">
       {points.map((p) => (
-        <li class="-mt-px -ml-px border-t border-l px-6 py-6">
+        <li class="-mt-px -ml-px border-t border-l px-6 py-6 sm:max-lg:last:odd:col-span-2 lg:last:nth-[3n+1]:col-span-3">
           <h2 class="text-[15px] font-semibold">{p.title}</h2>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
             <Rich text={p.body} />

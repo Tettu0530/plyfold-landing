@@ -63,8 +63,8 @@ const en = {
       { icon: "map", title: "Roadmap", desc: "What comes next", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "Latest release",
-    latestTitle: "0.31.0",
-    latestDesc: "One phone for several computers, and /clear and /handoff to reset an agent's context. Downloads for macOS, Windows and Linux.",
+    latestTitle: "0.34.0",
+    latestDesc: "Hand failed checks and review comments to the agent, hear when a pull request's checks end, and run Plyfold on a Linux machine without a screen. Downloads for macOS, Windows and Linux.",
   },
   hero: {
     badge: "Now on your phone, too",
@@ -142,6 +142,8 @@ const en = {
       { title: "Rewind and fork", body: "Go back to a message, files included, or branch off after a reply. The original session stays as it is." },
       { title: "Ask about lines", body: "Browse the whole working folder, pick lines, and send the agent one message with every request." },
       { title: "Edit Markdown", body: "Slash commands and movable blocks. If the agent edits the same file, the changes are merged line by line." },
+      { title: "Start from an issue", body: "Pick a repository, issue, pull request or branch on GitHub, or paste its link. Plyfold clones the repository if it has to." },
+      { title: "Reply to one line", body: "Select part of a message and reply to it. The agent gets the quote along with what you write." },
     ],
   },
   install: {
@@ -213,8 +215,8 @@ const ja: Messages = {
       { icon: "map", title: "ロードマップ", desc: "次に予定しているもの", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新リリース",
-    latestTitle: "0.31.0",
-    latestDesc: "1 台のスマホから、複数のパソコンにつなげます。/clear と /handoff で、コンテキストのリセットもできます。macOS、Windows、Linux 版をダウンロードできます。",
+    latestTitle: "0.34.0",
+    latestDesc: "失敗したチェックやレビューのコメントを、選んでエージェントに渡せます。PR のチェックが終わると通知が届きます。画面のない Linux マシンでも動きます。macOS、Windows、Linux 版をダウンロードできます。",
   },
   hero: {
     badge: "スマホからも、使えます",
@@ -275,7 +277,7 @@ const ja: Messages = {
       { title: "変換", body: "プロバイダーの応答を整える小さな関数" },
       { title: "レポート", body: "テストや lint の出力を、比較の画面で件数と失敗の一覧に" },
       { title: "フック", body: "ターンの終了、マージ、プルリクエスト、許可待ち、ブランチの状態に合わせて動く処理" },
-      { title: "外部連携", body: "通信先は宣言したホストだけ。キーは OS の認証情報ストアに保管" },
+      { title: "外部連携", body: "通信先は宣言したホストだけ。キーは OS の資格情報ストアに保管" },
       { title: "ソース", body: "issue からセッションや比較を始める" },
     ],
   },
@@ -290,8 +292,10 @@ const ja: Messages = {
     items: [
       { title: "Git の次の一手", body: "コミット、push と PR の作成、競合の解決、失敗したチェックの修正。次にやることを、Git のペインが 1 つだけ教えます。" },
       { title: "巻き戻しと分岐", body: "過去のメッセージまで、ファイルも一緒に戻せます。返答の直後から分岐もできます。どちらも、元のセッションはそのまま残ります。" },
-      { title: "行を選んで頼む", body: "気になる行を、作業フォルダ全体から選べます。まとめて 1 通の依頼にして、エージェントへ。" },
+      { title: "行を選んで頼む", body: "気になる行を、作業フォルダー全体から選べます。まとめて 1 通の依頼にして、エージェントへ。" },
       { title: "Markdown の編集", body: "スラッシュコマンドも、ブロックの並べ替えも使えます。エージェントが同じファイルを変えても、行単位で統合されます。" },
+      { title: "Issue から始める", body: "GitHub のリポジトリ、Issue、PR、ブランチを選ぶか、リンクを貼るだけ。必要なクローンも Plyfold がします。" },
+      { title: "気になる一文に返信", body: "メッセージの一部を選んで返信できます。選んだ文は引用として、返信と一緒にエージェントへ届きます。" },
     ],
   },
   install: {
@@ -300,7 +304,7 @@ const ja: Messages = {
     copy: "コマンドをコピー",
     copied: "コピーしました",
     notes: {
-      macos: "アプリケーションフォルダに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
+      macos: "アプリケーションフォルダーに Plyfold.app を入れます。Apple シリコンと Intel に対応しています。以降はアプリが自動で更新します。",
       linux: "プレビュー版です。.deb を入れます（apt がない環境では AppImage）。",
       windows: "PowerShell から、Windows 10 と 11 にユーザー単位でインストールします。",
     },
@@ -361,8 +365,8 @@ const zhCN: Messages = {
       { icon: "map", title: "路线图", desc: "接下来的计划", href: "https://github.com/Tettu0530/plyfold/blob/main/ROADMAP.md" },
     ],
     latestLabel: "最新版本",
-    latestTitle: "0.31.0",
-    latestDesc: "一部手机可以使用多台电脑，还可以用 /clear 和 /handoff 重置上下文。提供 macOS、Windows 和 Linux 版下载。",
+    latestTitle: "0.34.0",
+    latestDesc: "选择失败的检查和审查评论交给智能体，在 PR 的检查结束时收到通知，还能在没有屏幕的 Linux 机器上运行。提供 macOS、Windows 和 Linux 版下载。",
   },
   hero: {
     badge: "现在，手机上也能用",
@@ -440,6 +444,8 @@ const zhCN: Messages = {
       { title: "回退与分叉", body: "连同文件回到某条消息，或从某条回复之后分叉。原会话保持不变。" },
       { title: "选中几行来提问", body: "浏览整个工作文件夹，选中若干行，把所有请求合成一条消息发给智能体。" },
       { title: "编辑 Markdown", body: "支持斜杠命令和可移动的块。智能体修改同一文件时，更改会逐行合并。" },
+      { title: "从 issue 开始", body: "选择 GitHub 上的仓库、issue、PR 或分支，或者粘贴链接。本机没有的仓库会由 Plyfold 克隆。" },
+      { title: "只回复这一句", body: "选中消息的一部分来回复。智能体会同时收到引用和你写的内容。" },
     ],
   },
   install: {

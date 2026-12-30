@@ -1,4 +1,4 @@
-// Asking another profile with "@" (v0.29), as pictures without state: the candidates over the message box, the session
+// Asking another profile with "@" (v0.33), as pictures without state: the candidates over the message box, the session
 // that was asked, and its answer coming back. They follow pane/{Mention,ProfileMention,ChildCard,DelegatedSession,
 // Transcript}.tsx in the Plyfold repo.
 import type { ComponentChildren } from "preact";
@@ -45,6 +45,7 @@ export function MentionMenu({ m, active = 0 }: { m: DemoText; active?: number })
         <Logo agent="codex" />
         <span class="min-w-0 truncate font-medium">{m.other[1]}</span>
         <span class="shrink-0 text-muted-foreground">Codex</span>
+        <span class="min-w-0 truncate font-mono text-muted-foreground">plyfold/whole-degrees-5b18</span>
       </div>
       {heading(m.ask.files)}
       <div class={row(4)}>
@@ -74,7 +75,7 @@ export function AskedSession({ m, done = false, time = "0:48" }: { m: DemoText; 
         </span>
         <span class="flex shrink-0 items-center gap-1.5 text-muted-foreground">
           <span class={`flex items-center gap-1 ${done ? "" : "text-working"}`}>
-            {done ? <Icon name="circleCheck" size={14} /> : <Spinner />}
+            {done ? <Icon name="check" size={14} /> : <Spinner />}
             {done ? m.done : m.running}
           </span>
           <span class="font-mono">{time}</span>
@@ -100,7 +101,7 @@ export function AnswerReceived({ m, open = false, time = "22:14" }: { m: DemoTex
         <Icon name="reply" size={14} />
         <span class="shrink-0">{m.ask.reply}</span>
         <span class="min-w-0 grow truncate">{!open && m.ask.answer}</span>
-        <span class={`${chip} max-w-[40%] shrink-0 truncate underline decoration-muted-foreground underline-offset-2`}>@{m.ask.task}</span>
+        <span class={`${chip} max-w-[40%] min-w-0 truncate underline decoration-muted-foreground underline-offset-2`}>@{m.ask.task}</span>
         <span class="shrink-0 font-mono">{time}</span>
       </div>
       {open && <p class="border-t px-3 py-2 leading-relaxed">{m.ask.answer}</p>}

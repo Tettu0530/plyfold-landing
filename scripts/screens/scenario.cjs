@@ -40,6 +40,7 @@ function session(o) {
     branch: o.branch ?? `plyfold/${id}`, base_ref: 'main', acp_session_id: 'acp-' + id, status: o.status ?? 'idle',
     created_at: d.now - (o.age ?? 30) * MIN, updated_at: d.now - (o.touched ?? 1) * MIN, port: o.port ?? null,
     run_group: o.group ?? null, delegate_of: o.delegate_of ?? null, model: o.model ?? null,
+    base_branch: 'main', effort: null, side_of: null, reviewer: null, trashed_at: null, pinned_at: null, sort_rank: null, rewound_from: null, forked_from: null,
   };
   sessions.push(rec);
   infos[id] = o.info ?? (o.agent === 'codex' ? codexInfo() : claudeInfo());

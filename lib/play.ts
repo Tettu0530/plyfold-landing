@@ -67,7 +67,7 @@ const en: PlayText = {
   themesLabel: "Theme",
   phonesLabel: "Screens on the phone",
   phones: ["Every session", "The conversation", "The changes"],
-  pairing: "Settings on the computer while a phone is being paired: the QR code, the 6-digit code and the paired devices",
+  pairing: "Plyfold Remote on the computer while a phone is being added: the QR code, the 6-digit code and the devices",
 };
 
 const ja: PlayText = {
@@ -97,7 +97,7 @@ const ja: PlayText = {
   themesLabel: "テーマ",
   phonesLabel: "スマホの画面",
   phones: ["セッションの一覧", "会話", "変更と差分"],
-  pairing: "スマホを登録しているときの、パソコンの設定画面。QR コード、6 桁のコード、登録した端末の一覧",
+  pairing: "スマホを登録しているときの、パソコンの「Plyfold Remote」の画面。QR コード、6 桁のコード、登録した端末の一覧",
 };
 
 const zhCN: PlayText = {
@@ -127,7 +127,7 @@ const zhCN: PlayText = {
   themesLabel: "主题",
   phonesLabel: "手机上的画面",
   phones: ["所有会话", "对话", "更改和差异"],
-  pairing: "配对手机时电脑上的设置画面：二维码、6 位代码和已配对的设备",
+  pairing: "添加手机时电脑上的 Plyfold Remote 画面：二维码、6 位代码和已配对的设备",
 };
 
 export const playText: Record<Locale, PlayText> = { en, ja: jaSpacing(ja), "zh-CN": zhCN };

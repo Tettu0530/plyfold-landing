@@ -15,7 +15,7 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
     sessions:
       "Run many agent sessions at once in split panes, grouped by repository with their status. Side chat, a task queue, and the agent's models, modes and commands.",
     remote:
-      "Follow and operate your Plyfold sessions from your phone's browser, over your own Tailscale network. No account, and no server run by Plyfold's makers.",
+      "Operate your Plyfold sessions from your phone or another of your computers, over your own Tailscale network. No account, no server run by Plyfold's makers.",
     "git-and-diffs":
       "Every session works in its own git worktree. Review the diff, comment on lines as one review, then commit, merge or open a pull request without leaving Plyfold.",
     "profiles-and-keys":
@@ -38,13 +38,13 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
     sessions:
       "たくさんのエージェントのセッションを、分割したペインで同時に動かせます。セッションはリポジトリごとにまとまっていて、それぞれの状態もわかります。サイドチャットやタスクのキューも使えます。",
     remote:
-      "スマホのブラウザから、自分のパソコンで動く Plyfold のセッションを見て操作できます。つながるのは自分の Tailscale ネットワークの中だけです。Plyfold のアカウントは要りません。",
+      "スマホのブラウザや別のパソコンから、自分のパソコンで動く Plyfold のセッションを操作できます。つながるのは自分の Tailscale ネットワークの中だけです。Plyfold のアカウントは要りません。",
     "git-and-diffs":
       "各セッションは専用の git worktree で動きます。差分を読んで行にコメントを付けたら、まとめてレビューを送れます。コミット、マージ、プルリクエストの作成まで Plyfold の中で進められます。",
     "profiles-and-keys":
-      "同じ CLI に、仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを、プロファイルとして分けて持てます。キーは OS の認証情報ストアに保存されます。",
+      "同じ CLI に、仕事用のキー、個人のサブスクリプション、カスタムのエンドポイントを、プロファイルとして分けて持てます。キーは OS の資格情報ストアに保存されます。",
     "built-in-tools":
-      "エージェントが起動した dev サーバー、セッションのフォルダで開くターミナル、エージェントが書いたファイルを、会話の隣のペインで開けます。",
+      "エージェントが起動した dev サーバー、セッションのフォルダーで開くターミナル、エージェントが書いたファイルを、会話の隣のペインで開けます。",
     "open-artifact":
       "Plyfold は Open Artifact を内蔵しています。エージェントにスライドやホワイトボードを作らせて、コードの隣のペインで見たり編集したりできます。",
     plugins:
@@ -59,9 +59,9 @@ export const descriptions: Record<Locale, Record<Exclude<PageKey, "home">, strin
     workflows:
       "智能体可以把一个任务委派给另一个配置文件，也可以用工作流并行运行许多会话。使用 Ultra 工作流时，只需给出目标，由编排智能体制定计划并检查结果。",
     sessions:
-      "在可拆分的窗格中同时运行许多智能体会话，会话按仓库分组并显示状态。还有侧边聊天、任务队列，以及智能体的模型、模式和斜杠命令。",
+      "在可拆分的窗格中同时运行许多智能体会话，会话按仓库分组并显示状态。还有侧边对话、任务队列，以及智能体的模型、模式和斜杠命令。",
     remote:
-      "在手机浏览器中查看和操作电脑上的 Plyfold 会话，只在你自己的 Tailscale 网络内连接。无需账号，也不经过 Plyfold 开发者的服务器。",
+      "用手机浏览器或另一台电脑操作 Plyfold 会话，只在你自己的 Tailscale 网络内连接。无需账号，也不经过 Plyfold 开发者的服务器。",
     "git-and-diffs":
       "每个会话都在独立的 git worktree 中工作。阅读差异、按行评论并作为一次审查发送，然后在 Plyfold 中提交、合并或创建拉取请求。",
     "profiles-and-keys":

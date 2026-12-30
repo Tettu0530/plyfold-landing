@@ -28,6 +28,9 @@ const screens: Record<ScreenFile, typeof panes> = {
 };
 
 /** A screenshot at full width; the composer crop stays at its own, smaller size. */
+/** On a phone, a table of four columns has less room beside its short cells than one of three. */
+const fitPad = (columns: string[]) => (columns.length > 3 ? "px-1.5 text-[13px] sm:text-sm" : "px-3");
+
 export function ShotFigure({ shot, eager = false }: { shot: Shot; eager?: boolean }) {
   const narrow = shot.file === "composer";
   return (
@@ -111,7 +114,7 @@ export function Sections({ sections, locale }: { sections: Section[]; locale: Lo
                     <thead>
                       <tr class="border-b bg-card">
                         {s.columns.map((c) => (
-                          <th scope="col" class={`py-3 font-medium text-muted-foreground ${s.fit ? "px-3 first:pl-4 sm:px-5 sm:first:pl-5 [html:lang(zh-CN)_&]:break-keep" : "px-5"}`}>
+                          <th scope="col" class={`py-3 font-medium text-muted-foreground ${s.fit ? `${fitPad(s.columns)} first:pl-4 sm:px-5 sm:first:pl-5 [html:lang(zh-CN)_&]:break-keep` : "px-5"}`}>
                             {c}
                           </th>
                         ))}
@@ -126,7 +129,7 @@ export function Sections({ sections, locale }: { sections: Section[]; locale: Lo
                                 {s.keys ? <Keys text={cell} /> : <Rich text={cell} />}
                               </th>
                             ) : (
-                              <td class={`py-3.5 align-top leading-relaxed text-muted-foreground ${s.fit ? "px-3 whitespace-nowrap sm:px-5" : "min-w-44 px-5"}`}>
+                              <td class={`py-3.5 align-top leading-relaxed text-muted-foreground ${s.fit ? `${fitPad(s.columns)} whitespace-nowrap sm:px-5` : "min-w-44 px-5"}`}>
                                 <Rich text={cell} />
                               </td>
                             ),

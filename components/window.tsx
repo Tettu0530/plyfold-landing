@@ -1,6 +1,6 @@
-// The whole Plyfold window (v0.30), as a picture without state: several agents on one task, side by side. Structure,
-// classes and icons follow apps/desktop/src/components in the Plyfold repo: App, Rail, Sidebar, ViewTabs, StatusBar,
-// pane/{PaneTabs,Transcript,ToolCall,Composer}. It is always laid out at `width`, whatever the screen: scale it with a
+// The whole Plyfold window (v0.33), as a picture without state: several agents on one task, side by side. Structure,
+// classes and icons follow apps/desktop/src/components in the Plyfold repo: App, Rail, Sidebar, UltraRow, ViewTabs,
+// StatusBar, pane/{PaneTabs,Transcript,ToolCall,Composer}. It is always laid out at `width`, whatever the screen: scale it with a
 // transform. Nothing in it takes focus or clicks.
 import type { ComponentChildren } from "preact";
 import { Composer, Keys, Rail, Spinner, StatusBar, StatusIcon, TitleBar, ViewTab, type AppTheme, type Status } from "./app.tsx";
@@ -137,10 +137,11 @@ function Sessions({ m, panes, focused }: { m: DemoText; panes: WindowPane[]; foc
         </span>
       </div>
       <div class="flex min-h-0 grow flex-col overflow-hidden px-2">
-        <Group name="weather-board" count={panes.length + 1}>
+        <Group name="weather-board" count={panes.length + 2}>
           {panes.map((p, i) => (
             <Session key={p.agent} m={m} agent={p.agent} title={m.title} status={p.waiting ? "awaiting" : busy(p) ? "working" : "idle"} age={m.now} open={i === focused ? "focused" : "open"} />
           ))}
+          <UltraRun m={m} />
           <Session m={m} agent="claude" title={m.other[0]!} status="idle" age={fill(m.minutes, { n: 26 })} />
         </Group>
         <Group name="station-app" count={2}>
@@ -181,6 +182,24 @@ function Session({ m, agent, title, status, age, open }: { m: DemoText; agent: R
         {status === "asking" && <span class="shrink-0 text-permission">{m.phone.awaitingAnswer}</span>}
         <span class="min-w-0 truncate">{profile[agent]}</span>
         <span class="ml-auto shrink-0 font-mono">{age}</span>
+      </span>
+    </div>
+  );
+}
+
+/** An Ultra Workflow's one row, in place of its sessions (UltraRow.tsx). */
+function UltraRun({ m }: { m: DemoText }) {
+  return (
+    <div class="mb-1 flex shrink-0 flex-col gap-1 rounded-lg p-2">
+      <span class="flex min-w-0 items-center gap-2">
+        <Icon name="workflow" size={14} class="text-muted-foreground" />
+        <span class="min-w-0 grow truncate">{m.ultraTitle}</span>
+        <Spinner size={12} />
+      </span>
+      <span class="flex min-w-0 items-center gap-2 pl-[22px] text-xs text-muted-foreground">
+        <span class="shrink-0 text-working">{m.running}</span>
+        <span class="shrink-0 font-mono">2/4</span>
+        <span class="ml-auto shrink-0 font-mono">{fill(m.minutes, { n: 6 })}</span>
       </span>
     </div>
   );
